@@ -573,6 +573,30 @@
   ],
   "arxiv": [
     {
+      "paperId": "arxiv:2611.36200v1",
+      "title": "Fuel-Efficient Control Barrier Function-Embedded Model Predictive Control for Autonomous Spacecraft Rendezvous and Docking",
+      "authors": [
+        "Sabire Betul Cinar",
+        "Ege C. Altunkaya",
+        "Abdulbaki Sanlan",
+        "Emre Koyuncu",
+        "Ibrahim Ozkol"
+      ],
+      "year": null,
+      "date": "2026-11-26",
+      "citations": 0,
+      "arxivId": "2611.36200v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2611.36200v1",
+      "abstract": "Autonomous spacecraft rendezvous and docking with a rotating target requires the chaser to track a moving docking port while satisfying time-varying safety and actuator constraints. The problem is further complicated by uncertainty in the target attitude and angular rate, which directly affects the line-of-sight (LoS) corridor. This work proposes a robust control barrier function-embedded model predictive control framework for planar rendezvous and docking. Relative motion is modeled in the LVLH frame, while a backstepping-based tracking objective regulates position and velocity with respect to the moving docking port. The rotating LoS corridor is enforced over the MPC prediction horizon using relative-degree-two exponential control barrier functions. Target-orientation uncertainty is handled by contracting the admissible LoS corridor according to the propagated uncertainty bound, without altering the nominal prediction model. Closed-loop simulations with nonlinear relative dynamics show that the controller maintains LoS safety, respects thrust limits, and drives the chaser toward the desired docking condition despite increasing orientation uncertainty.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "eess.SY"
+      ]
+    },
+    {
       "paperId": "arxiv:2611.34866v1",
       "title": "Adaptive Control Barrier Functions for Nonlinear Singularly Perturbed Systems",
       "authors": [
@@ -1636,32 +1660,7 @@
       "subjects": [
         "cs.RO"
       ]
-    },
-    {
-      "paperId": "arxiv:2611.02626v1",
-      "title": "Neural Integral Control Barrier Functions for Agile Collision Avoidance",
-      "authors": [
-        "Dasari Raj Vamsi",
-        "Vrushabh Zinage",
-        "Efstathios Bakolas",
-        "Rohan Chandra"
-      ],
-      "year": null,
-      "date": "2026-11-02",
-      "citations": 0,
-      "arxivId": "2611.02626v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.02626v1",
-      "abstract": "Control barrier functions (CBFs) are a standard way to keep a planner inside a safe set, but they assume control affine dynamics, a barrier function given in closed form, and a known nominal controller. Integral control barrier functions (ICBFs) remove the first assumption and absorb input constraints, yet they still assume a given nominal controller and a barrier function. In this work, we present an approach to learn all three from data, using neural ordinary differential equations (ODEs) for the dynamics, imitation for the nominal controller, and supervised regression for the barrier function. The learned dynamics, nominal controller, and the barrier function are used to build the ICBF filter constraint analytically. Furthermore, the barrier is trained on viability rather than geometry, meaning that a state counts as safe only if some emergency maneuver can still avoid the constraint under the actuator limits, a correction that geometric labels miss entirely and that grows with speed. Actuator limits then enter the online program as hard bounds while the learned barrier rows may be relaxed, which keeps the program solvable at every state and the actuator limits exact, and we bound how far the input it returns can drift from the one the true models would give. On agile racing with a 6-D dynamic bicycle, the filter removes all 12 unsafe episodes from 200 held out layouts at an unchanged success rate and above 100 Hz on one CPU core, holds the input constraint on every episode of a benchmark where a jointly trained baseline holds it on 53.38%, and keeps that advantage under large errors in the plant friction.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO",
-        "cs.LG",
-        "eess.SY"
-      ]
     }
   ],
-  "updated": "2026-11-29T17:27:04.573335+00:00"
+  "updated": "2026-11-30T04:09:04.344810+00:00"
 }
