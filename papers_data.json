@@ -2656,6 +2656,131 @@
   ],
   "arxiv": [
     {
+      "paperId": "arxiv:2611.41885v1",
+      "title": "Control Barrier Function Synthesis for Differential-Algebraic Systems",
+      "authors": [
+        "Hongchao Zhang",
+        "Mohamad H. Kazma",
+        "Ben Wooding",
+        "Meiyi Ma",
+        "Taylor T. Johnson",
+        "Ahmad F. Taha"
+      ],
+      "year": null,
+      "date": "2026-11-30",
+      "citations": 0,
+      "arxivId": "2611.41885v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2611.41885v1",
+      "abstract": "Control barrier certificates (CBCs) have been extensively studied for ordinary differential equation (ODE) systems, but their synthesis for differential-algebraic equation (DAE) systems has remained an open problem. This paper presents the first CBC synthesis framework for DAE systems, addressing safety for both index-1 and higher-index systems. We transform DAE-CBF synthesis into ODE-CBF synthesis with additional compatibility constraints and develop an alternating synthesis framework. We propose an anchored sum-of-squares (SOS) formulation that guarantees geometric correctness on the constraint manifold by construction. This formulation reduces verification to feasibility certification and enables lifting back to the full DAE state space. The approach is validated on a 24-dimensional three-link manipulator, demonstrating safe operation under algebraic constraints.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "eess.SY",
+        "cs.RO"
+      ]
+    },
+    {
+      "paperId": "arxiv:2611.41794v1",
+      "title": "ASAP: Arbitrary-Step Safe Planning with MeanFlow and Control Barrier Functions",
+      "authors": [
+        "Tzu-Yuan Huang",
+        "Yi Yue",
+        "Dai-Jie Wu",
+        "Stefan Sosnowski",
+        "Shih-Hsin Wang",
+        "Kenneth Marino",
+        "Armin Lederer",
+        "Sandra Hirche"
+      ],
+      "year": null,
+      "date": "2026-11-30",
+      "citations": 0,
+      "arxivId": "2611.41794v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2611.41794v1",
+      "abstract": "Generative models have emerged as a powerful paradigm for data-driven robotic planning. Existing flow-matching planners typically rely on multi-step sampling and lack principled mechanisms for enforcing safety constraints at test time. Bridging these limitations is essential for real-world deployment, where planners must support both fast generation and formal safety guarantees. We propose Arbitrary-Step SAfe Planning (ASAP), a control-augmented MeanFlow framework for safe generation with any number of sampling steps, including one step. ASAP introduces a virtual control input governed by an affine barrier constraint that accounts for the sampling step size, yielding formal safety guarantees of generation for any number of steps. Without retraining, ASAP enforces unseen test-time constraints across navigation, locomotion, manipulation, and dexterous manipulation benchmarks, while planning at least 20x faster than safety-guaranteed baselines on navigation, locomotion, and manipulation, and 2x faster on dexterous manipulation. We further validate ASAP on a real-world robot handover task, where it maintains safety and high task performance under an obstacle, requiring only 0.04 s per plan and achieving over a 200x speedup over the safe baseline.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO",
+        "cs.LG",
+        "eess.SY"
+      ]
+    },
+    {
+      "paperId": "arxiv:2611.41698v1",
+      "title": "Safe Autonomous Landing of Rocket-Like Vehicles: A CBF-governed Path Following Approach",
+      "authors": [
+        "Pedro Santos",
+        "Joel Reis",
+        "Paulo Oliveira",
+        "Carlos Silvestre"
+      ],
+      "year": null,
+      "date": "2026-11-30",
+      "citations": 0,
+      "arxivId": "2611.41698v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2611.41698v1",
+      "abstract": "This paper addresses the safe autonomous landing of rocket-like vehicles under a glideslope constraint. The landing is formulated as a path following problem, and the progression of the path parameter is used to enforce the constraint. We propose a framework in which only the highest-order time derivative of the path parameter of a pre-stabilized system is regulated through an Exponential Control Barrier Function (ECBF)-based quadratic program. The resulting quadratic program admits a closed-form solution and deviates from the nominal progression only when necessary to satisfy the ECBF condition. At the same time, the stability guarantees of the pre-stabilized system are preserved. For a thrust-vector controlled rocket-like vehicle, we design a saturated nonlinear path following law and an ECBF for the glideslope constraint, and establish conditions under which the vehicle reaches the landing site without leaving the safe set. Compared to optimal guidance, our proposed method trades optimality for a closed-form solution with formal guarantees. Flight experiments on an in-house rocket-like aerial platform, including an aggressive landing scenario, and Monte Carlo simulations on a high-fidelity simulator validate the approach.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "eess.SY",
+        "math.OC"
+      ]
+    },
+    {
+      "paperId": "arxiv:2611.41549v1",
+      "title": "Safe and Effective Physical Human-Robot Interaction via Directional Kinetic Energy Limitation",
+      "authors": [
+        "Riccardo Zanella",
+        "Wesley Roozing",
+        "Federico Califano"
+      ],
+      "year": null,
+      "date": "2026-11-30",
+      "citations": 0,
+      "arxivId": "2611.41549v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2611.41549v1",
+      "abstract": "In physical human-robot interaction, limiting the robot's kinetic energy is a common strategy to ensure contact safety. For an anticipated contact direction, the kinetic energy associated with motion toward the contact may account for only a fraction of the robot's total kinetic energy. A bound on total kinetic energy also restricts complementary motion and retreat, potentially slowing task execution. In this letter, we introduce a one-sided directional kinetic-energy limit that isolates the approach component through a dynamically consistent decomposition of the robot's kinetic energy. We enforce this limit using a control barrier function in a quadratic program that computes the smallest admissible correction to the nominal joint torques. We show that, for a given energy budget, the directional bound can admit a wider range of robot velocities while retaining the prescribed limit on approach energy. Four experiments on a redundant manipulator demonstrate selective regulation of motion toward the anticipated contact. At the same energy budget, the proposed filter achieves approximately four times the peak end-effector speed of a total kinetic-energy filter.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO",
+        "eess.SY"
+      ]
+    },
+    {
+      "paperId": "arxiv:2611.40638v1",
+      "title": "Efficient Transport-Driven Dynamic Safety Fields for Predictive Control",
+      "authors": [
+        "Shanshan Zhao",
+        "Sheila Sutjipto",
+        "Lan Wu",
+        "Teresa Vidal-Calleja"
+      ],
+      "year": null,
+      "date": "2026-11-30",
+      "citations": 0,
+      "arxivId": "2611.40638v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2611.40638v1",
+      "abstract": "Safe motion in dynamic environments requires safety information that reflects the evolving environment. One such representation is a safety field, constructed by solving partial differential equations (PDEs), which provides a smooth and continuous representation of safety. However, as the environment changes, existing methods update the safety field by re-solving the PDEs from scratch, which is computationally expensive process that limits its applicability to real-time control. To address this challenge, we propose a method that efficiently updates the safety field by leveraging the transport equation combined with a harmonic correction. We further show that the updated field defines a safe set and retains a well-defined gradient, proving that it constitutes a valid discrete-time control barrier function (DCBF). Building on this, we integrate the safety field into an MPC framework, allowing the safety constraints over the prediction horizon to evolve with moving obstacles. Simulation and robotic manipulation experiments demonstrate that the proposed method reduces safety-field update time while supporting predictive safe control in dynamic environments.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO"
+      ]
+    },
+    {
       "paperId": "arxiv:2611.36200v1",
       "title": "Fuel-Efficient Control Barrier Function-Embedded Model Predictive Control for Autonomous Spacecraft Rendezvous and Docking",
       "authors": [
@@ -3606,144 +3731,7 @@
       "subjects": [
         "eess.SY"
       ]
-    },
-    {
-      "paperId": "arxiv:2611.05524v1",
-      "title": "MA-SafeDiffuser: Safe Multi-Agent Planning with Diffusion Probabilistic Models",
-      "authors": [
-        "Kiran Ravish",
-        "Ankita Kushwaha",
-        " Preeti",
-        "Pawan Kumar"
-      ],
-      "year": null,
-      "date": "2026-11-03",
-      "citations": 0,
-      "arxivId": "2611.05524v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.05524v1",
-      "abstract": "We propose MA-SafeDiffuser, a multi-agent extension of SafeDiffuser that equips diffusion-based trajectory planners with finite-time diffusion invariance guarantees for joint-agent safety specifications. Building on the single-agent construction that embeds control barrier function (CBF) constraints into reverse-diffusion updates, we: (i) formalize joint safe sets as intersections of per-agent and pairwise barrier sets; (ii) derive centralized and decentralized (communication-aware) constrained denoising procedures with provable invariance under mild assumptions; (iii) address local-trap and deadlock phenomena via time-varying specifications and liveness CBFs; and (iv) develop a lightweight benchmarking suite including a multi-agent Maze2D domain. Empirically, MA-SafeDiffuser reduces violation counts relative to unconstrained diffusion baselines, while retaining planning quality. We provide algorithms, proofs, and reference implementations.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.AI",
-        "cs.MA"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.05074v1",
-      "title": "Nested Field-of-View Barriers for Teleoperated Multi-Robot Relay Chains",
-      "authors": [
-        "Arthur Vangasse",
-        "Theo Cruz",
-        "Thales Soares",
-        "André Cid",
-        "Vinícius Gonçalves",
-        "Gustavo Freitas",
-        "Luciano Pimenta"
-      ],
-      "year": null,
-      "date": "2026-11-03",
-      "citations": 0,
-      "arxivId": "2611.05074v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.05074v1",
-      "abstract": "Teleoperation of mobile robots in communication-denied environments requires maintaining a communication link while allowing the operator to maneuver freely. We propose a shared-autonomy framework in which a teleoperated leader is followed by a chain of autonomous robots that relays a line of sight to a fixed base station, a geometric proxy for the link. Connectivity is enforced geometrically through visibility-based Control Barrier Functions (CBFs), with each agent computing its control input locally through a quadratic program. A strict visibility constraint guarantees connectivity, but a follower with no independent motion objective remains stationary, stalling the leader at the boundary of the safe set. Relaxing it preserves mobility at the cost of the guarantee. Our framework resolves this conflict through nested hard-soft visibility constraints: a full field-of-view (FoV) constraint enforced strictly to guarantee connectivity and a contracted FoV constraint imposed on each follower as a relaxed behavioral objective that drives it inward before the connectivity boundary is reached. We prove feasibility of the local quadratic programs and forward invariance of the connected, collision-free set under the resulting distributed controller. The contraction parameter shapes follower behavior without affecting the guarantee, which follows from the strict constraint alone. The framework is evaluated in confined and cluttered environments on two simulated systems: a kinematic integrator and software-in-the-loop Crazyflie quadrotors. Compared with a baseline tuned to reach the goal in comparable time, the framework keeps the links far closer to the connected set and moves the followers less.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.04957v1",
-      "title": "Safeguarding Multi-Agent Reinforcement Learning for Connected and Automated Vehicles with Recursively Feasible Control Barrier Functions",
-      "authors": [
-        "Jianye Xu",
-        "Yousef Sayed",
-        "Bassam Alrifaee"
-      ],
-      "year": null,
-      "date": "2026-11-03",
-      "citations": 0,
-      "arxivId": "2611.04957v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.04957v1",
-      "abstract": "Multi-Agent Reinforcement Learning (MARL) shows promise in coordinating connected and automated vehicles but offers no safety guarantee. Although Control Barrier Functions (CBFs) can add this guarantee, their optimization problem can become infeasible in practice due to control bounds. Moreover, they often overapproximate vehicle and road geometry, which makes them conservative. This paper proposes the Backup-Horizon CBF (BH-CBF), which evaluates safety along a horizon until all vehicles stop. BH-CBF is recursively feasible under control bounds, and it considers the exact vehicle and road geometry. Based on BH-CBF, we derive a fully decentralized safety filter that only needs a single broadcast of vehicle states and routes per step and stays real-time in dense traffic. We use BH-CBF to safeguard a MARL policy over its life cycle: as a reward during pre-training, as a run-time filter at deployment, and as a filter in the training loop that keeps fine-tuning on unseen maps collision-free. In simulations on real-world maps of a roundabout and an intersection, BH-CBF avoids all collisions of unsafe MARL policies and keeps its safety guarantee at every step. Existing filters either collide, lose the guarantee, or fall back to full braking far more often. In recorded roundabout traffic with 1264 human-driven vehicles over 115 km, our safeguarded policies shorten the median travel time by 14% compared with the human drivers, without any collision.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.03346v1",
-      "title": "Algebraic Characterization of Time-Varying Set Invariance",
-      "authors": [
-        "S. B. Alaoui",
-        "E. J. Wafo Wembe",
-        "A. Saoud"
-      ],
-      "year": null,
-      "date": "2026-11-02",
-      "citations": 0,
-      "arxivId": "2611.03346v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.03346v1",
-      "abstract": "The verification of temporal forward invariance for dynamical systems subject to time-varying constraints is a foundational problem in the analysis of safety-critical systems. Existing methodologies rely on restrictive geometric assumptions, such as the Linear Independence Constraint Qualification (LICQ), or suffer from exponential computational complexity when applied to time-varying polytopes. This paper establishes a rigorous, unified, and computationally tractable framework for temporal safety verification. First, utilizing tools from nonsmooth analysis, we prove that a Nagumo-type geometric inclusion evaluated strictly on the boundary of the augmented graph is both necessary and sufficient for temporal forward invariance. Second, we provide an algebraic characterization of this condition requiring only the weaker Abadie Constraint Qualification (ACQ), generalizing standard Control Barrier Function (CBF) boundary conditions to non-smooth, multi-constraint domains. Finally, for the practical class of Linear Time-Invariant (LTI) systems with time-varying polytopic constraints, we deploy Farkas' Lemma to eliminate exponential vertex enumeration. By introducing a Lipschitz-bounded time-discretization scheme, we reduce the infinite-dimensional continuous-time verification problem to a finite, highly tractable set of decoupled Linear Programs (LPs).",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "eess.SY"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.03307v1",
-      "title": "Safe-Ballbot: Tilt-Consistent MPC with Control Barrier Functions for Ballbot Navigation",
-      "authors": [
-        "Duc Cuong Vu",
-        "Tung Lam Nguyen"
-      ],
-      "year": null,
-      "date": "2026-11-02",
-      "citations": 0,
-      "arxivId": "2611.03307v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.03307v1",
-      "abstract": "Ball-balancing robots (ballbots) must lean to accelerate, and the lean is limited by the wheel torques and by safety. Planners that use the full robot model are expensive, while planners that ignore the balance dynamics produce references that cannot be followed. This paper presents a two-layer navigation scheme for a three-omni-wheel ballbot. The upper layer is a model predictive controller on a \\emph{jerk model} of the ball position, with discrete-time control barrier functions for static, moving, rotating and concave obstacles. The lower layer is a hierarchical sliding mode controller with an extended state observer and a robust exponential control barrier function on the tilt (HSMC-ESO-ECBF). The layers are linked by an acceleration bound derived in closed form from the largest steady tilt that the barrier function admits, so that the plan never asks for a lean the tracker refuses. For obstacles whose motion is only predicted, the obstacles are inflated by conformal prediction radii that bound the prediction error with a prescribed probability. In MuJoCo, with omni-wheel roller contacts and torque saturation, the scheme keeps at least $10$\\,cm of clearance, tracks the plan within $2$\\,cm RMS, keeps the tilt below the limit and plans in $9$--$12$\\,ms, $10$--$15$ times faster than a full-model nonlinear MPC that enters the inflated obstacles; with predicted obstacles, the conformal inflation removes the collisions of a constant-velocity predictor in $30$ random crossing scenarios and reduces them in an endless run on a closed path.The source code and video illustrations are available at https://safe-ballbot.github.io",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO",
-        "eess.SY"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.02922v1",
-      "title": "An intelligent satellite must do nothing well",
-      "authors": [
-        "Fabrizio Pilone",
-        "Giordana Bucchioni"
-      ],
-      "year": null,
-      "date": "2026-11-02",
-      "citations": 0,
-      "arxivId": "2611.02922v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.02922v1",
-      "abstract": "Autonomous inspection of a resident space object is usually posed as a contest between classical next-best-view planning and reinforcement learning. We argue that the choice of algorithm is the least informative of the design axes. An inspector spacecraft has no rest state: when it stops thrusting, orbital dynamics carry it along a natural trajectory that can be used to observe the target at no fuel cost. On a controlled ladder in which one design axis is varied at a time, fuel efficiency turns out to be set by three things: whether the agent is allowed to drift, whether its state records where drifting has taken it, and whether its planning horizon is long enough for the benefit to appear. Removing any one of them doubles the fuel bill or more. The algorithm still matters, but through what it can represent: a model-based agent whose learned world model ignores fuel spends several times more of it. Finally, no learned policy is safe by construction, and a control barrier function filter beneath the decision layer removed every keep-out-zone violation in two thousand evaluation episodes.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO"
-      ]
     }
   ],
-  "updated": "2026-11-30T21:58:23.359863+00:00"
+  "updated": "2026-12-01T11:45:07.485663+00:00"
 }
