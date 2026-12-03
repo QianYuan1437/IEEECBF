@@ -376,6 +376,26 @@
       "subjects": []
     },
     {
+      "paperId": "447c65bdfadb1c2c501ad08f84cf63c112b88c2e",
+      "title": "Verification and Synthesis of Discrete-Time Control Barrier Functions",
+      "authors": [
+        "Erfan Shakhesi",
+        "W. M. Heemels",
+        "A. Katriniok"
+      ],
+      "year": 2025,
+      "date": "2025-09-23",
+      "citations": 3,
+      "arxivId": "2509.18685",
+      "doi": "10.1109/TAC.2025.3613665",
+      "url": "https://doi.org/10.1109/TAC.2025.3613665",
+      "abstract": "Discrete-time control barrier functions (DTCBFs) have recently attracted interest for guaranteeing safety and synthesizing safe controllers for discrete-time dynamical systems. This article addresses the open challenges of verifying candidate DTCBFs and synthesizing DTCBFs for general nonlinear discrete-time systems with input constraints and arbitrary safe sets. In particular, we propose a branch-and-bound method, inspired by the $\\alpha$BB algorithm, for the verification of candidate DTCBFs in both cases, whether a corresponding control policy is known or unknown. We prove that this method, in a finite number of iterations, either verifies a given candidate function as a valid DTCBF or falsifies it by providing a counterexample (within predefined tolerances). As a second main contribution, we propose a novel bilevel optimization approach to synthesize a DTCBF and a corresponding control policy in finite time. This involves determining the unknown coefficients of a parameterized DTCBF and a parameterized control policy. Furthermore, we introduce various strategies to reduce the computational burden of the bilevel approach. We also demonstrate our methods using numerical case studies.",
+      "journal": "IEEE Transactions on Automatic Control",
+      "venue": "IEEE Transactions on Automatic Control",
+      "venueLabel": "TAC",
+      "subjects": []
+    },
+    {
       "paperId": "3ffb75ac42af0128ccd24bc0b840bc9493d98987",
       "title": "Optimism Induction Attack on Deep Reinforcement Learning with Control Barrier Function Safety Filter for Autonomous Driving",
       "authors": [
@@ -395,28 +415,6 @@
       "journal": "2025 American Control Conference (ACC)",
       "venue": "American Control Conference",
       "venueLabel": "ACC",
-      "subjects": []
-    },
-    {
-      "paperId": "8ab46b7f85122e91b78fbe7f8064182f00681fae",
-      "title": "Control barrier function-based fixed-time spacecraft attitude control under pointing constraints",
-      "authors": [
-        "Xin-Zheng Wang",
-        "Fusheng Wu",
-        "Xiao-Ning Shi",
-        "Zhi-Gang Zhou",
-        "Di Zhou"
-      ],
-      "year": 2025,
-      "date": "2025-03-25",
-      "citations": 2,
-      "arxivId": "",
-      "doi": "10.1080/00207179.2025.2480637",
-      "url": "https://doi.org/10.1080/00207179.2025.2480637",
-      "abstract": "This paper investigates the optimal spacecraft reorientation issue while adhering to attitude pointing and actuator constraints. To handle the second-order nature of the pointing constraint in the attitude dynamics, a high-order control barrier function (HOCBF) is developed, ensuring forward invariance of the pointing constraint set via Lyapunov-like conditions. A fixed-time stability (FxTS) Lyapunov function is introduced to achieve fixed-time reorientation using sliding mode techniques. The problem is formulated as a quadratic programming (QP) optimisation with actuator limits, leveraging slack variables to ensure feasibility. Numerical simulations validate the effectiveness of the proposed control strategy.",
-      "journal": "International Journal of Control",
-      "venue": "International Journal of Control",
-      "venueLabel": "International Journal of Control",
       "subjects": []
     },
     {
@@ -481,6 +479,28 @@
       "journal": "2025 American Control Conference (ACC)",
       "venue": "American Control Conference",
       "venueLabel": "ACC",
+      "subjects": []
+    },
+    {
+      "paperId": "8ab46b7f85122e91b78fbe7f8064182f00681fae",
+      "title": "Control barrier function-based fixed-time spacecraft attitude control under pointing constraints",
+      "authors": [
+        "Xin-Zheng Wang",
+        "Fusheng Wu",
+        "Xiao-Ning Shi",
+        "Zhi-Gang Zhou",
+        "Di Zhou"
+      ],
+      "year": 2025,
+      "date": "2025-03-25",
+      "citations": 2,
+      "arxivId": "",
+      "doi": "10.1080/00207179.2025.2480637",
+      "url": "https://doi.org/10.1080/00207179.2025.2480637",
+      "abstract": "This paper investigates the optimal spacecraft reorientation issue while adhering to attitude pointing and actuator constraints. To handle the second-order nature of the pointing constraint in the attitude dynamics, a high-order control barrier function (HOCBF) is developed, ensuring forward invariance of the pointing constraint set via Lyapunov-like conditions. A fixed-time stability (FxTS) Lyapunov function is introduced to achieve fixed-time reorientation using sliding mode techniques. The problem is formulated as a quadratic programming (QP) optimisation with actuator limits, leveraging slack variables to ensure feasibility. Numerical simulations validate the effectiveness of the proposed control strategy.",
+      "journal": "International Journal of Control",
+      "venue": "International Journal of Control",
+      "venueLabel": "International Journal of Control",
       "subjects": []
     },
     {
@@ -785,26 +805,6 @@
       "subjects": []
     },
     {
-      "paperId": "3ab215ef9fd4f588faa4d1416978ab5913d88971",
-      "title": "A Control Barrier Function Candidate for Quadrotors with Limited Field of View",
-      "authors": [
-        "Biagio Trimarchi",
-        "Fabrizio Schiano",
-        "Roberto Tron"
-      ],
-      "year": 2024,
-      "date": "2024-10-02",
-      "citations": 3,
-      "arxivId": "2410.01277",
-      "doi": "10.23919/ACC63710.2025.11107490",
-      "url": "https://doi.org/10.23919/ACC63710.2025.11107490",
-      "abstract": "The problem of control based on vision measurements (bearings) has been amply studied in the literature; however, the problem of addressing the limits of the field of view of physical sensors has received relatively less attention (especially for agents with non-trivial dynamics). The technical challenge is that, as in most vision-based control approaches, a standard approach to the problem requires knowing the distance between cameras and observed features in the scene, which is not directly available. Instead, we present a solution based on a Control Barrier Function (CBF) approach that uses a splitting of the original differential constraint to effectively remove the dependence on the unknown measurement error. Compared to the current literature, our approach gives strong robustness guarantees against bounded distance estimation errors. We showcase the proposed solution with the numerical simulations of a double integrator and a quadrotor tracking a trajectory while keeping the corners of a rectangular gate in the camera field of view.",
-      "journal": "2025 American Control Conference (ACC)",
-      "venue": "American Control Conference",
-      "venueLabel": "ACC",
-      "subjects": []
-    },
-    {
       "paperId": "c1d7b51c0dd4a4196d80f33c79df5c6466d66c62",
       "title": "A Wake Avoidance Method for Unmanned Maritime Vehicles using a Trajectory-Circle-Based Control Barrier Function",
       "authors": [
@@ -827,45 +827,23 @@
       "subjects": []
     },
     {
-      "paperId": "70f949d7bb38c05bebaa3b8e3669106327d72142",
-      "title": "Obstacle avoidance and target attainment of planar quadrotors via control barrier function",
+      "paperId": "3ab215ef9fd4f588faa4d1416978ab5913d88971",
+      "title": "A Control Barrier Function Candidate for Quadrotors with Limited Field of View",
       "authors": [
-        "Bilin Chang",
-        "Li-Jun Long"
+        "Biagio Trimarchi",
+        "Fabrizio Schiano",
+        "Roberto Tron"
       ],
       "year": 2024,
-      "date": "2024-12-02",
-      "citations": 2,
-      "arxivId": "",
-      "doi": "10.1177/01423312241289991",
-      "url": "https://doi.org/10.1177/01423312241289991",
-      "abstract": "In this article, a safety-critical controller and a novel algorithm based on a quadratic program for a class of planar quadrotors are proposed to ensure obstacle avoidance and target attainment. First, we define a circular safe region and design a safety-critical controller based on the control barrier function. Also, the designed controller can guarantee that the planar quadrotor remains within the safe region and eventually reaches the center of the safe region. Second, we design an algorithm to generate a sequence of safe regions that progressively approach the target point. With the designed controller, the planar quadrotor gradually reaches the center of each safe region and eventually reaches the target point. Finally, the effectiveness of the proposed controller and algorithm is verified through two simulation experiments.",
-      "journal": "Transactions of the Institute of Measurement and Control",
-      "venue": "Transactions of the Institute of Measurement and Control",
-      "venueLabel": "Transactions of the Institute of Measurement and Control",
-      "subjects": []
-    },
-    {
-      "paperId": "36513c4ea3fc2c19c7cbd54d2379bd831e12dd02",
-      "title": "Train Safety Control Based on Deep Deterministic Policy Gradient with Control Barrier Function",
-      "authors": [
-        "Guo-Teng Wang",
-        "Ji-Dong Lv",
-        "Hongjie Liu",
-        "Ming Chai",
-        "Tao Tang",
-        "Wen-Tao Zhang"
-      ],
-      "year": 2024,
-      "date": "2024-10-18",
-      "citations": 2,
-      "arxivId": "",
-      "doi": "10.1109/ICNSC62968.2024.10760112",
-      "url": "https://doi.org/10.1109/ICNSC62968.2024.10760112",
-      "abstract": "Train Relative Distance Braking Mode (RDBM) has great potential to increase line capacity by enabling shorter following distances based on train-to-train communication in-formation. However, it is difficult for traditional train control methods to ensure avoidance of potential collision risks in RDBM while dealing with the nonlinearity and uncertainty of train dynamics. In this paper, a novel train safety control method combining Deep Deterministic Policy Gradient (DDPG) and Control Barrier Function(Cbf)is proposed. Firstly, the safety constraint set for adjacent trains, considering their braking capabilities, is analyzed, and the uncertainty of train dynamics is modeled using a Gaussian process. Secondly, DDPG is used to explore the optimal control strategy under the action of uncertain train dynamics, and CBF provides compensation control input to ensure safety during the learning process. Then, a DDPG-CBF algorithm is presented to achieve efficient safety controller design and implementation. Finally, sufficient numerical simulations demonstrate that, compared with DDPG algorithm alone, the DDPG-CBF algorithm can not only ensure the safe and stable operation of trains, but also learn train control strategies expe-ditiously and accurately under different operating environments, with an average efficiency increase of 38.94 %.",
-      "journal": "2024 International Conference on Networking, Sensing and Control (ICNSC)",
-      "venue": "International Conference on Networking, Sensing and Control",
-      "venueLabel": "International Conference on Networking, Sensing and Control",
+      "date": "2024-10-02",
+      "citations": 3,
+      "arxivId": "2410.01277",
+      "doi": "10.23919/ACC63710.2025.11107490",
+      "url": "https://doi.org/10.23919/ACC63710.2025.11107490",
+      "abstract": "The problem of control based on vision measurements (bearings) has been amply studied in the literature; however, the problem of addressing the limits of the field of view of physical sensors has received relatively less attention (especially for agents with non-trivial dynamics). The technical challenge is that, as in most vision-based control approaches, a standard approach to the problem requires knowing the distance between cameras and observed features in the scene, which is not directly available. Instead, we present a solution based on a Control Barrier Function (CBF) approach that uses a splitting of the original differential constraint to effectively remove the dependence on the unknown measurement error. Compared to the current literature, our approach gives strong robustness guarantees against bounded distance estimation errors. We showcase the proposed solution with the numerical simulations of a double integrator and a quadrotor tracking a trajectory while keeping the corners of a rectangular gate in the camera field of view.",
+      "journal": "2025 American Control Conference (ACC)",
+      "venue": "American Control Conference",
+      "venueLabel": "ACC",
       "subjects": []
     },
     {
@@ -911,6 +889,48 @@
       "subjects": []
     },
     {
+      "paperId": "70f949d7bb38c05bebaa3b8e3669106327d72142",
+      "title": "Obstacle avoidance and target attainment of planar quadrotors via control barrier function",
+      "authors": [
+        "Bilin Chang",
+        "Li-Jun Long"
+      ],
+      "year": 2024,
+      "date": "2024-12-02",
+      "citations": 2,
+      "arxivId": "",
+      "doi": "10.1177/01423312241289991",
+      "url": "https://doi.org/10.1177/01423312241289991",
+      "abstract": "In this article, a safety-critical controller and a novel algorithm based on a quadratic program for a class of planar quadrotors are proposed to ensure obstacle avoidance and target attainment. First, we define a circular safe region and design a safety-critical controller based on the control barrier function. Also, the designed controller can guarantee that the planar quadrotor remains within the safe region and eventually reaches the center of the safe region. Second, we design an algorithm to generate a sequence of safe regions that progressively approach the target point. With the designed controller, the planar quadrotor gradually reaches the center of each safe region and eventually reaches the target point. Finally, the effectiveness of the proposed controller and algorithm is verified through two simulation experiments.",
+      "journal": "Transactions of the Institute of Measurement and Control",
+      "venue": "Transactions of the Institute of Measurement and Control",
+      "venueLabel": "Transactions of the Institute of Measurement and Control",
+      "subjects": []
+    },
+    {
+      "paperId": "36513c4ea3fc2c19c7cbd54d2379bd831e12dd02",
+      "title": "Train Safety Control Based on Deep Deterministic Policy Gradient with Control Barrier Function",
+      "authors": [
+        "Guo-Teng Wang",
+        "Ji-Dong Lv",
+        "Hongjie Liu",
+        "Ming Chai",
+        "Tao Tang",
+        "Wen-Tao Zhang"
+      ],
+      "year": 2024,
+      "date": "2024-10-18",
+      "citations": 2,
+      "arxivId": "",
+      "doi": "10.1109/ICNSC62968.2024.10760112",
+      "url": "https://doi.org/10.1109/ICNSC62968.2024.10760112",
+      "abstract": "Train Relative Distance Braking Mode (RDBM) has great potential to increase line capacity by enabling shorter following distances based on train-to-train communication in-formation. However, it is difficult for traditional train control methods to ensure avoidance of potential collision risks in RDBM while dealing with the nonlinearity and uncertainty of train dynamics. In this paper, a novel train safety control method combining Deep Deterministic Policy Gradient (DDPG) and Control Barrier Function(Cbf)is proposed. Firstly, the safety constraint set for adjacent trains, considering their braking capabilities, is analyzed, and the uncertainty of train dynamics is modeled using a Gaussian process. Secondly, DDPG is used to explore the optimal control strategy under the action of uncertain train dynamics, and CBF provides compensation control input to ensure safety during the learning process. Then, a DDPG-CBF algorithm is presented to achieve efficient safety controller design and implementation. Finally, sufficient numerical simulations demonstrate that, compared with DDPG algorithm alone, the DDPG-CBF algorithm can not only ensure the safe and stable operation of trains, but also learn train control strategies expe-ditiously and accurately under different operating environments, with an average efficiency increase of 38.94 %.",
+      "journal": "2024 International Conference on Networking, Sensing and Control (ICNSC)",
+      "venue": "International Conference on Networking, Sensing and Control",
+      "venueLabel": "International Conference on Networking, Sensing and Control",
+      "subjects": []
+    },
+    {
       "paperId": "ee3cc806277772b461f5daf175d559fe524e6daf",
       "title": "Multi-rotor UAV path planning based on Model Predictive Control and Control Barrier Function",
       "authors": [
@@ -928,6 +948,25 @@
       "journal": "2024 36th Chinese Control and Decision Conference (CCDC)",
       "venue": "Chinese Control and Decision Conference",
       "venueLabel": "Chinese Control and Decision Conference",
+      "subjects": []
+    },
+    {
+      "paperId": "fc65f8c4491bdbff0f484328d0050286ea9b8f27",
+      "title": "An Energy Shaping-Based Control Barrier Function for Constrained Control of Robot Manipulator",
+      "authors": [
+        "T. Tamba",
+        "Bin Hu"
+      ],
+      "year": 2024,
+      "date": "2024-07-05",
+      "citations": 1,
+      "arxivId": "",
+      "doi": "",
+      "url": "https://www.semanticscholar.org/paper/fc65f8c4491bdbff0f484328d0050286ea9b8f27",
+      "abstract": "",
+      "journal": "2024 14th Asian Control Conference (ASCC)",
+      "venue": "Asian Control Conference",
+      "venueLabel": "Asian Control Conference",
       "subjects": []
     },
     {
@@ -951,25 +990,6 @@
       "subjects": []
     },
     {
-      "paperId": "fc65f8c4491bdbff0f484328d0050286ea9b8f27",
-      "title": "An Energy Shaping-Based Control Barrier Function for Constrained Control of Robot Manipulator",
-      "authors": [
-        "T. Tamba",
-        "Bin Hu"
-      ],
-      "year": 2024,
-      "date": "2024-07-05",
-      "citations": 1,
-      "arxivId": "",
-      "doi": "",
-      "url": "https://www.semanticscholar.org/paper/fc65f8c4491bdbff0f484328d0050286ea9b8f27",
-      "abstract": "",
-      "journal": "2024 14th Asian Control Conference (ASCC)",
-      "venue": "Asian Control Conference",
-      "venueLabel": "Asian Control Conference",
-      "subjects": []
-    },
-    {
       "paperId": "b871ee44f68bb5001696d00b49c17275774fee27",
       "title": "Safe Consensus Tracking With Guaranteed Full State and Input Constraints: A Control Barrier Function-Based Approach",
       "authors": [
@@ -987,6 +1007,27 @@
       "journal": "IEEE Transactions on Automatic Control",
       "venue": "IEEE Transactions on Automatic Control",
       "venueLabel": "TAC",
+      "subjects": []
+    },
+    {
+      "paperId": "7a9434acae747a0e4de8309a49384cdba8040d52",
+      "title": "Constrained Moving Path Following Control for UAV With Robust Control Barrier Function",
+      "authors": [
+        "Ze-Wei Zheng",
+        "Jiazhe Li",
+        "Zhiyuan Guan",
+        "Zongyu Zuo"
+      ],
+      "year": 2023,
+      "date": "2023-07-01",
+      "citations": 50,
+      "arxivId": "",
+      "doi": "10.1109/JAS.2023.123573",
+      "url": "https://doi.org/10.1109/JAS.2023.123573",
+      "abstract": "This paper studies the moving path following (MPF) problem for fixed-wing unmanned aerial vehicle (UAV) under output constraints and wind disturbances. The vehicle is required to converge to a reference path moving with respect to the inertial frame, while the path following error is not expected to violate the predefined boundaries. Differently from existing moving path following guidance laws, the proposed method removes complex geometric transformation by formulating the moving path following problem into a second-order time-varying control problem. A nominal moving path following guidance law is designed with disturbances and their derivatives estimated by high-order disturbance observers. To guarantee that the path following error will not exceed the prescribed bounds, a robust control barrier function is developed and incorporated into controller design with quadratic program based framework. The proposed method does not require the initial position of the UAV to be within predefined boundaries. And the safety margin concept makes error-constraint be respected even if in a noisy environment. The proposed guidance law is validated through numerical simulations of shipboard landing and hardware-in-the-loop (HIL) experiments.",
+      "journal": "IEEE/CAA Journal of Automatica Sinica",
+      "venue": "IEEE/CAA Journal of Automatica Sinica",
+      "venueLabel": "Automatica",
       "subjects": []
     },
     {
@@ -1114,25 +1155,6 @@
       "subjects": []
     },
     {
-      "paperId": "4a7678b79149c2bf9f40d63ca1109d060b997623",
-      "title": "Safe Control Synthesis for Multicopter via Control Barrier Function Backstepping",
-      "authors": [
-        "Jinrae Kim",
-        "Youdan Kim"
-      ],
-      "year": 2023,
-      "date": "2023-08-08",
-      "citations": 8,
-      "arxivId": "2308.04009",
-      "doi": "10.1109/CDC49753.2023.10383446",
-      "url": "https://doi.org/10.1109/CDC49753.2023.10383446",
-      "abstract": "A safe controller for multicopter is proposed using control barrier function. Multicopter dynamics are reformulated to deal with mixed-relative-degree and non-strict-feedback-form dynamics, and a time-varying safe backstepping controller is designed. Despite the time-varying variation, it is proven that the control input can be obtained by solving quadratic programming with affine inequality constraints. The proposed controller does not utilize a cascade control system design, unlike existing studies on the safe control of multicopter. Various safety constraints on angular velocity, total thrust direction, velocity, and position can be considered. Numerical simulation results support that the proposed safe controller does not violate all safety constraints including low-and high-level dynamics.",
-      "journal": "2023 62nd IEEE Conference on Decision and Control (CDC)",
-      "venue": "IEEE Conference on Decision and Control",
-      "venueLabel": "CDC",
-      "subjects": []
-    },
-    {
       "paperId": "122fc585ea1f378893222d586df4d0dd91c4b1c1",
       "title": "Feasibility‐guaranteed safety‐critical control with high‐order control barrier function method",
       "authors": [
@@ -1151,6 +1173,25 @@
       "journal": "International Journal of Robust and Nonlinear Control",
       "venue": "International Journal of Robust and Nonlinear Control",
       "venueLabel": "IJRNC",
+      "subjects": []
+    },
+    {
+      "paperId": "4a7678b79149c2bf9f40d63ca1109d060b997623",
+      "title": "Safe Control Synthesis for Multicopter via Control Barrier Function Backstepping",
+      "authors": [
+        "Jinrae Kim",
+        "Youdan Kim"
+      ],
+      "year": 2023,
+      "date": "2023-08-08",
+      "citations": 8,
+      "arxivId": "2308.04009",
+      "doi": "10.1109/CDC49753.2023.10383446",
+      "url": "https://doi.org/10.1109/CDC49753.2023.10383446",
+      "abstract": "A safe controller for multicopter is proposed using control barrier function. Multicopter dynamics are reformulated to deal with mixed-relative-degree and non-strict-feedback-form dynamics, and a time-varying safe backstepping controller is designed. Despite the time-varying variation, it is proven that the control input can be obtained by solving quadratic programming with affine inequality constraints. The proposed controller does not utilize a cascade control system design, unlike existing studies on the safe control of multicopter. Various safety constraints on angular velocity, total thrust direction, velocity, and position can be considered. Numerical simulation results support that the proposed safe controller does not violate all safety constraints including low-and high-level dynamics.",
+      "journal": "2023 62nd IEEE Conference on Decision and Control (CDC)",
+      "venue": "IEEE Conference on Decision and Control",
+      "venueLabel": "CDC",
       "subjects": []
     },
     {
@@ -1963,7 +2004,7 @@
       ],
       "year": 2021,
       "date": "2021-09-19",
-      "citations": 163,
+      "citations": 165,
       "arxivId": "2109.09047",
       "doi": "10.1109/LRA.2021.3135569",
       "url": "https://doi.org/10.1109/LRA.2021.3135569",
@@ -2068,7 +2109,7 @@
       ],
       "year": 2023,
       "date": "2023-03-01",
-      "citations": 148,
+      "citations": 149,
       "arxivId": "",
       "doi": "10.1109/JAS.2023.123075",
       "url": "https://doi.org/10.1109/JAS.2023.123075",
@@ -3859,6 +3900,56 @@
   ],
   "arxiv": [
     {
+      "paperId": "arxiv:2612.04327v1",
+      "title": "Actor-Critic Neural Control Barrier Functions for Metric Temporal Logic Tasks",
+      "authors": [
+        "Shubham Sanjeev Kolhe",
+        "Jie Fu"
+      ],
+      "year": null,
+      "date": "2026-12-02",
+      "citations": 0,
+      "arxivId": "2612.04327v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.04327v1",
+      "abstract": "Recent works have developed control barrier function (CBF) based methods for enforcing safety and temporal constraints in robotic systems. However, synthesizing feedback controllers for nonlinear systems under metric temporal logic specifications remains challenging, due to the stringent timing requirements in metric temporal logic. The problem is especially difficult when both the controller and the certificate for satisfying the formula must be learned from data. In this paper, we propose an Actor-Critic Neural Control Barrier Function (AC-CBF) framework for jointly learning feedback policies and neural CBF certificates that satisfy a subclass of metric temporal logic tasks. We focus on specifications involving the bounded Until operator, where state constraints must be maintained until performance conditions are achieved before a prescribed deadlines,\n  for example, the system must stay in region A during time until region B is reached within a specific time frame. By leveraging the recursive property of the Until operator, we propose a new learning algorithm for a neural barrier critic using a Bellman-style target induced by the logical semantics of the specification. The actor is then optimized to satisfy a discrete-time control barrier condition through the learned critic. We then extend the learning framework to disjunction of metric temporal logic formulas with bounded until operators. Simulation results on holonomic and non-holonomic robotic navigation tasks show that the learned policies satisfy time-constrained goal-reaching objectives while avoiding obstacles. We further visualize the learned barrier functions to illustrate the time-dependent reachability structure captured by the critic.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO",
+        "cs.AI"
+      ]
+    },
+    {
+      "paperId": "arxiv:2612.03665v1",
+      "title": "Noise-Space Safety Corrector for Vision-Language-Action Models",
+      "authors": [
+        "Dohyun Kim",
+        "Kyungyoon Jung",
+        "Hyeongyu Kang",
+        "Taeyoung Yun",
+        "Jaewoo Lee",
+        "Jeongmin Park",
+        "Kyuil Sim",
+        "Woocheol Shin",
+        "Jinkyoo Park"
+      ],
+      "year": null,
+      "date": "2026-12-02",
+      "citations": 0,
+      "arxivId": "2612.03665v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.03665v1",
+      "abstract": "Vision-Language-Action (VLA) models have demonstrated strong generalization capabilities across diverse robotic manipulation tasks. However, physical deployment of these models requires satisfying safety constraints while retaining task performance. Existing approaches enforce safety by correcting actions during sampling or projecting them after generation. Although these approaches produce safe actions, they either ignore chunk level dependencies within action sequences or push actions away from the learned behavior of the pretrained policy, thereby degrading task performance. To address these limitations, we propose Noise Safe Corrector (NSC), a test-time safety filter that corrects the noise of a pretrained VLA policy. As the transformation from the noise to the action chunk is deterministic, we can optimize the noise to enforce safety constraints while taking chunk level dependencies into account and staying close to the learned behavior of the policy. To enforce safety constraints, we use a control barrier function (CBF) formulated in noise space and iteratively solve a quadratic program (QP), which has a closed-form solution. We further prove that NSC obtains a safe action chunk within a finite number of iterations under mild assumptions. Experiments across three simulation environments and real-world robotic tasks show that NSC outperforms baselines in terms of task success rate while satisfying safety constraints.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO"
+      ]
+    },
+    {
       "paperId": "arxiv:2612.01619v1",
       "title": "When Safety Certificates Become Attack Guides: Visual Attacks on Perception-Based Controllers",
       "authors": [
@@ -3908,7 +3999,7 @@
       ]
     },
     {
-      "paperId": "arxiv:2612.00945v1",
+      "paperId": "arxiv:2612.00945v2",
       "title": "Recovery-Aware Energy-Limiting Control Barrier Functions for Input-Constrained Quadrotors",
       "authors": [
         "WangYang Liu",
@@ -3917,10 +4008,10 @@
       "year": null,
       "date": "2026-12-01",
       "citations": 0,
-      "arxivId": "2612.00945v1",
+      "arxivId": "2612.00945v2",
       "doi": "",
-      "url": "https://arxiv.org/abs/2612.00945v1",
-      "abstract": "Quadrotors near thrust and body-rate limits in corridors must maintain lateral clearance and altitude safety under crosswinds, disturbances, and actuation delays. Urgent lateral braking tilts the airframe to redirect thrust for obstacle avoidance, reducing vertical lift margin and pushing motors toward saturation. We propose Budget-CBLF, a two-stage quadratic program (QP) safety filter that layers a recovery-aware energy-limiting control barrier function (CBF) above a lateral control-barrier-Lyapunov function (CBLF) and a vertical high-order CBF (HOCBF). The energy constraint bounds attitude-and-rate energy while dynamically expanding its budget during urgent recoveries and releasing it at a controlled rate, preserving primary safety slacks. Exploiting the quadrotor's structure, we derive exact closed-form pointwise compatibility conditions via linear programming duality in at most three scalar evaluations, plus an authority-loss bound, a convex tradeoff frontier, and practical invariance and return-time guarantees under execution residuals. In PX4/AirSim software-in-the-loop (SITL) tests under Niigata wind fields, Budget-CBLF achieves 29.8% shorter boundary exposure than HOCBF and over 95% less oscillation than FxT-CBF. Compared with Base-CBLF under adversarial roll, it reduces peak lateral offset by 10.38%, vertical slack by 49.5%, and pulse-width modulation (PWM) saturation by 80.02%. These results confirm that Budget-CBLF provides stronger safety and actuator protection under disturbances.",
+      "url": "https://arxiv.org/abs/2612.00945v2",
+      "abstract": "Quadrotors near thrust and body-rate limits in corridors must maintain lateral clearance and altitude safety under crosswinds, disturbances, and actuation delays. Urgent lateral braking tilts the airframe to redirect thrust for obstacle avoidance, reducing vertical lift margin and pushing motors toward saturation. To resolve this tradeoff without impeding urgent recovery, we propose Budget-CBLF, a two-stage quadratic program (QP) safety filter that adds a recovery-aware energy-limiting control barrier function (CBF) above a lateral control-barrier-Lyapunov function (CBLF) and a vertical high-order CBF (HOCBF). The energy constraint bounds attitude-and-rate energy while dynamically expanding its budget during urgent recoveries and releasing it at a controlled rate, preserving primary safety slacks. Exploiting the quadrotor's structure, we derive exact closed-form pointwise compatibility conditions via linear programming duality in at most three scalar evaluations, along with an authority-loss bound, a convex tradeoff frontier, and practical invariance and return-time guarantees under execution residuals. In PX4/AirSim software-in-the-loop (SITL) tests under Niigata wind fields, Budget-CBLF achieves 29.8\\% shorter boundary exposure than HOCBF and over 95\\% less oscillation than FxT-CBF. Compared with Base-CBLF under adversarial roll, it reduces peak lateral offset by 10.38\\%, vertical slack by 49.5\\%. These results confirm that Budget-CBLF provides stronger safety and actuator protection under disturbances.",
       "journal": "",
       "venue": "",
       "venueLabel": "arXiv",
@@ -4904,51 +4995,7 @@
         "cs.RO",
         "eess.SY"
       ]
-    },
-    {
-      "paperId": "arxiv:2611.12949v1",
-      "title": "Maze Runner: Autonomous Maze Navigation with Line-Based Localization and Control Barrier Functions",
-      "authors": [
-        "Alvaro J. Gaona",
-        "Lucas Gómez-Velayos",
-        "Peter Pasuy-Quevedo"
-      ],
-      "year": null,
-      "date": "2026-11-06",
-      "citations": 0,
-      "arxivId": "2611.12949v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.12949v1",
-      "abstract": "Maze navigation requires localization from sparse, repetitive geometry, planning through narrow corridors, and control that stays safe when the estimate or the map is wrong. We present Maze Runner, an open autonomy stack in C++ and ROS 2 that addresses these needs end to end on a simulated Husarion ROSbot XL with a 2D LiDAR in Gazebo. Perception extracts wall lines from each scan with RANSAC and total least squares, with per-line uncertainty. The same line front end feeds two estimators: an Extended Kalman Filter (EKF) that localizes against a line map built from the maze mesh, and an EKF SLAM variant that builds the line map online. Planning runs online on an inflated occupancy grid with A* plus line-of-sight shortcutting, or with a forward-only Hybrid A*. A nonlinear Model Predictive Controller (NMPC) tracks the plan while discrete-time Control Barrier Functions (CBFs) on world-frame LiDAR points keep the robot clear of walls and unmapped obstacles. The algorithms live in a ROS-free, unit-tested core library, and the whole stack builds and runs from a single reproducible environment. In simulation, the robot drives a 135 m route through the maze with 1.0 cm localization RMSE against the known map and 24 cm in SLAM mode, the planner returns a path in 6 ms, and the NMPC solves in 11.7 ms on average, never exceeding its 80 ms budget.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO",
-        "eess.SY"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.10214v1",
-      "title": "Control of Linear Dynamical Systems with Operational Constraints",
-      "authors": [
-        "Marcel Menner",
-        "Eugene Lavretsky"
-      ],
-      "year": null,
-      "date": "2026-11-06",
-      "citations": 0,
-      "arxivId": "2611.10214v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.10214v1",
-      "abstract": "This paper presents a method for designing servo-controllers that enforce operational constraints on multi-input multi-output linear time-invariant dynamical systems. The proposed method introduces a control augmentation that complements a baseline controller to ensure forward invariance of state/output trajectories within prescribed box constraints. The derivations of the control design are based on the Nagumo Theorem, the Comparison Lemma, and principles from min-norm optimal control akin to the theory of Control Barrier Functions. Importantly, an explicit piecewise-linear feedback control law is derived, which provides continuous enforcement of constraints without online optimization, enabling rigorous stability and robustness analysis via classical linear systems theory. Extensions to handle estimation errors in output feedback and integral action in proportional-integral control are provided. Theoretical results are validated through flight control simulation studies that demonstrate input/output constraint satisfaction, robustness to disturbances, and closed-loop stability. The proposed method offers a mathematically rigorous, practical, and analyzable alternative to common heuristic or optimization-intensive constrained control strategies.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "eess.SY"
-      ]
     }
   ],
-  "updated": "2026-12-03T03:35:25.479172+00:00"
+  "updated": "2026-12-03T10:58:16.760200+00:00"
 }
