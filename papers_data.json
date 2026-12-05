@@ -40,6 +40,71 @@
       "subjects": []
     },
     {
+      "paperId": "c17382d22153710cb528b2f31c9d9a83d7d63028",
+      "title": "Finite-time Convergent Control Barrier Functions with Feasibility Guarantees",
+      "authors": [
+        "Anni Li",
+        "Ying-Qing Chen",
+        "C. Cassandras",
+        "Wei Xiao"
+      ],
+      "year": 2026,
+      "date": "2026-03-23",
+      "citations": 2,
+      "arxivId": "2603.22445",
+      "doi": "10.48550/arXiv.2603.22445",
+      "url": "https://doi.org/10.48550/arXiv.2603.22445",
+      "abstract": "This paper studies the problem of finite-time convergence to a prescribed safe set for nonlinear systems whose initial states violate the safety constraints. Existing Control Lyapunov-Barrier Functions (CLBFs) can enforce recovery to the safe set but may suffer from the issue of chattering and they do not explicitly consider control bounds. To address these limitations, we propose a new Control Barrier Function (CBF) formulation that guarantees finite-time convergence to the safe set while ensuring feasibility under control constraints. Specifically, we strengthen the initially violated safety constraint by introducing a parameter which enables the exploitation of the asymptotic property of a CBF to converge to the safe set in finite time. Furthermore, the conditions for the existence of such a CBF under control bounds to achieve finite-time convergence are derived via reachability analysis and constraint comparison, providing a systematic approach for parameter design. A case study on 2D obstacle avoidance is presented to demonstrate the effectiveness and advantages of the proposed method.",
+      "journal": "ArXiv",
+      "venue": "arXiv.org",
+      "venueLabel": "arXiv.org",
+      "subjects": []
+    },
+    {
+      "paperId": "c38f5c889f9a6ffe36b8eee34083b5b3c668b4cd",
+      "title": "Exact-Time Safety Recovery using Time-Varying Control Barrier Functions with Optimal Barrier Tracking",
+      "authors": [
+        "Ying-Qing Chen",
+        "C. Cassandras",
+        "Wei Xiao",
+        "Anni Li"
+      ],
+      "year": 2026,
+      "date": "2026-03-19",
+      "citations": 1,
+      "arxivId": "2603.19119",
+      "doi": "10.48550/arXiv.2603.19119",
+      "url": "https://doi.org/10.48550/arXiv.2603.19119",
+      "abstract": "This paper is motivated by controllers developed for autonomous vehicles which occasionally result into conditions where safety is no longer guaranteed. We develop an exact-time safety recovery framework for any control-affine nonlinear system when its state is outside a safe region using time-varying Control Barrier Functions (CBFs) with optimal barrier tracking. Unlike conventional formulations that provide only conservative upper bounds on recovery time convergence, the proposed approach guarantees recovery to the safe set at a prescribed time. The key mechanism is an active barrier tracking condition that forces the barrier function to follow exactly a designer-specified recovery trajectory. This transforms safety recovery into a trajectory design problem. The recovery trajectory is parameterized and optimized to achieve optimal performance while preserving feasibility under input constraints, avoiding the aggressive corrective actions typically induced by conventional finite-time formulations. The safety recovery framework is applied to the roundabout traffic coordination problem for Connected and Automated Vehicles (CAVs), where any initially violated safe merging constraint is replaced by an exact-time recovery barrier constraint to ensure safety guarantee restoration before CAV conflict points are reached. Simulation results demonstrate improved feasibility and performance.",
+      "journal": "ArXiv",
+      "venue": "arXiv.org",
+      "venueLabel": "arXiv.org",
+      "subjects": []
+    },
+    {
+      "paperId": "5d8246cb5a47121643032202d37366fb10b0caf5",
+      "title": "Resilient Formation Containment for Multi-UAV Systems With Hybrid Safety Constraints and Prescribed-Time Recovery",
+      "authors": [
+        "Hua-Guang Shi",
+        "Tong-Qing Li",
+        "Zhuang-Zhuang Ma",
+        "Pan-Pan Zhu",
+        "Yi Zhou",
+        "Lei Shi"
+      ],
+      "year": 2026,
+      "date": "2026-10-01",
+      "citations": 1,
+      "arxivId": "",
+      "doi": "10.1109/TII.2026.3702937",
+      "url": "https://doi.org/10.1109/TII.2026.3702937",
+      "abstract": "Barycentric multiagent formations rely on strict spatial coupling, which inherently contradicts the local spatial decoupling needed for dynamic obstacle avoidance. This creates a fundamental spatiotemporal conflict in complex environments, as essential safety interventions introduce spatial deviations that disrupt the cooperative structure. To address this issue, we propose a hierarchical resilient formation containment framework (Hi-RFC). Instead of treating planning and control as isolated modules, Hi-RFC explicitly links global containment with local safety. A high-level multiagent reinforcement learning planner generates global spatiotemporal trajectories within a reduced-order state space. At the execution layer, a control barrier function (CBF) safety filter is integrated with an event-triggered prescribed-time control (PTC) law. The CBF strictly enforces local safety limits, while the PTC acts as a time-bounded energy compensator. It eliminates the residual repulsive potential energy and spatial errors caused by CBF interventions, mathematically guaranteeing that the distorted formation recovers and resynchronizes within a strictly defined time horizon. Simulations confirm that this architecture successfully resolves the spatiotemporal conflict, avoiding the deadlocks typical of artificial potential fields and the feasibility failures common in pure CBF approaches.",
+      "journal": "IEEE Transactions on Industrial Informatics",
+      "venue": "IEEE Transactions on Industrial Informatics",
+      "venueLabel": "IEEE Trans",
+      "subjects": []
+    },
+    {
       "paperId": "87df4a51740900f9939ae162b46eabd113a76360",
       "title": "Safety-Critical Control of Environmental Pressure Simulation Systems via Prescribed-Time Control Lyapunov–Barrier Function",
       "authors": [
@@ -122,6 +187,25 @@
       "journal": "Aerospace",
       "venue": "Aerospace",
       "venueLabel": "Aerospace",
+      "subjects": []
+    },
+    {
+      "paperId": "44225db42be2d017da0d530506b5b68b9b09f535",
+      "title": "Multiple Autonomous Underwater Vehicles Practical Prescribed-Time Formation Tracking Control With Collision-Free Constraints",
+      "authors": [
+        "Xiao-Hui Liu",
+        "Guang-Hong Yang"
+      ],
+      "year": 2026,
+      "date": "2026-10-01",
+      "citations": 0,
+      "arxivId": "",
+      "doi": "10.1109/TVT.2026.3709785",
+      "url": "https://doi.org/10.1109/TVT.2026.3709785",
+      "abstract": "This paper studies the practical prescribed-time collision-free formation tracking (PPT-CFT) control problem for multi-AUV (autonomous underwater vehicle) systems. A dual-layer collision avoidance framework is proposed. Specifically, a distributed state observer with a collision avoidance mechanism is designed first to generate collision-free command signals. Then, based on a zeroing control barrier function (ZCBF), a controller is designed to achieve PPT-CFT control. Compared with the existing works, the proposed method offers a simpler structure but provides stronger safety guarantees. Finally, simulation results are provided to illustrate the effectiveness of the developed approach. This study lays the foundation for future extensions to systems with model uncertainties.",
+      "journal": "IEEE Transactions on Vehicular Technology",
+      "venue": "IEEE Transactions on Vehicular Technology",
+      "venueLabel": "IEEE Trans",
       "subjects": []
     },
     {
@@ -2705,5 +2789,5 @@
       ]
     }
   ],
-  "updated": "2026-12-05T04:15:46.594148+00:00"
+  "updated": "2026-12-05T13:04:32.848254+00:00"
 }
