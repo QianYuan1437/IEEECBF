@@ -1503,6 +1503,27 @@
   ],
   "arxiv": [
     {
+      "paperId": "arxiv:2612.07820v1",
+      "title": "Perception-Driven Control Barrier Functions via Geometric Interaction Decomposition",
+      "authors": [
+        "Yiqing Fan",
+        "John Wen"
+      ],
+      "year": null,
+      "date": "2026-12-04",
+      "citations": 0,
+      "arxivId": "2612.07820v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.07820v1",
+      "abstract": "For mobile manipulators operating in geometrically crowded workspaces, perception-driven control barrier functions (CBFs) face a representation problem: dense point clouds produce many redundant constraints, while nearest-sample representations can switch between nearby surfaces. Our design is motivated by explicit geometry, where a corner represented by separate surface primitives naturally suggests distinct geometric interactions. We present Geometric Interaction Decomposition CBF (GID-CBF), which seeks to recover analogous interaction-level structure from sampled geometry. GID-CBF detects locally coherent interaction basins and constructs one compact safety filter row from each basin without explicit object segmentation or primitive fitting. We evaluate GID-CBF on a real Kinova Jaco2 manipulator using a fixed, depth-derived corner scene, with nearest-point, top-2, top-3, and all-points references under the same control protocol. The all-points method uses 2647 active rows, whereas GID-CBF uses 2.04 rows on average. Its P95 commanded joint velocity variation is 2.77 deg/s, compared with 1.15 deg/s for all-points and 31.37-57.24 deg/s for nearest and top-k references. GID-CBF therefore provides a compact intermediate representation between dense pointwise constraints and unstable nearest-sample selection.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO"
+      ]
+    },
+    {
       "paperId": "arxiv:2612.06244v1",
       "title": "How and Why to Train Your Control Barrier-Value Function",
       "authors": [
@@ -2577,31 +2598,7 @@
         "cs.RO",
         "eess.SY"
       ]
-    },
-    {
-      "paperId": "arxiv:2611.11996v2",
-      "title": "OASIS: Optimization-Aware Subgoal Inference with Safety Constraints for Autonomous Mobile Robot Navigation",
-      "authors": [
-        "Arian Hajizadeh",
-        "Javad Pourrafi Arabani",
-        "Negar Shenavar",
-        "Sana Bashiri",
-        "Seyed Majid Esmailzadeh"
-      ],
-      "year": null,
-      "date": "2026-11-09",
-      "citations": 0,
-      "arxivId": "2611.11996v2",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.11996v2",
-      "abstract": "Navigation in dynamic environments requires mobile robots to make progress toward their goals while respecting motion limits and avoiding surrounding obstacles. Learned subgoal policies can guide model predictive control beyond its local prediction horizon, but a geometrically suitable subgoal does not necessarily lead to a successfully solved control problem. This paper proposes OASIS, a hierarchical navigation framework that incorporates recent optimization outcomes into reinforcement learning-based subgoal generation. A high-level policy trained using Soft Actor--Critic generates local subgoals, while a nonlinear model predictive controller tracks them subject to motion limits, geometric collision-avoidance constraints, and embedded high-order control barrier function constraints. The outcomes of controller optimizations over each subgoal interval are summarized and provided to the policy at its next decision, without requiring additional optimization calls. The framework is evaluated in five navigation scenarios with static and moving obstacles, including dense interactions and sensing uncertainty. Comparisons with hierarchical and direct-goal control variants show that OASIS achieves the highest aggregate navigation success. Matched comparisons across three training seeds further show a consistent success advantage over the otherwise identical hierarchy without optimization-status input. The selected-policy comparison also shows fewer primary optimization failures with similar mean controller time.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO"
-      ]
     }
   ],
-  "updated": "2026-12-06T17:41:41.872440+00:00"
+  "updated": "2026-12-07T04:12:54.252099+00:00"
 }
