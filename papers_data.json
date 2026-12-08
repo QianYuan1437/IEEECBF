@@ -327,7 +327,7 @@
       ],
       "year": 2016,
       "date": "2016-09-21",
-      "citations": 3322,
+      "citations": 3341,
       "arxivId": "1609.06408",
       "doi": "10.1109/TAC.2016.2638961",
       "url": "https://doi.org/10.1109/TAC.2016.2638961",
@@ -576,7 +576,7 @@
       ],
       "year": 2023,
       "date": "2023-10-24",
-      "citations": 123,
+      "citations": 124,
       "arxivId": "2310.15478",
       "doi": "10.1109/ICRA57147.2024.10610418",
       "url": "https://doi.org/10.1109/ICRA57147.2024.10610418",
@@ -1503,6 +1503,56 @@
   ],
   "arxiv": [
     {
+      "paperId": "arxiv:2612.11025v1",
+      "title": "SPARE: Learning Safety-Aware Shared Control of Quadrotors",
+      "authors": [
+        "Haotian Wang",
+        "Zhonghan Tang",
+        "Chenhui Li",
+        "Yubo Dong",
+        "Yuyang Tian",
+        "Zhen Dong",
+        "Xin Peng",
+        "Jianan Li",
+        "Bin Zhao",
+        "Zhigang Wang"
+      ],
+      "year": null,
+      "date": "2026-12-07",
+      "citations": 0,
+      "arxivId": "2612.11025v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.11025v1",
+      "abstract": "Quadrotor teleoperation in dense, unstructured environments is challenging because pilots must issue velocity commands while continuously managing local collision risk. Shared control can reduce this burden where control authority is distributed between a pilot and an autonomous system to achieve safer execution. Existing methods, like shared control in navigation or landing, often rely on predefined goals or task signals, leaving open how to learn local obstacle avoidance when the pilot continuously determines the desired motion. We present SPARE, a shared control method for quadrotor obstacle avoidance assistance using end-to-end residual reinforcement learning. Given local LiDAR observations and proprioceptive state, SPARE directly predicts a velocity correction and adds it to the original pilot command to form the assisted command. SPARE therefore requires no intent inference, global goal, or reference path. SPARE augments PPO with a risk estimator to evaluate both the pilot and assisted commands, using them to regularize the actor update and shape the reward respectively. This allows the policy to better balance fidelity to the pilot with collision avoidance. We train SPARE in Isaac Sim and evaluate it with a lightweight deployment velocity guard in Gazebo and on a physical quadrotor. Across 600 simulation trials, SPARE achieves 88.0% success (68.3% without the guard), compared with 65.7% for a standard PPO policy that directly predicts velocity, 58.8% for a guarded control barrier function (CBF) filter, and 41.8% for local MPC planning. It also lowers proximity exposure, preserves pilot intent more faithfully, and transfers directly to physical flight under LiDAR-equivalent perception, while outperforming CBF and MPC in a user study.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO"
+      ]
+    },
+    {
+      "paperId": "arxiv:2612.09062v1",
+      "title": "High-Order Control Barrier Function Adaptation in SE(3)",
+      "authors": [
+        "Nicholas Mohammad",
+        "Nicola Bezzo"
+      ],
+      "year": null,
+      "date": "2026-12-05",
+      "citations": 0,
+      "arxivId": "2612.09062v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.09062v1",
+      "abstract": "Safe navigation of Unmanned Aerial Vehicles (UAVs) in cluttered environments remains a challenging problem in robotics. While Model Predictive Contouring Control (MPCC) offers high-performance trajectory tracking, it often lacks rigorous safety assurances in the presence of complex obstacle geometries. Conversely, Control Barrier Functions (CBFs) can provide these formal guarantees but are restricted to simple dynamic systems. To address these challenges, we propose a High-Order Control Barrier Function (HOCBF) enabled MPCC framework that enforces safety constraints derived from a receding-horizon, swept elliptical safety corridor. To ensure feasibility across diverse obstacle geometries, we employ a Soft Actor-Critic (SAC) policy to dynamically adapt the HOCBF gain parameters at runtime. The approach is validated with extensive simulation and experimental studies on UAV navigation in cluttered environments.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO"
+      ]
+    },
+    {
       "paperId": "arxiv:2612.07820v1",
       "title": "Perception-Driven Control Barrier Functions via Geometric Interaction Decomposition",
       "authors": [
@@ -1649,7 +1699,7 @@
       ]
     },
     {
-      "paperId": "arxiv:2612.00945v3",
+      "paperId": "arxiv:2612.00945v4",
       "title": "Recovery-Aware Energy-Limiting Control Barrier Functions for Input-Constrained Quadrotors",
       "authors": [
         "Wangyang Liu",
@@ -1658,10 +1708,10 @@
       "year": null,
       "date": "2026-12-01",
       "citations": 0,
-      "arxivId": "2612.00945v3",
+      "arxivId": "2612.00945v4",
       "doi": "",
-      "url": "https://arxiv.org/abs/2612.00945v3",
-      "abstract": "Quadrotors near thrust and body-rate limits in corridors must maintain lateral clearance and altitude safety under crosswinds, disturbances, and actuation delays. Urgent lateral braking tilts the airframe to redirect thrust for obstacle avoidance, reducing vertical lift margin and pushing motors toward saturation. To resolve this tradeoff without impeding urgent recovery, we propose Budget-CBLF, a two-stage quadratic program (QP) safety filter that adds a recovery-aware energy-limiting control barrier function (CBF) above a lateral control-barrier-Lyapunov function (CBLF) and a vertical high-order CBF (HOCBF). The energy constraint bounds attitude-and-rate energy while dynamically expanding its budget during urgent recoveries and releasing it at a controlled rate, preserving primary safety slacks. Exploiting the quadrotor's structure, we derive exact closed-form pointwise compatibility conditions via linear programming duality in at most three scalar evaluations, along with an authority-loss bound, a convex tradeoff frontier, and practical invariance and return-time guarantees under execution residuals. In PX4/AirSim software-in-the-loop (SITL) tests under Niigata wind fields, Budget-CBLF achieves 29.8\\% shorter boundary exposure than HOCBF and over 95\\% less oscillation than FxT-CBF. Compared with Base-CBLF under adversarial roll, it reduces peak lateral offset by 10.38\\%, vertical slack by 49.5\\%. These results confirm that Budget-CBLF provides stronger safety and actuator protection under disturbances.",
+      "url": "https://arxiv.org/abs/2612.00945v4",
+      "abstract": "Quadrotors operating near thrust and angular-rate limits in narrow corridors must balance lateral obstacle avoidance against altitude safety under crosswinds and disturbances. Urgent lateral braking requires large airframe tilts, which narrows vertical lift margin and pushes motors toward saturation. To manage this tradeoff without hindering emergency recovery, we propose Budget-CBLF, a two-stage quadratic program (QP) safety filter that augments lateral and vertical safety barriers with a recovery-aware energy-limiting control barrier function (CBF). The added constraint bounds attitude-and-rate energy while dynamically expanding its budget during urgent recoveries and releasing it gradually, without degrading primary safety slacks. Exploiting the quadrotor's input structure via linear programming duality, we derive exact pointwise compatibility conditions verifiable in at most three scalar evaluations, together with a directional authority-loss bound, a convex single-step tradeoff frontier, and residual-aware practical invariance and return-time guarantees. In PX4/AirSim software-in-the-loop (SITL) tests, Budget-CBLF cuts outside-band exposure by 38.1\\% relative to HOCBF and lowers roll--pitch angular-rate oscillation by 44.2\\% relative to FxT-CBF during emergency recovery. Compared with Base-CBLF under adversarial roll, it reduces peak lateral offset by 10.4\\% and peak vertical slack by 49.5\\%. These results demonstrate that dynamic energy budgeting preserves actuator margin and corridor safety without compromising emergency recovery.",
       "journal": "",
       "venue": "",
       "venueLabel": "arXiv",
@@ -2553,52 +2603,7 @@
       "subjects": [
         "math.OC"
       ]
-    },
-    {
-      "paperId": "arxiv:2611.13067v1",
-      "title": "Control Barrier Functions for Counting Tasks in Multi-Agent Systems",
-      "authors": [
-        "Georgios Mitsos",
-        "Sofie Haesaert",
-        "Siyuan Liu"
-      ],
-      "year": null,
-      "date": "2026-11-09",
-      "citations": 0,
-      "arxivId": "2611.13067v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.13067v1",
-      "abstract": "Multi-agent systems increasingly operate in dynamic environments and execute complex tasks that require coordination, posing significant computational challenges. Counting tasks, which require a minimum number of agents to satisfy a given condition, arise naturally in such systems. Examples include surveillance tasks, where at least m drones must continuously monitor a critical area, and emergency-response tasks, where at least m robots must converge to an incident location. The identities of the agents assigned to these tasks may change dynamically depending on their states, input bounds, and individual objectives. In this work, we propose a control barrier function (CBF)-based framework for enforcing counting invariance and counting convergence tasks, without explicitly assigning agents or enumerating all possible subteams. We develop a recursion-based method for constructing differentiable CBFs for counting tasks. The resulting CBF constraints are incorporated into quadratic programs, enabling online controller synthesis. Numerical experiments demonstrate scalability to large multi-agent systems, while a multi-drone emergency-response case study illustrates the satisfaction of counting tasks.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "eess.SY"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.12378v1",
-      "title": "Safety-Constrained Intelligent Control of a 2-DOF Robotic Manipulator Using Control Barrier Functions",
-      "authors": [
-        "Gabriel da Silva Lima",
-        "Made Widhi Surya Atman",
-        "Wallace Moreira Bessa"
-      ],
-      "year": null,
-      "date": "2026-11-09",
-      "citations": 0,
-      "arxivId": "2611.12378v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.12378v1",
-      "abstract": "Control barrier function (CBF) filters depend on dynamic models that can be inaccurate when their parameters and external forces are uncertain. This paper investigates a radial basis function (RBF) neural network compensator whose output is shared by a Cartesian tracking controller and a joint-space CBF filter. An auxiliary state driven by the difference between requested and applied torques corrects the learning signal, reducing the direct influence of filter intervention on adaptation. A two-link manipulator is evaluated through constrained regulation, ablations, matched uncertainty and disturbance trials, and operating-range and timing studies. The results demonstrate that the proposed controller improves tracking while maintaining joint, velocity, and torque limits under parameter uncertainty, and that both the shared compensation and the auxiliary correction contribute to this improvement.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO",
-        "eess.SY"
-      ]
     }
   ],
-  "updated": "2026-12-07T22:27:32.986010+00:00"
+  "updated": "2026-12-08T08:10:53.270850+00:00"
 }
