@@ -87,26 +87,6 @@
       "subjects": []
     },
     {
-      "paperId": "02301ae688ec44bc25cd5660fc9b0736198f1be6",
-      "title": "Thrust-constrained, Soft-Landing of Spacecraft in Hazardous Terrains using a combined Sliding Mode-Control Barrier Function based Guidance Strategy",
-      "authors": [
-        "Vignesh Cg",
-        "Sa-Chit Rao",
-        "Debasish Ghose"
-      ],
-      "year": 2026,
-      "date": "2026-07-01",
-      "citations": 0,
-      "arxivId": "",
-      "doi": "10.1109/VSS69650.2026.11655700",
-      "url": "https://doi.org/10.1109/VSS69650.2026.11655700",
-      "abstract": "Soft landing in the presence of hazardous terrain remains a critical and challenging problem in a spacecraft landing mission. The problem is more daunting when environmental uncertainties/disturbances are considered. Further, the presence of terrain features such as boulders, craters, and uneven topography in the vicinity of the designated landing location pose challenges. This paper explores a sliding-mode-based landing guidance for robustness against matched bounded uncertainties, encountered during terminal descent. To provide safety guarantees in a hazardous terrain, a Control Barrier Function (CBF) based safety filter that minimally modifies the nominal Sliding Mode (SM) based guidance law is developed while honoring the thrust constraints. A time-varying altitude barrier function is used as an upper bound for the vertical motion, thereby ensuring that the landing mission is completed within a predefined time. Simulation results demonstrate robustness and safety of the proposed guidance framework.",
-      "journal": "2026 IEEE 18th International Workshop on Variable Structure Systems (VSS)",
-      "venue": "International Workshop on Variable Structure Systems",
-      "venueLabel": "IEEE",
-      "subjects": []
-    },
-    {
       "paperId": "4ec242123526e060e8f0a1e33a71c0032c4692f1",
       "title": "Distributed Execution of Signal Temporal Logic Tasks in Open Networked Robotic System via Predefined-Time Control",
       "authors": [
@@ -125,6 +105,26 @@
       "journal": "IEEE Transactions on Automation Science and Engineering",
       "venue": "IEEE Transactions on Automation Science and Engineering",
       "venueLabel": "IEEE Trans",
+      "subjects": []
+    },
+    {
+      "paperId": "02301ae688ec44bc25cd5660fc9b0736198f1be6",
+      "title": "Thrust-constrained, Soft-Landing of Spacecraft in Hazardous Terrains using a combined Sliding Mode-Control Barrier Function based Guidance Strategy",
+      "authors": [
+        "Vignesh Cg",
+        "Sa-Chit Rao",
+        "Debasish Ghose"
+      ],
+      "year": 2026,
+      "date": "2026-07-01",
+      "citations": 0,
+      "arxivId": "",
+      "doi": "10.1109/VSS69650.2026.11655700",
+      "url": "https://doi.org/10.1109/VSS69650.2026.11655700",
+      "abstract": "Soft landing in the presence of hazardous terrain remains a critical and challenging problem in a spacecraft landing mission. The problem is more daunting when environmental uncertainties/disturbances are considered. Further, the presence of terrain features such as boulders, craters, and uneven topography in the vicinity of the designated landing location pose challenges. This paper explores a sliding-mode-based landing guidance for robustness against matched bounded uncertainties, encountered during terminal descent. To provide safety guarantees in a hazardous terrain, a Control Barrier Function (CBF) based safety filter that minimally modifies the nominal Sliding Mode (SM) based guidance law is developed while honoring the thrust constraints. A time-varying altitude barrier function is used as an upper bound for the vertical motion, thereby ensuring that the landing mission is completed within a predefined time. Simulation results demonstrate robustness and safety of the proposed guidance framework.",
+      "journal": "2026 IEEE 18th International Workshop on Variable Structure Systems (VSS)",
+      "venue": "International Workshop on Variable Structure Systems",
+      "venueLabel": "IEEE",
       "subjects": []
     },
     {
@@ -1706,5 +1706,5 @@
       ]
     }
   ],
-  "updated": "2026-12-10T11:16:41.170037+00:00"
+  "updated": "2026-12-10T19:23:05.893705+00:00"
 }
