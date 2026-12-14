@@ -1503,6 +1503,51 @@
   ],
   "arxiv": [
     {
+      "paperId": "arxiv:2612.18953v1",
+      "title": "Resilient Planning of Heterogeneous Robot Teams Under Signal Temporal Logic Specifications",
+      "authors": [
+        "Yibo Zhang",
+        "Naifu Zhang",
+        "Jinting Guan",
+        "Xiao Yu"
+      ],
+      "year": null,
+      "date": "2026-12-11",
+      "citations": 0,
+      "arxivId": "2612.18953v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.18953v1",
+      "abstract": "Online emergency-response missions necessitate heterogeneous robot teams to adapt to dynamic task arrivals and deletions under stringent temporal constraints while ensuring safety. However, directly solving the coupled task-allocation and trajectory-optimization problem is computationally intractable due to its inherent combinatorial complexity. This paper investigates the resilient planning problem for heterogeneous multi-robot teams subject to signal temporal logic (STL) specifications. We propose a hierarchical two-layer framework: at the mission level, a task planner updates robot queues by lexicographically minimizing temporal-relaxation (TR) metrics for bounded dwell-window shrinkage; at the execution level, a path planner guarantees inter-robot safety via a control barrier function (CBF)-based safety filter. The synergy between these layers enables real-time adaptation to safety-induced delays and dynamic mission updates. Simulation results demonstrate the efficacy and resilience of the proposed framework, achieving high budget-admissible task completion rates while maintaining collision-free execution.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "eess.SY"
+      ]
+    },
+    {
+      "paperId": "arxiv:2612.17736v1",
+      "title": "How To Integrate Control Barrier Functions into Reinforcement Learning for Safe Robot Navigation: A Comparative Study",
+      "authors": [
+        "Manohari Goarin",
+        "Mrunal Sarvaiya",
+        "Giuseppe Loianno"
+      ],
+      "year": null,
+      "date": "2026-12-10",
+      "citations": 0,
+      "arxivId": "2612.17736v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.17736v1",
+      "abstract": "Reinforcement learning (RL) provides a flexible framework for robot navigation by learning long-horizon behaviors that balance multiple task objectives. However, goal reaching and collision avoidance are naturally conflicting objectives, and it remains unclear where and how safety constraints should be integrated into the learning process. Control Barrier Functions (CBFs) provide a principled framework for enforcing safety, but existing works typically evaluate only a subset of CBF-RL integration strategies and performance metrics. To address this gap, we present a comparative study of CBF integration for robot navigation, including CBF-based reward penalties, environment-level safety filtering, differentiable policy-level filtering, and augmented variants that penalize filter intervention. We evaluate six framework families in densely cluttered obstacle environments across training efficiency, convergence, task performance, safety, filter reliance, and trajectory smoothness. Our results show that no integration strategy uniformly dominates across all metrics and that relative performance depends strongly on the conflict between goal reaching and safety. Vanilla PPO provides the highest sample and wall-clock efficiency but is sensitive to high safety penalties, while environment-level filtering provides a competitive compromise between task performance, safety, and seed consistency. Finally, when examined without the safety filter, evaluation shows that policies trained with safety filters can learn actions that require less intervention but remain heavily dependent on the filter.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "cs.RO"
+      ]
+    },
+    {
       "paperId": "arxiv:2612.17024v1",
       "title": "DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models",
       "authors": [
@@ -1952,8 +1997,8 @@
       ]
     },
     {
-      "paperId": "arxiv:2611.41549v1",
-      "title": "Safe and Effective Physical Human-Robot Interaction via Directional Kinetic Energy Limitation",
+      "paperId": "arxiv:2611.41549v2",
+      "title": "Directional Kinetic Energy Limitation for Safe and Effective Physical Human-Robot Interaction",
       "authors": [
         "Riccardo Zanella",
         "Wesley Roozing",
@@ -1962,10 +2007,10 @@
       "year": null,
       "date": "2026-11-30",
       "citations": 0,
-      "arxivId": "2611.41549v1",
+      "arxivId": "2611.41549v2",
       "doi": "",
-      "url": "https://arxiv.org/abs/2611.41549v1",
-      "abstract": "In physical human-robot interaction, limiting the robot's kinetic energy is a common strategy to ensure contact safety. For an anticipated contact direction, the kinetic energy associated with motion toward the contact may account for only a fraction of the robot's total kinetic energy. A bound on total kinetic energy also restricts complementary motion and retreat, potentially slowing task execution. In this letter, we introduce a one-sided directional kinetic-energy limit that isolates the approach component through a dynamically consistent decomposition of the robot's kinetic energy. We enforce this limit using a control barrier function in a quadratic program that computes the smallest admissible correction to the nominal joint torques. We show that, for a given energy budget, the directional bound can admit a wider range of robot velocities while retaining the prescribed limit on approach energy. Four experiments on a redundant manipulator demonstrate selective regulation of motion toward the anticipated contact. At the same energy budget, the proposed filter achieves approximately four times the peak end-effector speed of a total kinetic-energy filter.",
+      "url": "https://arxiv.org/abs/2611.41549v2",
+      "abstract": "In physical human-robot interaction, limiting the kinetic energy involved in a potential collision is an established safety strategy acknowledged in international safety standards. For an anticipated contact direction, the energy associated with motion toward the contact may represent only a fraction of the robot's total kinetic energy. Limiting total kinetic energy also restricts motion unrelated to that contact, potentially degrading task performance. In this letter, we introduce a unilateral directional kinetic-energy limit that isolates the approach component through a dynamically consistent energy decomposition. A control barrier function enforced through a quadratic program minimally modifies the nominal joint torques. We show that, for the same energy budget representing the relevant safety metric, the directional bound admits a wider range of robot velocities while preserving the prescribed limit on approach energy. Four experiments on a redundant manipulator demonstrate selective regulation of motion toward the anticipated contact. At the same energy budget, the proposed filter achieves approximately four times the peak end-effector speed of a total kinetic-energy filter.",
       "journal": "",
       "venue": "",
       "venueLabel": "arXiv",
@@ -2549,73 +2594,7 @@
         "eess.SY",
         "math.OC"
       ]
-    },
-    {
-      "paperId": "arxiv:2611.18390v1",
-      "title": "CS-MPC: Contraction-Certified Sampling-Based MPC for Nonlinear Systems Under Uncertainty",
-      "authors": [
-        "Yashwanth Kumar Nakka"
-      ],
-      "year": null,
-      "date": "2026-11-13",
-      "citations": 0,
-      "arxivId": "2611.18390v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.18390v1",
-      "abstract": "We present contraction-certified sampling-based model predictive control (CS-MPC) for tracking and safety of nonlinear robotic systems under parametric uncertainty, disturbances, and safety constraints that are revealed online. CS-MPC uses a contraction-certified tracking feedback inside every sampled rollout, which concentrates the rollouts around the reference, and an execution layer that verifies the applied input using a quantile-tightened discrete-time control barrier function condition. We derive a verification procedure for nonlinear contraction of the feedback-closed dynamics, and we prove a finite-sample stochastic stability bound and a mission-level probabilistic safety guarantee. We validate CS-MPC in simulation on a rover, a quadrotor, and an asteroid landing. When compared with standard model predictive path integral (MPPI) control, CS-MPC attains the same tracking error with 7 to 20 times fewer rollouts for the rover, and a 2 to 4 times lower tracking error for the quadrotor, with no safety violations in 200 Monte Carlo missions.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "eess.SY",
-        "cs.RO"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.17859v1",
-      "title": "Per-Agent-Safe Navigation of Globally Driven Robot Collectives via Affine Field Design",
-      "authors": [
-        "Seunghwan Jang",
-        "Steven Ceron",
-        "Wei Xiao"
-      ],
-      "year": null,
-      "date": "2026-11-13",
-      "citations": 0,
-      "arxivId": "2611.17859v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.17859v1",
-      "abstract": "Safe navigation of robot collectives requires coordinating motion and deformation so that the collective can traverse constrained environments while ensuring each robot's safety. Existing controllers for swarmalator collectives largely rely on local control, where each robot receives an individual command, which causes the control and communication requirements to grow with the number of agents. We introduce a broadcast control formulation in which a single spatially affine field governs both the motion and deformation of the collective. The scalar component of the field regulates collective size, and its spatial gradient generates collective translation through non-reciprocal interactions. Both components enter the collective dynamics directly, which allows per-robot wall, actuation, and cohesion constraints to be enforced using control barrier functions within a single quadratic program for the whole collective. The resulting controller continuously adapts the collective size to the local environment, and enables safe passage through corridors narrower than the unconstrained collective without pre-planned resizing. We further derive how the available actuation budget determines the reachable speed and minimum passable corridor width, and we demonstrate that two independently driven collectives can simultaneously traverse a shared junction using distinct fixed phase labels without inter-collective coordination.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.RO"
-      ]
-    },
-    {
-      "paperId": "arxiv:2611.17076v1",
-      "title": "Adaptive Constraint Sampling for Stochastic Gradient Methods in Constrained Optimization",
-      "authors": [
-        "Erik Müller",
-        "Naum Dimitrieski",
-        "Mohamed-Ali Belabbas",
-        "Christian Ebenbauer"
-      ],
-      "year": null,
-      "date": "2026-11-12",
-      "citations": 0,
-      "arxivId": "2611.17076v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.17076v1",
-      "abstract": "This paper proposes an adaptive constraint-sampling technique for stochastic gradient-based methods to efficiently solve constrained optimization problems with a large number of inequality constraints. The proposed constraint-sampling technique maintains a set of recently violated constraints and draws the constraint used in each iteration uniformly either from this set or from the set of all constraints. This keeps its per-iteration arithmetic overhead independent of the number of constraints. In simulations on synthetic convex optimization problems and in the synthesis of a control barrier function for the Dubins Car, the constraint-sampling technique is shown to significantly outperform uniform constraint sampling.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "math.OC"
-      ]
     }
   ],
-  "updated": "2026-12-14T00:29:26.176102+00:00"
+  "updated": "2026-12-14T10:41:59.317927+00:00"
 }
