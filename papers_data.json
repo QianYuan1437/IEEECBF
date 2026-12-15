@@ -82,24 +82,26 @@
       "subjects": []
     },
     {
-      "paperId": "6ca2a2c379965eb09928b1d650bf0e388e3fc1c1",
-      "title": "Prescribed-time active disturbance rejection control of aeroengine environment simulation system via robust control barrier function",
+      "paperId": "5d8246cb5a47121643032202d37366fb10b0caf5",
+      "title": "Resilient Formation Containment for Multi-UAV Systems With Hybrid Safety Constraints and Prescribed-Time Recovery",
       "authors": [
-        "X. Qi",
-        "Chao Zhai",
-        "He-Hong Zhang",
-        "Wei Zhao"
+        "Hua-Guang Shi",
+        "Tong-Qing Li",
+        "Zhuang-Zhuang Ma",
+        "Pan-Pan Zhu",
+        "Yi Zhou",
+        "Lei Shi"
       ],
       "year": 2026,
-      "date": "2026-11-01",
-      "citations": 0,
+      "date": "2026-10-01",
+      "citations": 1,
       "arxivId": "",
-      "doi": "10.1016/j.conengprac.2026.107148",
-      "url": "https://doi.org/10.1016/j.conengprac.2026.107148",
-      "abstract": "",
-      "journal": "Control Engineering Practice",
-      "venue": "Control Engineering Practice",
-      "venueLabel": "Control Engineering Practice",
+      "doi": "10.1109/TII.2026.3702937",
+      "url": "https://doi.org/10.1109/TII.2026.3702937",
+      "abstract": "Barycentric multiagent formations rely on strict spatial coupling, which inherently contradicts the local spatial decoupling needed for dynamic obstacle avoidance. This creates a fundamental spatiotemporal conflict in complex environments, as essential safety interventions introduce spatial deviations that disrupt the cooperative structure. To address this issue, we propose a hierarchical resilient formation containment framework (Hi-RFC). Instead of treating planning and control as isolated modules, Hi-RFC explicitly links global containment with local safety. A high-level multiagent reinforcement learning planner generates global spatiotemporal trajectories within a reduced-order state space. At the execution layer, a control barrier function (CBF) safety filter is integrated with an event-triggered prescribed-time control (PTC) law. The CBF strictly enforces local safety limits, while the PTC acts as a time-bounded energy compensator. It eliminates the residual repulsive potential energy and spatial errors caused by CBF interventions, mathematically guaranteeing that the distorted formation recovers and resynchronizes within a strictly defined time horizon. Simulations confirm that this architecture successfully resolves the spatiotemporal conflict, avoiding the deadlocks typical of artificial potential fields and the feasibility failures common in pure CBF approaches.",
+      "journal": "IEEE Transactions on Industrial Informatics",
+      "venue": "IEEE Transactions on Industrial Informatics",
+      "venueLabel": "IEEE Trans",
       "subjects": []
     },
     {
@@ -120,6 +122,27 @@
       "journal": "IEEE Control Systems Letters",
       "venue": "IEEE Control Systems Letters",
       "venueLabel": "L-CSS",
+      "subjects": []
+    },
+    {
+      "paperId": "6ca2a2c379965eb09928b1d650bf0e388e3fc1c1",
+      "title": "Prescribed-time active disturbance rejection control of aeroengine environment simulation system via robust control barrier function",
+      "authors": [
+        "X. Qi",
+        "Chao Zhai",
+        "He-Hong Zhang",
+        "Wei Zhao"
+      ],
+      "year": 2026,
+      "date": "2026-11-01",
+      "citations": 0,
+      "arxivId": "",
+      "doi": "10.1016/j.conengprac.2026.107148",
+      "url": "https://doi.org/10.1016/j.conengprac.2026.107148",
+      "abstract": "",
+      "journal": "Control Engineering Practice",
+      "venue": "Control Engineering Practice",
+      "venueLabel": "Control Engineering Practice",
       "subjects": []
     },
     {
@@ -164,25 +187,6 @@
       "journal": "Aerospace",
       "venue": "Aerospace",
       "venueLabel": "Aerospace",
-      "subjects": []
-    },
-    {
-      "paperId": "44225db42be2d017da0d530506b5b68b9b09f535",
-      "title": "Multiple Autonomous Underwater Vehicles Practical Prescribed-Time Formation Tracking Control With Collision-Free Constraints",
-      "authors": [
-        "Xiao-Hui Liu",
-        "Guang-Hong Yang"
-      ],
-      "year": 2026,
-      "date": "2026-10-01",
-      "citations": 0,
-      "arxivId": "",
-      "doi": "10.1109/TVT.2026.3709785",
-      "url": "https://doi.org/10.1109/TVT.2026.3709785",
-      "abstract": "This paper studies the practical prescribed-time collision-free formation tracking (PPT-CFT) control problem for multi-AUV (autonomous underwater vehicle) systems. A dual-layer collision avoidance framework is proposed. Specifically, a distributed state observer with a collision avoidance mechanism is designed first to generate collision-free command signals. Then, based on a zeroing control barrier function (ZCBF), a controller is designed to achieve PPT-CFT control. Compared with the existing works, the proposed method offers a simpler structure but provides stronger safety guarantees. Finally, simulation results are provided to illustrate the effectiveness of the developed approach. This study lays the foundation for future extensions to systems with model uncertainties.",
-      "journal": "IEEE Transactions on Vehicular Technology",
-      "venue": "IEEE Transactions on Vehicular Technology",
-      "venueLabel": "IEEE Trans",
       "subjects": []
     },
     {
@@ -459,6 +463,27 @@
       "subjects": []
     },
     {
+      "paperId": "b8d3fe3f0f3fc01d524192ea4d0ebf5516bd7cd8",
+      "title": "Null-Space Compliance Variation for Safe Human-Robot Collaboration in Redundant Manipulators using Safety Control Barrier Functions",
+      "authors": [
+        "Julián M. Salt Ducajú",
+        "Björn Olofsson",
+        "A. Robertsson",
+        "Rolf Johansson"
+      ],
+      "year": 2023,
+      "date": "2023-10-01",
+      "citations": 6,
+      "arxivId": "",
+      "doi": "10.1109/IROS55552.2023.10342181",
+      "url": "https://doi.org/10.1109/IROS55552.2023.10342181",
+      "abstract": "In this paper, Safety Control Barrier Functions (SCBFs) were used to adjust the null-space compliant behavior of a redundant robot to improve safety in Human-Robot Collaboration (HRC) without modifying the robot behavior with respect to its main Cartesian task. A Lyapunov function was included in an energy storage formulation compatible with strict passivity to provide global asymptotic stability guarantees for the null-space compliance variation, and the necessary conditions for stability were formulated as inequality constraints of the optimization problem used for the null-space compliance variation. Experimental validation was performed using a Franka Emika Panda robot for a collaborative assembly application and its results showed that safety can be improved by using SCBFs simultaneously to the optimization of the robot configuration, while employing a single degree of freedom.",
+      "journal": "2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+      "venueLabel": "IROS",
+      "subjects": []
+    },
+    {
       "paperId": "cc21131cf1147ca5895138750a3f4fb104bf237f",
       "title": "Trust-Based and Individualizable Adaptive Cruise Control Using Control Barrier Function Approach With Prescribed Performance",
       "authors": [
@@ -475,6 +500,27 @@
       "journal": "IEEE Transactions on Intelligent Transportation Systems",
       "venue": "IEEE transactions on intelligent transportation systems (Print)",
       "venueLabel": "IEEE Trans",
+      "subjects": []
+    },
+    {
+      "paperId": "ba77f737938014efb8aa9ca6903c8fde0d5f4b6c",
+      "title": "Robot Cartesian Compliance Variation for Safe Kinesthetic Teaching using Safety Control Barrier Functions",
+      "authors": [
+        "Julián M. Salt Ducajú",
+        "Björn Olofsson",
+        "A. Robertsson",
+        "Rolf Johansson"
+      ],
+      "year": 2022,
+      "date": "2022-08-20",
+      "citations": 7,
+      "arxivId": "",
+      "doi": "10.1109/CASE49997.2022.9926525",
+      "url": "https://doi.org/10.1109/CASE49997.2022.9926525",
+      "abstract": "Kinesthetic teaching allows human operators to reprogram part of a robot’s trajectory by manually guiding the robot. To allow kinesthetic teaching, and also to avoid any harm to both the robot and its environment, Cartesian impedance control is here used for trajectory following. In this paper, we present an online method to modify the compliant behavior of a robot toward its environment, so that undesired parts of the robot’s workspace are avoided during kinesthetic teaching. The stability of the method is guaranteed by a well-known passivity-based energy-storage formulation that has been modified to include a strict Lyapunov function, i.e., its time derivative is a globally negative-definite function. Safety Control Barrier Functions (SCBFs) that consider the rigid-body dynamics of the robot are formulated as inequality constraints of a quadratic optimization (QP) problem to ensure forward invariance of the robot’s states in a safe set. An experimental evaluation using a Franka Emika Panda robot is provided.",
+      "journal": "2022 IEEE 18th International Conference on Automation Science and Engineering (CASE)",
+      "venue": "",
+      "venueLabel": "IEEE",
       "subjects": []
     }
   ],
@@ -2759,5 +2805,5 @@
       ]
     }
   ],
-  "updated": "2026-12-14T20:35:03.810963+00:00"
+  "updated": "2026-12-15T06:03:16.950792+00:00"
 }
