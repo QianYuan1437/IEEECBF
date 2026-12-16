@@ -87,27 +87,6 @@
       "subjects": []
     },
     {
-      "paperId": "4ec242123526e060e8f0a1e33a71c0032c4692f1",
-      "title": "Distributed Execution of Signal Temporal Logic Tasks in Open Networked Robotic System via Predefined-Time Control",
-      "authors": [
-        "Wen-Tao Zhang",
-        "Ming Chi",
-        "Zhi-Wei Liu",
-        "Jing-Zhe Xu"
-      ],
-      "year": 2026,
-      "date": null,
-      "citations": 0,
-      "arxivId": "",
-      "doi": "10.1109/TASE.2026.3658586",
-      "url": "https://doi.org/10.1109/TASE.2026.3658586",
-      "abstract": "This paper addresses the distributed execution of signal temporal logic (STL) tasks in second-order open networked robotic systems (ONRSs), where robots can dynamically join or leave during task execution. A novel control framework is developed that integrates a predefined-time state estimator, a distributed control barrier function-based optimization strategy, and a task decomposition and reconstruction mechanism. This approach enables each robot to accomplish temporally and logically constrained tasks using only local information from its neighbors, without relying on global communication. Theoretical analysis rigorously establishes predefined-time convergence of the estimator and optimality of the distributed control strategy, even under dynamic team compositions. Simulation and experimental results validate the proposed method’s effectiveness and robustness in executing complex temporal tasks in realistic multi-robot scenarios. Note to Practitioners—This study presents a distributed framework enabling multi-robot systems to reliably execute complex STL tasks despite communication constraints and dynamic team changes. The approach is particularly beneficial for real-world applications like logistics sorting, power grid inspection, and disaster response. Practitioners can directly deploy the developed predefined-time state estimator and distributed control barrier function (CBF)-based optimization algorithm on individual robots, eliminating centralized computations. This ensures real-time, scalable coordination, robust task execution under fluctuating team structures, and maintains task compliance during sudden robot arrivals or departures.",
-      "journal": "IEEE Transactions on Automation Science and Engineering",
-      "venue": "IEEE Transactions on Automation Science and Engineering",
-      "venueLabel": "IEEE Trans",
-      "subjects": []
-    },
-    {
       "paperId": "02301ae688ec44bc25cd5660fc9b0736198f1be6",
       "title": "Thrust-constrained, Soft-Landing of Spacecraft in Hazardous Terrains using a combined Sliding Mode-Control Barrier Function based Guidance Strategy",
       "authors": [
@@ -146,6 +125,27 @@
       "journal": "2026 2nd International Conference on Communication, Remote Sensing and Information Technology (CRSIT)",
       "venue": "",
       "venueLabel": "2026 2nd International Conference on Communication, Remote Sensing and Information Technology (CRSIT)",
+      "subjects": []
+    },
+    {
+      "paperId": "4ec242123526e060e8f0a1e33a71c0032c4692f1",
+      "title": "Distributed Execution of Signal Temporal Logic Tasks in Open Networked Robotic System via Predefined-Time Control",
+      "authors": [
+        "Wen-Tao Zhang",
+        "Ming Chi",
+        "Zhi-Wei Liu",
+        "Jing-Zhe Xu"
+      ],
+      "year": 2026,
+      "date": null,
+      "citations": 0,
+      "arxivId": "",
+      "doi": "10.1109/TASE.2026.3658586",
+      "url": "https://doi.org/10.1109/TASE.2026.3658586",
+      "abstract": "This paper addresses the distributed execution of signal temporal logic (STL) tasks in second-order open networked robotic systems (ONRSs), where robots can dynamically join or leave during task execution. A novel control framework is developed that integrates a predefined-time state estimator, a distributed control barrier function-based optimization strategy, and a task decomposition and reconstruction mechanism. This approach enables each robot to accomplish temporally and logically constrained tasks using only local information from its neighbors, without relying on global communication. Theoretical analysis rigorously establishes predefined-time convergence of the estimator and optimality of the distributed control strategy, even under dynamic team compositions. Simulation and experimental results validate the proposed method’s effectiveness and robustness in executing complex temporal tasks in realistic multi-robot scenarios. Note to Practitioners—This study presents a distributed framework enabling multi-robot systems to reliably execute complex STL tasks despite communication constraints and dynamic team changes. The approach is particularly beneficial for real-world applications like logistics sorting, power grid inspection, and disaster response. Practitioners can directly deploy the developed predefined-time state estimator and distributed control barrier function (CBF)-based optimization algorithm on individual robots, eliminating centralized computations. This ensures real-time, scalable coordination, robust task execution under fluctuating team structures, and maintains task compliance during sudden robot arrivals or departures.",
+      "journal": "IEEE Transactions on Automation Science and Engineering",
+      "venue": "IEEE Transactions on Automation Science and Engineering",
+      "venueLabel": "IEEE Trans",
       "subjects": []
     },
     {
@@ -445,7 +445,7 @@
       ],
       "year": 2021,
       "date": "2021-01-01",
-      "citations": 206,
+      "citations": 207,
       "arxivId": "",
       "doi": "10.1109/LCSYS.2020.3000748",
       "url": "https://doi.org/10.1109/LCSYS.2020.3000748",
@@ -1502,6 +1502,29 @@
     }
   ],
   "arxiv": [
+    {
+      "paperId": "arxiv:2612.25131v1",
+      "title": "Data-driven Safety-critical Control under Additive Disturbances: Safety, Feasibility, and Stability",
+      "authors": [
+        "Xiaoyu Luo",
+        "Berrydal Moshe",
+        "Ricardo de Castro"
+      ],
+      "year": null,
+      "date": "2026-12-15",
+      "citations": 0,
+      "arxivId": "2612.25131v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.25131v1",
+      "abstract": "Safety-critical control of unknown nonlinear systems is challenging when actuator-side disturbances compromise prediction accuracy and limited control authority restricts safety enforcement. In this paper, we develop a robust data-driven safety-critical control framework for unknown nonlinear control-affine discrete-time systems subject to bounded additive disturbances. Specifically, we first construct a data-driven one-step predictor incorporating a residual-driven compensation filter to partially compensate for the lumped disturbance arising from actuator-side disturbances and model mismatch. Then, we derive an explicit upper bound on the prediction error in terms of the disturbance bounds and filter parameters, and incorporate it into a robust discrete-time control barrier function (R-DTCBF) condition to establish forward invariance of the safe set under feasible safety corrections, without requiring an exact model, unbiased disturbance estimation, or vanishing prediction errors. Since this condition is generally nonlinear in the control input, we derive conservative affine sufficient conditions for the R-DTCBF constraints and establish necessary and sufficient feasibility criteria for both individual and simultaneous affine safety constraints under box-constrained inputs. Furthermore, we characterize the maximum admissible prediction uncertainty, revealing the interplay among prediction uncertainty, safety requirements, and available control authority. Finally, under a nominal tracking-contraction condition and bounded safety-correction variations, we establish uniform ultimate boundedness of the closed-loop tracking error, explicitly quantifying the effects of prediction uncertainty and safety-filter interventions. Physics-based simulations of a six-joint robotic manipulator validate the effectiveness of the proposed control strategy.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "eess.SY",
+        "math.OC"
+      ]
+    },
     {
       "paperId": "arxiv:2612.23996v1",
       "title": "Amortized Nonlinear Model Predictive Control with High-Order Control Barrier Function Safety",
@@ -2576,29 +2599,7 @@
         "eess.SY",
         "cs.RO"
       ]
-    },
-    {
-      "paperId": "arxiv:2611.19466v1",
-      "title": "Successive Convexification in Learned World Models for Safe Offline Planning",
-      "authors": [
-        "Samuel Younger"
-      ],
-      "year": null,
-      "date": "2026-11-14",
-      "citations": 0,
-      "arxivId": "2611.19466v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.19466v1",
-      "abstract": "World models learned from offline data allow an agent to plan without further interaction with the environment, but the sampling-based planners used with them handle safety constraints only by scoring or rejecting sampled action sequences. We instead pose safe planning in the latent space of a learned world model as a successive convex program (SCP), in which a learned discrete-time control barrier function is imposed as a constraint at every step of the horizon. SCP requires smooth dynamics, so we build the networks from smoothed MaxMin activations and spectrally normalised layers, and bound the resulting linearisation error in terms of the Lipschitz bound and the smoothing width. As SCP is a local method, we start it from a sampled plan. On two Safety-Gymnasium navigation tasks with offline data, this planner has fewer violations than MPPI and CEM drawing 128 times as many samples at equal wall-clock time in our main comparison, though not significantly, and earns greater return at longer horizons, and is much safer than SCP without a sampled start. SCP converged more often on Lipschitz-bounded models. Unlike sampling, it also reports at each step whether its plan is a feasible, first-order optimal KKT point of the planning problem in the model, or that no feasible plan was found nearby. Our implementation is publicly available at https://github.com/youngers2006/scwm.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
-      "subjects": [
-        "cs.LG",
-        "cs.RO",
-        "eess.SY"
-      ]
     }
   ],
-  "updated": "2026-12-16T04:06:51.874344+00:00"
+  "updated": "2026-12-16T10:14:22.576420+00:00"
 }
