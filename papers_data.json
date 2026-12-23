@@ -347,7 +347,7 @@
       ],
       "year": 2014,
       "date": "2014-12-01",
-      "citations": 1140,
+      "citations": 1141,
       "arxivId": "",
       "doi": "10.1109/CDC.2014.7040372",
       "url": "https://doi.org/10.1109/CDC.2014.7040372",
@@ -2621,7 +2621,32 @@
         "eess.SY",
         "math.OC"
       ]
+    },
+    {
+      "paperId": "arxiv:2611.21036v1",
+      "title": "Non-Myopic Safety Filtering with Learned Intervention Cost-to-Go",
+      "authors": [
+        "Johannes Autenrieb",
+        "Mark Spiller",
+        "Daniel Silvestre",
+        "Namhoon Cho",
+        "Jason J. Choi"
+      ],
+      "year": null,
+      "date": "2026-11-16",
+      "citations": 0,
+      "arxivId": "2611.21036v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2611.21036v1",
+      "abstract": "Control barrier function (CBF) safety filters minimize instantaneous deviation from a nominal control command, but a sequence of pointwise-minimal interventions need not minimize cumulative intervention effort. This paper proposes a discrete-time non-myopic safety filter using a learned approximation of the optimal intervention cost-to-go over CBF-admissible policies. The approximation enters through a relaxed Bellman-residual constraint, while the original barrier condition remains hard. Feasibility is equivalent to that of the conventional CBF filter, and forward invariance remains independent of approximation accuracy under the stated assumptions. We derive a trajectory-wise performance certificate that requires neither the optimal value function nor an approximation-error bound. Under additional approximation and horizon assumptions, a suboptimality bound contains an explicit endpoint approximation-error term together with accumulated tolerance and relaxation terms. Numerical results for a collision-avoidance problem show an approximately 50% reduction in mean cumulative intervention effort relative to conventional CBF filtering over 100 initial conditions not used during training or parameter selection. The improvement is consistent across three independently trained networks, while maintaining the prescribed safety constraints and requiring less online computation than the tested predictive filter.",
+      "journal": "",
+      "venue": "",
+      "venueLabel": "arXiv",
+      "subjects": [
+        "eess.SY",
+        "cs.LG"
+      ]
     }
   ],
-  "updated": "2026-12-23T03:18:29.789713+00:00"
+  "updated": "2026-12-23T11:19:39.579178+00:00"
 }
