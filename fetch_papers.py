@@ -1,24 +1,11 @@
-"""
-Standalone paper fetching script for GitHub Actions.
-Fetches CBF papers from IEEE venues using Semantic Scholar + ArXiv,
-saves to papers_data.json, and generates a static HTML page in docs/.
-"""
-import json
-import os
-import sys
-import time
-from datetime import datetime, timezone
+"""Build the IEEE static site from the shared daily snapshot."""
+import argparse
+from datetime import timezone
 from html import escape
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from backend.fetcher import (
-    fetch_cbf_papers_ieee,
-    fetch_high_cited_cbf,
-    fetch_arxiv_cbf_preprints,
-    get_venue_stats,
-    enrich_citations_s2,
-)
+from backend.fetcher import get_venue_stats
+from backend.snapshot import read_snapshot, save_snapshot, timestamp, write_if_changed
 
 
 def paper_card(p):
@@ -29,10 +16,10 @@ def paper_card(p):
     if p.get("citations"):
         badges += f'<span class="badge badge-citations">{p["citations"]} citations</span>'
     if p.get("date") or p.get("year"):
-        badges += f'<span class="badge badge-date">{p.get("date") or p.get("year")}</span>'
+        badges += f'<span class="badge badge-date">{escape(str(p.get("date") or p.get("year")))}</span>'
 
     url = p.get("url", "")
-    link = f'<a href="{escape(url)}" target="_blank" class="paper-link">Paper →</a>' if url else ""
+    link = f'<a href="{escape(url)}" target="_blank" rel="noopener" class="paper-link">Paper →</a>' if url else ""
 
     abstract = p.get("abstract", "")
     abstract_html = f'<p class="abstract">{escape(abstract[:500])}{"..." if len(abstract) > 500 else ""}</p>' if abstract else ""
@@ -146,73 +133,9 @@ applyFilters();
 </html>"""
 
 
-def load_existing_data():
-    try:
-        with open("papers_data.json", "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
-        return {"latest": [], "high_cited": [], "arxiv": []}
-
-
-def main():
-    print("=" * 60)
-    print("  IEEE CBF Paper Tracker - GitHub Actions Update")
-    print("=" * 60)
-
-    existing = load_existing_data()
-
-    latest, high_cited, arxiv_preprints = [], [], []
-
-    print("\n[1/4] Fetching latest IEEE CBF papers...")
-    try:
-        latest = fetch_cbf_papers_ieee(refined_codes=["PTC"], max_results=300)
-    except Exception as e:
-        print(f"  -> API fetch failed: {e}")
-    if not latest and existing.get("latest"):
-        print("  -> Falling back to existing cached data")
-        latest = existing["latest"]
-    print(f"  -> Found {len(latest)} latest papers")
-
-    print("\n[2/4] Fetching high-citation CBF papers...")
-    try:
-        high_cited = fetch_high_cited_cbf(min_citations=30, max_results=200)
-    except Exception as e:
-        print(f"  -> API fetch failed: {e}")
-    if not high_cited and existing.get("high_cited"):
-        print("  -> Falling back to existing cached data")
-        high_cited = existing["high_cited"]
-    print(f"  -> Found {len(high_cited)} high-cited papers")
-
-    print("\n[3/4] Fetching ArXiv CBF preprints...")
-    try:
-        arxiv_preprints = fetch_arxiv_cbf_preprints(max_results=50)
-    except Exception as e:
-        print(f"  -> API fetch failed: {e}")
-    if not arxiv_preprints and existing.get("arxiv"):
-        print("  -> Falling back to existing cached data")
-        arxiv_preprints = existing["arxiv"]
-    print(f"  -> Found {len(arxiv_preprints)} ArXiv preprints")
-
-    print("\n[4/4] Enriching citation counts...")
-    all_papers = latest + high_cited + arxiv_preprints
-    try:
-        enrich_citations_s2(all_papers, delay=0.08)
-    except Exception as e:
-        print(f"  -> Citation enrichment failed: {e}")
-    print(f"  -> Enriched {len(all_papers)} papers")
-
-    data_file = "papers_data.json"
-    print(f"\nSaving paper data to {data_file}...")
-    with open(data_file, "w", encoding="utf-8") as f:
-        json.dump({
-            "latest": latest,
-            "high_cited": high_cited,
-            "arxiv": arxiv_preprints,
-            "updated": datetime.now(timezone.utc).isoformat(),
-        }, f, ensure_ascii=False, indent=2)
-
-    print("\nGenerating static HTML page...")
-    updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+def render(data):
+    latest, high_cited, arxiv_preprints = data["latest"], data["high_cited"], data["arxiv"]
+    updated = timestamp(data["updated"]).astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     latest_cards = "\n".join(paper_card(p) for p in latest[:200])
     hc_cards = "\n".join(paper_card(p) for p in high_cited[:200])
@@ -228,11 +151,15 @@ def main():
     all_cards = "\n".join(paper_card(p) for p in all_unique[:300])
 
     venue_stats = get_venue_stats(latest + high_cited)
-    venue_chips_html = '<button class="chip active" type="button" onclick="setVenue(\'\',this)">All</button>\n'
+    venue_chips_html = '<button class="chip active" type="button" data-venue="" onclick="setVenue(this.dataset.venue,this)">All</button>'
     for venue_name, count in venue_stats[:20]:
-        venue_chips_html += f'    <button class="chip" type="button" onclick="setVenue(\'{escape(venue_name)}\',this)">{escape(venue_name)} ({count})</button>\n'
+        label = escape(venue_name, quote=True)
+        venue_chips_html += (
+            f'\n    <button class="chip" type="button" data-venue="{label}" '
+            f'onclick="setVenue(this.dataset.venue,this)">{label} ({count})</button>'
+        )
 
-    html = STATIC_HTML_TEMPLATE.format(
+    return STATIC_HTML_TEMPLATE.format(
         updated=updated,
         latest_cards=latest_cards,
         hc_cards=hc_cards,
@@ -240,19 +167,22 @@ def main():
         venue_chips=venue_chips_html,
     )
 
-    os.makedirs("docs", exist_ok=True)
-    with open("docs/.nojekyll", "w") as f:
-        f.write("")
 
-    with open("docs/index.html", "w", encoding="utf-8") as f:
-        f.write(html)
-
-    print("  -> docs/index.html generated")
-    print("\nDone!")
-    print(f"  Total latest: {len(latest)}")
-    print(f"  Total high-cited: {len(high_cited)}")
-    print(f"  Total ArXiv: {len(arxiv_preprints)}")
+def publish(output_dir, source=None):
+    cache = Path(output_dir) / "papers_data.json"
+    docs = Path(output_dir) / "docs"
+    data = read_snapshot(cache, source)
+    html = render(data)
+    save_snapshot(cache, data)
+    write_if_changed(docs / ".nojekyll", "")
+    write_if_changed(docs / "index.html", html)
+    print("IEEE snapshot", data["updated"], "latest", len(data["latest"]),
+          "high cited", len(data["high_cited"]), "arXiv", len(data["arxiv"]))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, help="Read a local ArxivCBF docs/ieee_data.json")
+    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent)
+    args = parser.parse_args()
+    publish(args.output_dir, args.input)

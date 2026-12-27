@@ -1,21 +1,20 @@
 import json
 import os
 from collections import Counter
+from threading import Lock
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request, send_from_directory
 
 from backend.fetcher import (
     REFINED_KEYWORDS,
-    fetch_cbf_papers_ieee,
-    fetch_high_cited_cbf,
-    fetch_arxiv_cbf_preprints,
     get_refined_keywords_meta,
     get_venue_stats,
     search_real_time,
-    enrich_citations_s2,
 )
+from backend.snapshot import GROUPS, read_snapshot, save_snapshot
 
+REFRESH_LOCK = Lock()
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 app = Flask(
@@ -42,14 +41,8 @@ def load_cache():
         CACHE_LOADED = False
 
 
-def save_cache():
-    os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(PAPERS_CACHE, f, ensure_ascii=False, indent=2)
-
-
 def _filter_papers(papers, keyword="", refined_codes=None, venue=""):
-    results = papers
+    results = list(papers)
     if keyword.strip():
         kw = keyword.strip().lower()
         results = [
@@ -213,31 +206,20 @@ def api_paper(paper_id):
 
 @app.route("/api/refresh", methods=["POST"])
 def api_refresh():
+    global PAPERS_CACHE, CACHE_LOADED
     try:
-        print("Starting cache refresh...")
-        latest = fetch_cbf_papers_ieee(max_results=200)
-        high_cited = fetch_high_cited_cbf(min_citations=30, max_results=200)
-        arxiv_preprints = fetch_arxiv_cbf_preprints(max_results=50)
-
-        all_new = latest + high_cited + arxiv_preprints
-        enrich_citations_s2(all_new, delay=0.1)
-
-        PAPERS_CACHE["latest"] = latest
-        PAPERS_CACHE["high_cited"] = high_cited
-        PAPERS_CACHE["arxiv"] = arxiv_preprints
-        save_cache()
-
-        global CACHE_LOADED
-        CACHE_LOADED = True
-
+        with REFRESH_LOCK:
+            data = read_snapshot(DATA_FILE)
+            save_snapshot(DATA_FILE, data)
+            PAPERS_CACHE = {key: data[key] for key in GROUPS}
+            CACHE_LOADED = True
         return jsonify({
             "status": "ok",
-            "latest": len(latest),
-            "high_cited": len(high_cited),
-            "arxiv": len(arxiv_preprints),
+            "updated": data["updated"],
+            **{key: len(data[key]) for key in GROUPS},
         })
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": str(e)}), 502
 
 
 @app.route("/api/stats")
