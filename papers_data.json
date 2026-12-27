@@ -573,7 +573,7 @@
       ],
       "year": 2021,
       "date": "2021-08-18",
-      "citations": 757,
+      "citations": 758,
       "arxivId": "",
       "doi": "10.1109/tac.2021.3105491",
       "url": "https://doi.org/10.1109/tac.2021.3105491",
@@ -1734,122 +1734,129 @@
   "arxiv": [
     {
       "paperId": "arxiv:2612.38757v1",
+      "arxivId": "2612.38757v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Reachability-Based Approximation of Control Invariant Sets with Migrating Samples for Control Barrier Function Synthesis",
+      "date": "2026-12-23",
       "authors": [
         "Yeongho Song",
         "Hongro Jang",
         "Hyondong Oh"
       ],
-      "year": null,
-      "date": "2026-12-23",
-      "citations": 0,
-      "arxivId": "2612.38757v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.38757v1",
       "abstract": "Control barrier functions (CBFs) enforce safety in real time through a quadratic-program safety filter. Under input saturation, however, the safety filter remains feasible only if the safe region of the CBF is a control invariant set. The largest such set, the maximal control invariant set (MCIS), is characterized by Hamilton-Jacobi (HJ) reachability through a value function, whose grid-based computation scales exponentially with the state dimension. This letter approximates the MCIS by running the reachability recursion over a few samples whose positions are part of the iteration. The samples migrate along the gradient of the value function estimate, obtained by Gaussian process regression, and come to rest where the HJ equation is satisfied. A CBF is then synthesized by subtracting a constant margin from the value function estimate, to keep its safe region inside the MCIS despite the estimation error. Because this safe region is not guaranteed to be control invariant, randomized verification bounds the fraction of its states that violate a finite-step return condition, with a number of test states independent of the dimension. Simulations on a Dubins vehicle show a more accurate estimate than fixed placements yield, and safe navigation under input saturation.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "eess.SY",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.38757v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.36621v1",
+      "arxivId": "2612.36621v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Learning Symbolic Control Barrier Functions for Efficient and Safe Navigation in Geometrically Irregular Environments",
+      "date": "2026-12-22",
       "authors": [
         "Lufeng Xu",
         "Bin-Bin Hu",
         "Yuri Kapitanyuk",
         "Ming Cao"
       ],
-      "year": null,
-      "date": "2026-12-22",
-      "citations": 0,
-      "arxivId": "2612.36621v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.36621v1",
       "abstract": "Constructing compact control barrier functions (CBFs) that accurately capture irregular safe regions remains an important yet challenging problem in safe robot navigation. Although learning CBFs from demonstrations can preserve more navigable space than simple geometric approximations, dense datasets can increase training costs and complex learned models can complicate interpretation and implementation in robots with limited computational resources.\n  To address these challenges, this paper proposes a novel learning methodology that synthesizes explicit and compact CBF expressions by integrating a neighborhood inflation-based data reduction strategy with a Transformer-guided radial basis function (RBF) architecture. The framework consists of four stages. First, empirical safety data are collected, and conditions for safety certification over continuous regions are derived using Lipschitz bounds. Second, the data reduction strategy employs neighborhood inflation to select critical safe states whose adaptive neighborhoods collectively preserve the empirical safe region. This reduces the dataset size without sacrificing safety guarantees. Third, the reinforcement learning method guides a Transformer to select critical RBF centers from a data dictionary, while coefficient optimization completes the symbolic CBF expressions. Finally, the computational efficiency, safety compliance, and reduced geometric conservatism of the synthesized CBFs are validated through high-fidelity simulations and lab-scale experiments with unmanned surface vessels (USVs).",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.36621v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.35837v1",
+      "arxivId": "2612.35837v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "MARVEL: Safe and Resilient Multi-Agent Reinforcement Learning under Actuator-Side Attacks",
+      "date": "2026-12-21",
       "authors": [
         "Keshawn Smith",
         "Mohamadamin Rajabinezhad",
         "Shan Zuo"
       ],
-      "year": null,
-      "date": "2026-12-21",
-      "citations": 0,
-      "arxivId": "2612.35837v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.35837v1",
       "abstract": "Multi-agent reinforcement learning (MARL) enables cooperative decision-making in connected autonomous vehicles (CAVs), yet ensuring safety under actuator-side corruptions remains challenging. While recent advances in safe reinforcement learning integrate control barrier function (CBF)-based safety filtering and reward shaping to encourage policies to internalize safety constraints, extending this paradigm to address resilience against actuator-side attacks remains largely unexplored. We propose MARVEL, a unified framework for resilience-aware cooperative learning and control that integrates attack-resilient control barrier functions (AR-CBFs) into MARL training. MARVEL combines attack-resilient safety filtering with resilience-aware reward shaping to minimize corrective interventions and preserve future maneuver feasibility, encouraging policies to internalize both safety and resilience objectives. Preliminary CARLA highway experiments using only a nominal CBF-QP at runtime suggest that MARVEL reduces collision rates under attack from 18% to 4% and recovery time by 65% compared with filter-only training, while reducing training-time filter interventions from 28.4% to 11.3%. Physical validation on cooperative F1TENTH vehicles is planned.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.MA",
         "cs.LG",
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.35837v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.32763v1",
+      "arxivId": "2612.32763v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Multi-Agent Routing and Scheduling: Mitigating the Combinatorial Complexity of Route-Dependent and Disjunctive Constraints",
+      "date": "2026-12-20",
       "authors": [
         "Dhananjay Tiwari",
         "Srinivasa Salapaka"
       ],
-      "year": null,
-      "date": "2026-12-20",
-      "citations": 0,
-      "arxivId": "2612.32763v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.32763v1",
       "abstract": "Multi-agent transportation planning requires jointly selecting routes and schedules subject to travel-time bounds and temporal separation at shared resources. Enforcing travel-time bounds on unselected routes can create artificial infeasibility. Alternative traversal orders at shared resources give rise to disconnected feasible regions that hinder continuous optimization. To address both challenges, we extend the Parameterized Sequential Decision-Making (Para-SDM) framework based on the maximum entropy principle (MEP). We introduce stage-wise auxiliary speeds with route-independent bounds and penalize discrepancies between scheduled and speed-implied travel times at each transition. When these penalties vanish along a selected route, the original travel-time bounds hold. The additive penalties enable Bellman-type recursions to aggregate costs and compute exact objective gradients under the Markov routing model without explicitly enumerating exponentially many trajectories. An annealing-dependent relaxation connects regions corresponding to alternative traversal orders during exploration and progressively restores the original separation requirements. We use MEP-derived visitation probabilities to prune pairwise separation constraints at nodes that two agents are unlikely to share. A control barrier function - control Lyapunov function (CBF-CLF) optimizer solves the resulting sequence of continuous optimization problems. Experiments show travel times comparable to those obtained with Gurobi's mixed-integer linear programming solver. On moderate to large instances where Gurobi returned no solution under the tested conditions, our method reduced total travel time by approximately $6\\%-26\\%$ relative to sequential routing and scheduling heuristics. Within the same MEP framework, it achieved up to a $10\\times$ speedup over SLSQP and solved larger instances where SLSQP failed.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.32763v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.28358v1",
+      "arxivId": "2612.28358v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Differential-Inclusion-Robust Control Barrier Functions for Safe Control with On-the-Fly Learning",
+      "date": "2026-12-17",
       "authors": [
         "Ali Mesbah",
         "Christos K. Verginis"
       ],
-      "year": null,
-      "date": "2026-12-17",
-      "citations": 0,
-      "arxivId": "2612.28358v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.28358v1",
       "abstract": "Operating a system safely requires knowing its dynamics, yet learning its dynamics requires operating it. We consider the safety of nonlinear control-affine systems whose drift and input vector fields are unknown except for local bounds on their Lipschitz constants, with information gathered only along the current trajectory, i.e., on the fly. We introduce differential-inclusion-robust control barrier functions (DIR-CBFs), which impose the barrier condition for every vector field in an interval-valued differential inclusion. As a safety filter for a nominal controller, a DIR-CBF yields a quadratic program that relies on each input only while the inclusion fixes the sign of its effect on the barrier, and that admits an explicit solution when the inputs are weighted independently. The inclusion is learned by an existing interval-arithmetic algorithm and is guaranteed to contain the true dynamics. Since the inclusion can only shrink as data accumulate, a DIR-CBF remains a DIR-CBF for every later inclusion, and controllers recomputed on the fly render the safe set forward invariant. In contrast to related works, which use this algorithm with state derivative measurements, we instead use difference quotients whose error is bounded by the assumed Lipschitz constants alone, so that the guarantees hold under discontinuous inputs. Simulations of a planar vehicle with misaligned actuation and of a unicycle in an unknown flow field show certification from the outset when side information on the input vector fields is available, and along the trajectory otherwise.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "cs.LG",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.28358v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.26229v1",
+      "arxivId": "2612.26229v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "APSNet: Adaptive Priority Safety Network for Safety-Critical Control with Multiple Constraints",
+      "date": "2026-12-16",
       "authors": [
         "Zeyi Liu",
         "Changhao Hu",
@@ -1857,141 +1864,141 @@
         "Wei Xiao",
         "Xiao He"
       ],
-      "year": null,
-      "date": "2026-12-16",
-      "citations": 0,
-      "arxivId": "2612.26229v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.26229v1",
       "abstract": "In safety-critical control, several constraints with the same prescribed priority may differ in urgency as the system evolves. Although the order of projection onto fixed half-spaces does not affect their intersection, a later projection may violate a previously satisfied constraint. In this paper, an adaptive priority safety network (APSNet) is proposed to determine the projection order within each group while preserving the priority hierarchy among groups. Specifically, passive safety margins are predicted over constraint-dependent horizons under zero control input. Constraints with higher risk scores are projected later so that fewer subsequent projections can affect their satisfaction. An upper bound on the violation of each projected affine constraint after one pass is derived to quantify the effects of subsequent projections and input saturation separately. The gains of the high-order control barrier functions are calibrated offline through a differentiable projection layer and adjusted online within prescribed bounds. On held-out navigation maps, risk-based ordering improved the collision-free success rate over fixed ordering. Under risk-based ordering, adapting the gains at each step increased the proportion of episodes ending in collision-free arrival without lane or speed violations compared with fixed gains. Experiments on a robotic manipulator demonstrated object transport around static and moving obstacles.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.26229v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.25131v1",
+      "arxivId": "2612.25131v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Data-driven Safety-critical Control under Additive Disturbances: Safety, Feasibility, and Stability",
+      "date": "2026-12-15",
       "authors": [
         "Xiaoyu Luo",
         "Berrydal Moshe",
         "Ricardo de Castro"
       ],
-      "year": null,
-      "date": "2026-12-15",
-      "citations": 0,
-      "arxivId": "2612.25131v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.25131v1",
       "abstract": "Safety-critical control of unknown nonlinear systems is challenging when actuator-side disturbances compromise prediction accuracy and limited control authority restricts safety enforcement. In this paper, we develop a robust data-driven safety-critical control framework for unknown nonlinear control-affine discrete-time systems subject to bounded additive disturbances. Specifically, we first construct a data-driven one-step predictor incorporating a residual-driven compensation filter to partially compensate for the lumped disturbance arising from actuator-side disturbances and model mismatch. Then, we derive an explicit upper bound on the prediction error in terms of the disturbance bounds and filter parameters, and incorporate it into a robust discrete-time control barrier function (R-DTCBF) condition to establish forward invariance of the safe set under feasible safety corrections, without requiring an exact model, unbiased disturbance estimation, or vanishing prediction errors. Since this condition is generally nonlinear in the control input, we derive conservative affine sufficient conditions for the R-DTCBF constraints and establish necessary and sufficient feasibility criteria for both individual and simultaneous affine safety constraints under box-constrained inputs. Furthermore, we characterize the maximum admissible prediction uncertainty, revealing the interplay among prediction uncertainty, safety requirements, and available control authority. Finally, under a nominal tracking-contraction condition and bounded safety-correction variations, we establish uniform ultimate boundedness of the closed-loop tracking error, explicitly quantifying the effects of prediction uncertainty and safety-filter interventions. Physics-based simulations of a six-joint robotic manipulator validate the effectiveness of the proposed control strategy.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.25131v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.23996v1",
+      "arxivId": "2612.23996v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Amortized Nonlinear Model Predictive Control with High-Order Control Barrier Function Safety",
+      "date": "2026-12-15",
       "authors": [
         "Francesco Pillitteri",
         "Flavia Sofia Acerbo",
         "Alex González-García",
         "Alberto Bemporad"
       ],
-      "year": null,
-      "date": "2026-12-15",
-      "citations": 0,
-      "arxivId": "2612.23996v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.23996v1",
       "abstract": "To approximate a complex nonlinear model predictive control (NMPC) law so that it can be solved online by quadratic programming (QP) instead of nonlinear programming (NLP), we propose an architecture based on a neural network that generates a strictly convex quadratic approximation of the finite-horizon objective function, with safety constraints analytically assembled as high-order control barrier functions (HOCBFs) from a continuous-time control-affine model. Training is performed through a differentiable QP layer to jointly learn a Cholesky-factor residual, which guarantees strict convexity for any network output, and the barrier coefficients. On a surface vessel and a robotic manipulator, the method substantially closes the cost gap to the underlying NLP relative to a minimally invasive safety filter such as BarrierNet, while satisfying the collision-avoidance constraints, achieving 20x-118x speed-ups over NMPC on the nominal benchmarks and up to 256x at longer prediction horizons.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "cs.RO",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.23996v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.23407v1",
+      "arxivId": "2612.23407v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Distributional Safety for Autonomous Driving via Neural Control Barrier Functions",
+      "date": "2026-12-14",
       "authors": [
         "Gilbert Bahati",
         "Paul Vernaza",
         "John Lathrop",
         "Eric M. Wolff"
       ],
-      "year": null,
-      "date": "2026-12-14",
-      "citations": 0,
-      "arxivId": "2612.23407v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.23407v1",
       "abstract": "We present a practical way to impose safety constraints on an imitation-learned (IL) policy for autonomous driving, in such a way as to preserve the naturalistic behavior of the IL policy while greatly enhancing its safety profile. Our method applies a safety filter derived from a learned control barrier function (CBF), which only intervenes when it is necessary to avoid adverse outcomes, thus minimally interfering with the filtered IL policy. We adapt existing Neural CBF techniques to deal with the uncertainty inherent in the AV domain by training the CBF with distributional quantile regression, resulting in a filter that can be tuned to achieve a desired balance of interventions versus risk aversion. When applied to the Waymo Open Sim Agents challenge, we show that this method advances the state-of-the-art in terms of improving safety while preserving realism of behavior.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "cs.LG"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.23407v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.18953v1",
+      "arxivId": "2612.18953v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Resilient Planning of Heterogeneous Robot Teams Under Signal Temporal Logic Specifications",
+      "date": "2026-12-11",
       "authors": [
         "Yibo Zhang",
         "Naifu Zhang",
         "Jinting Guan",
         "Xiao Yu"
       ],
-      "year": null,
-      "date": "2026-12-11",
-      "citations": 0,
-      "arxivId": "2612.18953v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.18953v1",
       "abstract": "Online emergency-response missions necessitate heterogeneous robot teams to adapt to dynamic task arrivals and deletions under stringent temporal constraints while ensuring safety. However, directly solving the coupled task-allocation and trajectory-optimization problem is computationally intractable due to its inherent combinatorial complexity. This paper investigates the resilient planning problem for heterogeneous multi-robot teams subject to signal temporal logic (STL) specifications. We propose a hierarchical two-layer framework: at the mission level, a task planner updates robot queues by lexicographically minimizing temporal-relaxation (TR) metrics for bounded dwell-window shrinkage; at the execution level, a path planner guarantees inter-robot safety via a control barrier function (CBF)-based safety filter. The synergy between these layers enables real-time adaptation to safety-induced delays and dynamic mission updates. Simulation results demonstrate the efficacy and resilience of the proposed framework, achieving high budget-admissible task completion rates while maintaining collision-free execution.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.18953v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.17736v2",
+      "arxivId": "2612.17736v2",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "How To Integrate Control Barrier Functions into Reinforcement Learning for Safe Robot Navigation: A Comparative Study",
+      "date": "2026-12-10",
       "authors": [
         "Manohari Goarin",
         "Mrunal Sarvaiya",
         "Giuseppe Loianno"
       ],
-      "year": null,
-      "date": "2026-12-10",
-      "citations": 0,
-      "arxivId": "2612.17736v2",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.17736v2",
       "abstract": "Reinforcement learning (RL) provides a flexible framework for robot navigation by learning long-horizon behaviors that balance multiple task objectives. However, goal reaching and collision avoidance are naturally conflicting objectives, and it remains unclear where and how safety constraints should be integrated into the learning process. Control Barrier Functions (CBFs) provide a principled framework for enforcing safety, but existing works typically evaluate only a subset of CBF-RL integration strategies and performance metrics. To address this gap, we present a comparative study of CBF integration for robot navigation, including CBF-based reward penalties, environment-level safety filtering, differentiable policy-level filtering, and augmented variants that penalize filter intervention. We evaluate six framework families in densely cluttered obstacle environments across training efficiency, convergence, task performance, safety, filter reliance, and trajectory smoothness. Our results show that no integration strategy uniformly dominates across all metrics and that relative performance depends strongly on the conflict between goal reaching and safety. Vanilla PPO provides the highest sample and wall-clock efficiency but is sensitive to high safety penalties, while environment-level filtering provides a competitive compromise between task performance, safety, and seed consistency. Finally, when examined without the safety filter, evaluation shows that policies trained with safety filters can learn actions that require less intervention but remain heavily dependent on the filter.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.17736v2",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.17024v1",
+      "arxivId": "2612.17024v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models",
+      "date": "2026-12-10",
       "authors": [
         "Diyuan Hou",
         "Yifan Tang",
@@ -2003,24 +2010,24 @@
         "Zhaoxin Fan",
         "Wenjun Wu"
       ],
-      "year": null,
-      "date": "2026-12-10",
-      "citations": 0,
-      "arxivId": "2612.17024v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.17024v1",
       "abstract": "Vision-Language-Action (VLA) models have demonstrated strong capabilities in robotic manipulation, but ensuring safety while maintaining task performance remains challenging. Existing runtime safety filters typically enforce geometric constraints by minimizing deviations from nominal actions, yet lack explicit guidance for advancing the task when those actions are obstructed. To address this limitation, we propose DoS-VLA, a two-stage framework comprising task-guided safety teacher construction and event-aware policy distillation. In the first stage, the teacher incorporates stage-dependent geometric goals into a control barrier function-based quadratic program to promote task progress under safety constraints. A reinforcement learning policy adaptively adjusts the guidance strength to balance adherence to nominal actions with progress toward these goals. In the second stage, event-aware flow matching distills the teacher's executed actions from successful, collision-free trajectories into a VLA student. The resulting student generates actions directly from observations and language instructions, without requiring privileged geometric information or online safety optimization. On SafeLIBERO, the adaptive teacher achieves a $64.25\\%$ safe success rate (SSR) across 32 task--level configurations. Event-aware sampling achieves $66.94\\%$ student SSR, compared with $64.50\\%$ for uniform sampling, while attaining an $81.00\\%$ task success rate.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "cs.AI"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.17024v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.14886v1",
+      "arxivId": "2612.14886v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "PRESAGE: Predictive RErouting for Safe Action GEneration",
+      "date": "2026-12-09",
       "authors": [
         "Gabriel Peixoto de Carvalho",
         "Fernanda Miyuki Yamada",
@@ -2028,25 +2035,25 @@
         "Tetsuya Sawanobori",
         "Takato Horii"
       ],
-      "year": null,
-      "date": "2026-12-09",
-      "citations": 0,
-      "arxivId": "2612.14886v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.14886v1",
       "abstract": "From diffusion planners to vision-language-action models, generative motion policies learn complex manipulation from demonstrations. However, they have no mechanism to avoid collisions with a previously unseen or moving obstacle. We present PRESAGE, a training-free safety layer that uses a single control barrier function specification to protect the whole arm of a robot under a frozen generative policy against collisions. The specification is enforced as soft guidance at generation time, as a model predictive control filter at execution time, or as both. The layer reroutes every arm link and the carried object around the obstacle, using its predicted motion, instead of restricting the constraint to the end effector or braking along the motion plan. The layer is generator-agnostic and embodiment-agnostic by construction. We evaluate it on diffusion and flow-matching policies, across two manipulation tasks, four simulated robot arms and a real robot, with a human arm model as the moving obstacle. In the pick-and-place task with a moving human arm, the filter raises the safe success rate of Diffusion Policy from 20.5% to 61.5% with no collision, while no baseline exceeds 32.7% with our generators. Furthermore, we evaluate it on two vision-language-action benchmarks, where it lowers the collision rate of two checkpoints of a frozen policy without retraining. To the best of our knowledge this is the first training-free safety layer that reroutes the whole arm of a robot under a frozen generative policy around a moving obstacle, as is common in shared human-robot workspaces.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "cs.LG",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.14886v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.13380v1",
+      "arxivId": "2612.13380v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Beyond the Executed Prefix: Risk-Aware Full-Chunk Optimization for Robotic Manipulation",
+      "date": "2026-12-08",
       "authors": [
         "Junjie Ding",
         "Zeyi Liu",
@@ -2055,48 +2062,48 @@
         "Rui Wu",
         "Xiao He"
       ],
-      "year": null,
-      "date": "2026-12-08",
-      "citations": 0,
-      "arxivId": "2612.13380v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.13380v1",
       "abstract": "For robots manipulating near obstacles, a correction that satisfies safety constraints may obstruct later task motion. Many learned policies output action chunks, but only a short prefix is executed before the next query replaces the suffix. We present Chunk-wide Risk-aware Intervention via Suffix Preview (CRISP), which uses the suffix to guide current safety decisions. Controller-conditioned motion predictions over the complete remaining chunk are aligned with obstacle forecasts to jointly optimize the chunk against predicted risk. A control barrier function (CBF) safety filter processes the first corrected command, leaving the policy unchanged. With frozen FastWAM in simulation, task completion without robot-obstacle contact reaches 33.8% on static SafeLIBERO and 71.0% on our dynamic set, versus 13.4% and 37.7% without filtering and 19.7% and 51.7% with CBF alone. Prediction analyses show that the policy-generated suffix carries information about later motion. In matched ablations, its content and risk optimization both benefit safe completion. Real-robot demonstrations illustrate how suffix information guides current interventions during successful task completion.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.13380v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.13203v1",
+      "arxivId": "2612.13203v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Distributed Control Barrier Functions with Feasibility-Preserving Adaptive Allocation",
+      "date": "2026-12-08",
       "authors": [
         "Ming Li",
         "Nicola De Carli",
         "Dimos V. Dimarogonas"
       ],
-      "year": null,
-      "date": "2026-12-08",
-      "citations": 0,
-      "arxivId": "2612.13203v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.13203v1",
       "abstract": "Distributed implementations of control barrier function (CBF)-based quadratic programs (QPs) for multi-agent systems allocate each coupling constraint among the agents involved. Every agent then enforces its own share through a local QP. Recent methods negotiate this allocation online to converge to the centralized optimum. However, they assume that every local QP is feasible for every allocation, which is not guaranteed even when the centralized QP is feasible. In this paper, we propose a feasibility-preserving distributed allocation approach to address this issue. Specifically, we quantify local feasibility through a feasibility margin computed by each agent via a local convex program, and incorporate these margins into the negotiation through a logarithmic barrier. We show that, for a frozen state, when initialized at a strictly feasible allocation, the resulting flow keeps every local QP strictly feasible and converges to within a tunable gap of the centralized optimum. Moreover, along closed-loop trajectories, the continuous-time flow preserves strict feasibility, and hence safety at all times, for every positive gain under uniform strict feasibility of the centralized QP. Finally, the effectiveness of the approach is demonstrated through a multi-robot reach-avoid task with pairwise and collective constraints.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "cs.MA",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.13203v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.12245v1",
+      "arxivId": "2612.12245v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Safety-Aware Diffusion Policies via Denoising-Time CBF Filtering for Robotic Manipulation",
+      "date": "2026-12-08",
       "authors": [
         "Huayang Cui",
         "Jianing Zhao",
@@ -2105,23 +2112,23 @@
         "Mingyang Feng",
         "Xiang Yin"
       ],
-      "year": null,
-      "date": "2026-12-08",
-      "citations": 0,
-      "arxivId": "2612.12245v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.12245v1",
       "abstract": "Ensuring collision avoidance while maintaining task progress remains a challenge for diffusion-based manipulation control. Constrained state-space plans remain sensitive to inverse-dynamics and tracking errors during execution, while path-preserving safety filters can stop unsafe motion but cannot redirect a blocked trajectory. To address these limitations, we propose a control barrier function (CBF) safety filter that enforces constraints directly within the action-denoising process of a pretrained diffusion policy. Our method combines trajectory-level projection under discrete-time CBF constraints with task-conditioned denoising to reshape nominal action chunks around obstacles without retraining the policy. At selected denoising steps, intermediate chunks are projected to satisfy CBF constraints and fed back into subsequent denoising steps. The controller executes a short action prefix and replans from updated observations. We evaluate our method on the Can, Square, and Lift tasks from robomimic and on a real UR3 manipulator. Across 300 simulation trials per method, our filter achieves an aggregate joint success-and-safety rate of 42.7%, exceeding the best constrained state-space diffusion baseline by 25.4 percentage points and path-preserving safety filtering by 32.4 percentage points. On Can and Square, denoising-time projection improves joint success and safety by up to 22.5 percentage points over final-output filtering, while adding obstacle-aware CBF constraints yields gains of up to 50.0 percentage points over action bounds alone. UR3 demonstrations further show obstacle-aware passage while the obstacle remains in the workspace. Project page: https://dasf-project.github.io/.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.12245v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.11025v2",
+      "arxivId": "2612.11025v2",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "SPARE: Learning Safety-Aware Shared Control of Quadrotors",
+      "date": "2026-12-07",
       "authors": [
         "Haotian Wang",
         "Zhonghan Tang",
@@ -2134,65 +2141,65 @@
         "Bin Zhao",
         "Zhigang Wang"
       ],
-      "year": null,
-      "date": "2026-12-07",
-      "citations": 0,
-      "arxivId": "2612.11025v2",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.11025v2",
       "abstract": "Quadrotor teleoperation in dense, unstructured environments is challenging because pilots must issue velocity commands while continuously managing local collision risk. Shared control can reduce this burden where control authority is distributed between a pilot and an autonomous system to achieve safer execution. Existing methods, like shared control in navigation or landing, often rely on predefined goals or task signals, leaving open how to learn local obstacle avoidance when the pilot continuously determines the desired motion. We present SPARE, a shared control method for quadrotor obstacle avoidance assistance using end-to-end residual reinforcement learning. Given local LiDAR observations and proprioceptive state, SPARE directly predicts a velocity correction and adds it to the original pilot command to form the assisted command. SPARE therefore requires no intent inference, global goal, or reference path. SPARE augments PPO with a risk estimator to evaluate both the pilot and assisted commands, using them to regularize the actor update and shape the reward respectively. This allows the policy to better balance fidelity to the pilot with collision avoidance. We train SPARE in Isaac Sim and evaluate it with a lightweight deployment velocity guard in Gazebo and on a physical quadrotor. Across 600 simulation trials, SPARE achieves 88.0% success (68.3% without the guard), compared with 65.7% for a standard PPO policy that directly predicts velocity, 58.8% for a guarded control barrier function (CBF) filter, and 41.8% for local MPC planning. It also lowers proximity exposure, preserves pilot intent more faithfully, and transfers directly to physical flight under LiDAR-equivalent perception, while outperforming CBF and MPC in a user study.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.11025v2",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.09062v1",
+      "arxivId": "2612.09062v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "High-Order Control Barrier Function Adaptation in SE(3)",
+      "date": "2026-12-05",
       "authors": [
         "Nicholas Mohammad",
         "Nicola Bezzo"
       ],
-      "year": null,
-      "date": "2026-12-05",
-      "citations": 0,
-      "arxivId": "2612.09062v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.09062v1",
       "abstract": "Safe navigation of Unmanned Aerial Vehicles (UAVs) in cluttered environments remains a challenging problem in robotics. While Model Predictive Contouring Control (MPCC) offers high-performance trajectory tracking, it often lacks rigorous safety assurances in the presence of complex obstacle geometries. Conversely, Control Barrier Functions (CBFs) can provide these formal guarantees but are restricted to simple dynamic systems. To address these challenges, we propose a High-Order Control Barrier Function (HOCBF) enabled MPCC framework that enforces safety constraints derived from a receding-horizon, swept elliptical safety corridor. To ensure feasibility across diverse obstacle geometries, we employ a Soft Actor-Critic (SAC) policy to dynamically adapt the HOCBF gain parameters at runtime. The approach is validated with extensive simulation and experimental studies on UAV navigation in cluttered environments.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.09062v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.07820v1",
+      "arxivId": "2612.07820v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Perception-Driven Control Barrier Functions via Geometric Interaction Decomposition",
+      "date": "2026-12-04",
       "authors": [
         "Yiqing Fan",
         "John Wen"
       ],
-      "year": null,
-      "date": "2026-12-04",
-      "citations": 0,
-      "arxivId": "2612.07820v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.07820v1",
       "abstract": "For mobile manipulators operating in geometrically crowded workspaces, perception-driven control barrier functions (CBFs) face a representation problem: dense point clouds produce many redundant constraints, while nearest-sample representations can switch between nearby surfaces. Our design is motivated by explicit geometry, where a corner represented by separate surface primitives naturally suggests distinct geometric interactions. We present Geometric Interaction Decomposition CBF (GID-CBF), which seeks to recover analogous interaction-level structure from sampled geometry. GID-CBF detects locally coherent interaction basins and constructs one compact safety filter row from each basin without explicit object segmentation or primitive fitting. We evaluate GID-CBF on a real Kinova Jaco2 manipulator using a fixed, depth-derived corner scene, with nearest-point, top-2, top-3, and all-points references under the same control protocol. The all-points method uses 2647 active rows, whereas GID-CBF uses 2.04 rows on average. Its P95 commanded joint velocity variation is 2.77 deg/s, compared with 1.15 deg/s for all-points and 31.37-57.24 deg/s for nearest and top-k references. GID-CBF therefore provides a compact intermediate representation between dense pointwise constraints and unstable nearest-sample selection.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.07820v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.06244v1",
+      "arxivId": "2612.06244v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "How and Why to Train Your Control Barrier-Value Function",
+      "date": "2026-12-03",
       "authors": [
         "Manuel Hess",
         "Matthew Kim",
@@ -2202,45 +2209,45 @@
         "Soeren Hohmann",
         "Sylvia Herbert"
       ],
-      "year": null,
-      "date": "2026-12-03",
-      "citations": 0,
-      "arxivId": "2612.06244v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.06244v1",
       "abstract": "Approximation errors in learned Control Barrier Functions (CBFs) can make the Quadratic Program (QP) of a safety filter infeasible. Relaxing the barrier condition with a slack improves feasibility, but it can allow the system to drift towards an obstacle. Typical methods combining Hamilton-Jacobi reachability and Reinforcement Learning (RL) produce CBFs that are particularly vulnerable to this tradeoff, as they lack recovery guarantees outside of the certified set. In this work, we propose to use RL to instead learn Control Barrier-Value Functions (CBVFs), which we show are able to ease this trade-off thanks to desirable recovery properties. However, because the Bellman Equation for CBVFs does not contract, we solve it with finite-horizon RL, producing a time-dependent value function. To obtain a time-invariant safety filter, we then freeze the learned value function at a time selected using empirical residuals. We also derive how much padding around the obstacle is needed for safety given some slack and an upper bound on the learning error. We first study a simple Dubins car example to illustrate how learning CBVFs alleviates this slack-drift trade-off. Further experiments on systems with up to 16 states demonstrate scalability and competitive performance compared with existing approaches.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.06244v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.04327v1",
+      "arxivId": "2612.04327v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Actor-Critic Neural Control Barrier Functions for Metric Temporal Logic Tasks",
+      "date": "2026-12-02",
       "authors": [
         "Shubham Sanjeev Kolhe",
         "Jie Fu"
       ],
-      "year": null,
-      "date": "2026-12-02",
-      "citations": 0,
-      "arxivId": "2612.04327v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.04327v1",
       "abstract": "Recent works have developed control barrier function (CBF) based methods for enforcing safety and temporal constraints in robotic systems. However, synthesizing feedback controllers for nonlinear systems under metric temporal logic specifications remains challenging, due to the stringent timing requirements in metric temporal logic. The problem is especially difficult when both the controller and the certificate for satisfying the formula must be learned from data. In this paper, we propose an Actor-Critic Neural Control Barrier Function (AC-CBF) framework for jointly learning feedback policies and neural CBF certificates that satisfy a subclass of metric temporal logic tasks. We focus on specifications involving the bounded Until operator, where state constraints must be maintained until performance conditions are achieved before a prescribed deadlines,\n  for example, the system must stay in region A during time until region B is reached within a specific time frame. By leveraging the recursive property of the Until operator, we propose a new learning algorithm for a neural barrier critic using a Bellman-style target induced by the logical semantics of the specification. The actor is then optimized to satisfy a discrete-time control barrier condition through the learned critic. We then extend the learning framework to disjunction of metric temporal logic formulas with bounded until operators. Simulation results on holonomic and non-holonomic robotic navigation tasks show that the learned policies satisfy time-constrained goal-reaching objectives while avoiding obstacles. We further visualize the learned barrier functions to illustrate the time-dependent reachability structure captured by the critic.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "cs.AI"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.04327v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.03665v1",
+      "arxivId": "2612.03665v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Noise-Space Safety Corrector for Vision-Language-Action Models",
+      "date": "2026-12-02",
       "authors": [
         "Dohyun Kim",
         "Kyungyoon Jung",
@@ -2252,23 +2259,23 @@
         "Woocheol Shin",
         "Jinkyoo Park"
       ],
-      "year": null,
-      "date": "2026-12-02",
-      "citations": 0,
-      "arxivId": "2612.03665v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.03665v1",
       "abstract": "Vision-Language-Action (VLA) models have demonstrated strong generalization capabilities across diverse robotic manipulation tasks. However, physical deployment of these models requires satisfying safety constraints while retaining task performance. Existing approaches enforce safety by correcting actions during sampling or projecting them after generation. Although these approaches produce safe actions, they either ignore chunk level dependencies within action sequences or push actions away from the learned behavior of the pretrained policy, thereby degrading task performance. To address these limitations, we propose Noise Safe Corrector (NSC), a test-time safety filter that corrects the noise of a pretrained VLA policy. As the transformation from the noise to the action chunk is deterministic, we can optimize the noise to enforce safety constraints while taking chunk level dependencies into account and staying close to the learned behavior of the policy. To enforce safety constraints, we use a control barrier function (CBF) formulated in noise space and iteratively solve a quadratic program (QP), which has a closed-form solution. We further prove that NSC obtains a safe action chunk within a finite number of iterations under mild assumptions. Experiments across three simulation environments and real-world robotic tasks show that NSC outperforms baselines in terms of task success rate while satisfying safety constraints.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.03665v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.01619v1",
+      "arxivId": "2612.01619v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "When Safety Certificates Become Attack Guides: Visual Attacks on Perception-Based Controllers",
+      "date": "2026-12-01",
       "authors": [
         "Shuqi Wang",
         "Zhuoting Cai",
@@ -2278,90 +2285,90 @@
         "Xiaolin Huang",
         "Xiang Yin"
       ],
-      "year": null,
-      "date": "2026-12-01",
-      "citations": 0,
-      "arxivId": "2612.01619v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.01619v1",
       "abstract": "Perception-based control enables autonomous systems to operate in complex environments by mapping visual observations directly to control actions. However, ensuring safety in such end-to-end policies remains challenging. In recent years, control barrier functions (CBFs) have become a widely used approach to safety-critical control. Using the system dynamics, CBFs turn the requirement of staying in a safe set into a constraint on control actions. We identify a vulnerability in perception-based controllers distilled from CBF experts: the same CBF used to certify safety can also guide adversarial attacks by revealing how control actions affect the safety margin. We propose the Safety Barrier Attack (SBA), which perturbs input images within a bounded pixel budget to induce control actions that violate the CBF condition. We consider the white-box and black-box attack settings based on the attacker's access to the controller and measurements. We further derive a two-sided bound on the attack gap to a per-state analytic oracle in terms of information, prediction, and optimization costs. Experiments on autonomous racing and robotic obstacle avoidance show that SBA induces safety violations through imperceptible image perturbations, with attack effectiveness increasing as the attacker gains more information. Code will be released upon acceptance.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.01619v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.01360v2",
+      "arxivId": "2612.01360v2",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Euler-Lagrange-like equations for the optimal control of arbitrary nonlinear systems with equality and inequality constraints: Preliminary results",
+      "date": "2026-12-01",
       "authors": [
         "Michel Fliess",
         "Cédric Join",
         "Pierre-Vincent Koseleff"
       ],
-      "year": null,
-      "date": "2026-12-01",
-      "citations": 0,
-      "arxivId": "2612.01360v2",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.01360v2",
       "abstract": "We extend the Euler--Lagrange approach to time-invariant linear quadratic regulation (LQR) and to optimal control of flat nonlinear systems to general nonlinear systems, without assuming flatness. Building on the differential-field framework and the use of Kähler differentials in the definition of flatness-based control, we adapt the classical Euler--Lagrange proof to dependent variables by leveraging a 1937 algebraic result on modules over non-commutative principal ideal rings. The resulting formalism readily handles equality constraints and incorporates inequality constraints via control barrier functions. We illustrate the approach with numerical experiments on a non-flat single-input nonlinear system: shooting methods are essential, and the results highlight the need to choose sufficiently small barrier-function coefficients. We close by pointing out links with computer algebra and, to enable comparisons with classical optimal control settings, by suggesting the study of mechanical examples and machine-learning-inspired topics.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "math.OC",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.01360v2",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.00945v4",
+      "arxivId": "2612.00945v4",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Recovery-Aware Energy-Limiting Control Barrier Functions for Input-Constrained Quadrotors",
+      "date": "2026-12-01",
       "authors": [
         "Wangyang Liu",
         "Shuling Wang"
       ],
-      "year": null,
-      "date": "2026-12-01",
-      "citations": 0,
-      "arxivId": "2612.00945v4",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.00945v4",
       "abstract": "Quadrotors operating near thrust and angular-rate limits in narrow corridors must balance lateral obstacle avoidance against altitude safety under crosswinds and disturbances. Urgent lateral braking requires large airframe tilts, which narrows vertical lift margin and pushes motors toward saturation. To manage this tradeoff without hindering emergency recovery, we propose Budget-CBLF, a two-stage quadratic program (QP) safety filter that augments lateral and vertical safety barriers with a recovery-aware energy-limiting control barrier function (CBF). The added constraint bounds attitude-and-rate energy while dynamically expanding its budget during urgent recoveries and releasing it gradually, without degrading primary safety slacks. Exploiting the quadrotor's input structure via linear programming duality, we derive exact pointwise compatibility conditions verifiable in at most three scalar evaluations, together with a directional authority-loss bound, a convex single-step tradeoff frontier, and residual-aware practical invariance and return-time guarantees. In PX4/AirSim software-in-the-loop (SITL) tests, Budget-CBLF cuts outside-band exposure by 38.1\\% relative to HOCBF and lowers roll--pitch angular-rate oscillation by 44.2\\% relative to FxT-CBF during emergency recovery. Compared with Base-CBLF under adversarial roll, it reduces peak lateral offset by 10.4\\% and peak vertical slack by 49.5\\%. These results demonstrate that dynamic energy budgeting preserves actuator margin and corridor safety without compromising emergency recovery.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.00945v4",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2612.00793v1",
+      "arxivId": "2612.00793v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Robust and Nonsmooth Control Barrier Functions Based on Captivity-Escape Games",
+      "date": "2026-12-01",
       "authors": [
         "Manuel Hess",
         "Janne Bosch",
         "Christopher Bohn",
         "Soeren Hohmann"
       ],
-      "year": null,
-      "date": "2026-12-01",
-      "citations": 0,
-      "arxivId": "2612.00793v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.00793v1",
       "abstract": "This paper presents a method for constructing control barrier functions (CBFs) that ensure robust control invariance for sets with potentially nonsmooth boundaries. In general, the maximal robust control invariant set of constrained systems exhibits a nonsmooth boundary. However, existing approaches rely on smooth CBFs, which induce conservatism, as invariance can only be ensured for subsets with smooth boundaries. This motivates the use of nonsmooth CBFs that have the potential to capture the maximal robust control invariant set. Therefore, we complement an existing method for constructing robust control invariant sets through a captivity-escape differential game of kind to provide a CBF representation of the resulting set. To enable runtime intervention for safety-critical control, we employ an optimal-decay CBF-quadratic program (QP). The optimal-decay CBF-QP determines an admissible rate of change of the barrier function along the system dynamics online, thereby ensuring feasibility of the optimization problem without compromising invariance. In addition, we propose a CBF construction method that uses nested invariant sets obtained via the game of kind. We show that the resulting barrier function coincides with the value function of the related game of degree under given assumptions. We demonstrate the proposed construction methods in a numerical example and illustrate the effectiveness of the runtime intervention.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2612.00793v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.41885v1",
+      "arxivId": "2611.41885v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Control Barrier Function Synthesis for Differential-Algebraic Systems",
+      "date": "2026-11-30",
       "authors": [
         "Hongchao Zhang",
         "Mohamad H. Kazma",
@@ -2370,24 +2377,24 @@
         "Taylor T. Johnson",
         "Ahmad F. Taha"
       ],
-      "year": null,
-      "date": "2026-11-30",
-      "citations": 0,
-      "arxivId": "2611.41885v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.41885v1",
       "abstract": "Control barrier certificates (CBCs) have been extensively studied for ordinary differential equation (ODE) systems, but their synthesis for differential-algebraic equation (DAE) systems has remained an open problem. This paper presents the first CBC synthesis framework for DAE systems, addressing safety for both index-1 and higher-index systems. We transform DAE-CBF synthesis into ODE-CBF synthesis with additional compatibility constraints and develop an alternating synthesis framework. We propose an anchored sum-of-squares (SOS) formulation that guarantees geometric correctness on the constraint manifold by construction. This formulation reduces verification to feasibility certification and enables lifting back to the full DAE state space. The approach is validated on a 24-dimensional three-link manipulator, demonstrating safe operation under algebraic constraints.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.41885v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.41794v1",
+      "arxivId": "2611.41794v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "ASAP: Arbitrary-Step Safe Planning with MeanFlow and Control Barrier Functions",
+      "date": "2026-11-30",
       "authors": [
         "Tzu-Yuan Huang",
         "Yi Yue",
@@ -2398,95 +2405,95 @@
         "Armin Lederer",
         "Sandra Hirche"
       ],
-      "year": null,
-      "date": "2026-11-30",
-      "citations": 0,
-      "arxivId": "2611.41794v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.41794v1",
       "abstract": "Generative models have emerged as a powerful paradigm for data-driven robotic planning. Existing flow-matching planners typically rely on multi-step sampling and lack principled mechanisms for enforcing safety constraints at test time. Bridging these limitations is essential for real-world deployment, where planners must support both fast generation and formal safety guarantees. We propose Arbitrary-Step SAfe Planning (ASAP), a control-augmented MeanFlow framework for safe generation with any number of sampling steps, including one step. ASAP introduces a virtual control input governed by an affine barrier constraint that accounts for the sampling step size, yielding formal safety guarantees of generation for any number of steps. Without retraining, ASAP enforces unseen test-time constraints across navigation, locomotion, manipulation, and dexterous manipulation benchmarks, while planning at least 20x faster than safety-guaranteed baselines on navigation, locomotion, and manipulation, and 2x faster on dexterous manipulation. We further validate ASAP on a real-world robot handover task, where it maintains safety and high task performance under an obstacle, requiring only 0.04 s per plan and achieving over a 200x speedup over the safe baseline.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "cs.LG",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.41794v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.41698v1",
+      "arxivId": "2611.41698v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Safe Autonomous Landing of Rocket-Like Vehicles: A CBF-governed Path Following Approach",
+      "date": "2026-11-30",
       "authors": [
         "Pedro Santos",
         "Joel Reis",
         "Paulo Oliveira",
         "Carlos Silvestre"
       ],
-      "year": null,
-      "date": "2026-11-30",
-      "citations": 0,
-      "arxivId": "2611.41698v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.41698v1",
       "abstract": "This paper addresses the safe autonomous landing of rocket-like vehicles under a glideslope constraint. The landing is formulated as a path following problem, and the progression of the path parameter is used to enforce the constraint. We propose a framework in which only the highest-order time derivative of the path parameter of a pre-stabilized system is regulated through an Exponential Control Barrier Function (ECBF)-based quadratic program. The resulting quadratic program admits a closed-form solution and deviates from the nominal progression only when necessary to satisfy the ECBF condition. At the same time, the stability guarantees of the pre-stabilized system are preserved. For a thrust-vector controlled rocket-like vehicle, we design a saturated nonlinear path following law and an ECBF for the glideslope constraint, and establish conditions under which the vehicle reaches the landing site without leaving the safe set. Compared to optimal guidance, our proposed method trades optimality for a closed-form solution with formal guarantees. Flight experiments on an in-house rocket-like aerial platform, including an aggressive landing scenario, and Monte Carlo simulations on a high-fidelity simulator validate the approach.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.41698v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.41549v2",
+      "arxivId": "2611.41549v2",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Directional Kinetic Energy Limitation for Safe and Effective Physical Human-Robot Interaction",
+      "date": "2026-11-30",
       "authors": [
         "Riccardo Zanella",
         "Wesley Roozing",
         "Federico Califano"
       ],
-      "year": null,
-      "date": "2026-11-30",
-      "citations": 0,
-      "arxivId": "2611.41549v2",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.41549v2",
       "abstract": "In physical human-robot interaction, limiting the kinetic energy involved in a potential collision is an established safety strategy acknowledged in international safety standards. For an anticipated contact direction, the energy associated with motion toward the contact may represent only a fraction of the robot's total kinetic energy. Limiting total kinetic energy also restricts motion unrelated to that contact, potentially degrading task performance. In this letter, we introduce a unilateral directional kinetic-energy limit that isolates the approach component through a dynamically consistent energy decomposition. A control barrier function enforced through a quadratic program minimally modifies the nominal joint torques. We show that, for the same energy budget representing the relevant safety metric, the directional bound admits a wider range of robot velocities while preserving the prescribed limit on approach energy. Four experiments on a redundant manipulator demonstrate selective regulation of motion toward the anticipated contact. At the same energy budget, the proposed filter achieves approximately four times the peak end-effector speed of a total kinetic-energy filter.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.41549v2",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.40638v1",
+      "arxivId": "2611.40638v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Efficient Transport-Driven Dynamic Safety Fields for Predictive Control",
+      "date": "2026-11-30",
       "authors": [
         "Shanshan Zhao",
         "Sheila Sutjipto",
         "Lan Wu",
         "Teresa Vidal-Calleja"
       ],
-      "year": null,
-      "date": "2026-11-30",
-      "citations": 0,
-      "arxivId": "2611.40638v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.40638v1",
       "abstract": "Safe motion in dynamic environments requires safety information that reflects the evolving environment. One such representation is a safety field, constructed by solving partial differential equations (PDEs), which provides a smooth and continuous representation of safety. However, as the environment changes, existing methods update the safety field by re-solving the PDEs from scratch, which is computationally expensive process that limits its applicability to real-time control. To address this challenge, we propose a method that efficiently updates the safety field by leveraging the transport equation combined with a harmonic correction. We further show that the updated field defines a safe set and retains a well-defined gradient, proving that it constitutes a valid discrete-time control barrier function (DCBF). Building on this, we integrate the safety field into an MPC framework, allowing the safety constraints over the prediction horizon to evolve with moving obstacles. Simulation and robotic manipulation experiments demonstrate that the proposed method reduces safety-field update time while supporting predictive safe control in dynamic environments.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.40638v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.36200v1",
+      "arxivId": "2611.36200v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Fuel-Efficient Control Barrier Function-Embedded Model Predictive Control for Autonomous Spacecraft Rendezvous and Docking",
+      "date": "2026-11-26",
       "authors": [
         "Sabire Betul Cinar",
         "Ege C. Altunkaya",
@@ -2494,66 +2501,66 @@
         "Emre Koyuncu",
         "Ibrahim Ozkol"
       ],
-      "year": null,
-      "date": "2026-11-26",
-      "citations": 0,
-      "arxivId": "2611.36200v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.36200v1",
       "abstract": "Autonomous spacecraft rendezvous and docking with a rotating target requires the chaser to track a moving docking port while satisfying time-varying safety and actuator constraints. The problem is further complicated by uncertainty in the target attitude and angular rate, which directly affects the line-of-sight (LoS) corridor. This work proposes a robust control barrier function-embedded model predictive control framework for planar rendezvous and docking. Relative motion is modeled in the LVLH frame, while a backstepping-based tracking objective regulates position and velocity with respect to the moving docking port. The rotating LoS corridor is enforced over the MPC prediction horizon using relative-degree-two exponential control barrier functions. Target-orientation uncertainty is handled by contracting the admissible LoS corridor according to the propagated uncertainty bound, without altering the nominal prediction model. Closed-loop simulations with nonlinear relative dynamics show that the controller maintains LoS safety, respects thrust limits, and drives the chaser toward the desired docking condition despite increasing orientation uncertainty.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.36200v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.34866v1",
+      "arxivId": "2611.34866v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Adaptive Control Barrier Functions for Nonlinear Singularly Perturbed Systems",
+      "date": "2026-11-25",
       "authors": [
         "Prashanth Krishnamurthy",
         "Farshad Khorrami"
       ],
-      "year": null,
-      "date": "2026-11-25",
-      "citations": 0,
-      "arxivId": "2611.34866v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.34866v1",
       "abstract": "Control barrier functions (CBFs) have emerged as a flexible and efficient approach for enforcing dynamic safety constraints. In this paper, we consider a class of uncertain nonlinear systems with singular perturbations and develop an adaptive CBF framework for such systems to enforce safety constraints on both the slow and fast subsystems in the overall singularly perturbed nonlinear system with uncertain parameters. We first develop a robustness property showing that if an adaptive controller for the slow subsystem satisfies the slow CBF condition with an appropriate safety margin, then for sufficiently small values of the singular perturbation parameter $\\varepsilon$, the slow subsystem remains within an $O(\\varepsilon)$-neighborhood of its safe set. We then consider the more general case of safety constraints on both the fast and slow subsystems and provide conditions under which joint slow-fast safety is achieved despite the parametric uncertainties. The reduced-order slow model and the slow and fast CBF conditions are evaluated using an online parameter estimate and the parameter mismatch between the estimated and true reduced-order models is addressed via a state-dependent robustness margin in the CBF inequalities. To illustrate the proposed framework, we present simulation studies for two systems with parametric uncertainties: a synthetic two-time-scale fourth-order example system and a unicycle with a fast turn-rate actuator and an obstacle avoidance safety constraint.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.34866v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.34558v1",
+      "arxivId": "2611.34558v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Decentralized Control Barrier Function Filters for Frequency Containment With Inverters",
+      "date": "2026-11-25",
       "authors": [
         "Damola Ajeyemi",
         "Emiliano Dall'Anese"
       ],
-      "year": null,
-      "date": "2026-11-25",
-      "citations": 0,
-      "arxivId": "2611.34558v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.34558v1",
       "abstract": "This paper addresses the design of safety filters for grid-following (GFL) inverters in power transmission systems. The goal of the filters is to constrain frequency nadir and zenith following generation-demand imbalances, by supplementing primary frequency control. Using a reduced electromechanical model and control barrier functions (CBFs), we define an ideal filter through a convex quadratic program (QP). The ideal QP filter renders the set of admissible frequencies forward invariant; however, its direct implementation is impractical, as it requires centralized implementation and model-based computation. We then use a dual proximal formulation and a two-time-scale implementation to obtain decentralized dynamic filters that can be implemented at each inverter and use only local frequency and rate-of-change-of-frequency estimates. To assess the performance and the ability to regulate frequency, we derive bounds on the distance between state trajectories under the dynamic and ideal CBF filters. The bounds quantify the effects of the filter time constant, initialization, load variation, and frequency estimation errors, and provide estimates of possible frequency-limit violations. We validate the proposed method on the IEEE 39-bus system using a high-fidelity electromagnetic-transient (EMT) model.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.34558v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.34540v1",
+      "arxivId": "2611.34540v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Reference-Model-Guided Distributed MPC for UAV Swarm Formation Flying Under Switching Directed Graphs",
+      "date": "2026-11-25",
       "authors": [
         "Yiming Wang",
         "Yenan Wu",
@@ -2565,92 +2572,92 @@
         "Guangfu Ma",
         "Jie Mei"
       ],
-      "year": null,
-      "date": "2026-11-25",
-      "citations": 0,
-      "arxivId": "2611.34540v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.34540v1",
       "abstract": "Distributed formation control of unmanned aerial vehicle (UAV) swarms in complex environments faces several challenges, including switching inter-agent connectivity, limited communication, external disturbances, and collision avoidance. To address these challenges, we propose a reference-model-guided distributed model predictive control (MPC) framework for UAV swarm formation. Each UAV uses relative-position information from its neighbors as input to a local reference model, whose output serves as the formation guidance for the onboard MPC controller. Meanwhile, a Kalman filter is utilized to predict neighboring UAV motions, enabling the construction of inter-UAV collision-avoidance constraints solely from instantaneous relative-state information. By decoupling MPC optimization from distributed coordination, this control architecture preserves the look-ahead planning and constraint-handling capabilities of MPC while enhancing the swarm's adaptability to switching directed graphs. Moreover, eliminating the exchange of neighbors' predicted trajectories reduces communication bandwidth demands, offering strong scalability for large-scale UAV swarms. To improve robustness and safety, disturbance-observer-based feedforward compensation is employed, while the bounded residual disturbance is explicitly considered in the control barrier function (CBF)-based obstacle-avoidance constraints. Finally, the proposed framework is validated through both simulations and real-world flight experiments. Specifically, the flight verification is conducted on a fully distributed multi-UAV platform without external global localization.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.34540v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.34463v1",
+      "arxivId": "2611.34463v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Least Restrictive Halfplane Control Barrier Functions for an Autonomous Hydrofoil Boat with Moving Obstacles",
+      "date": "2026-11-25",
       "authors": [
         "Mattias Trende",
         "Petter Ögren"
       ],
-      "year": null,
-      "date": "2026-11-25",
-      "citations": 0,
-      "arxivId": "2611.34463v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.34463v1",
       "abstract": "Finding valid Control Barrier Functions (CBFs) is difficult for non-linear systems subject to actuation constraints and moving in complex environments. One way to enable analytically derived CBFs is to represent obstacles as supporting halfplanes, allowing the agent to move safely on one side. In this paper, we propose such a CBF for an agent with Dubins car dynamics. A potential drawback of halfplane CBFs is that they can be highly conservative, overestimating the obstacles and thereby restricting the agent's motion. To address this problem, we make the CBF halfplanes less restrictive as follows. First, the orientation of the supporting halfplane for a single obstacle is optimised to find a safe control input as close as possible to the desired one. Second, we use multiple halfplanes to better approximate complex geometries, and derive rules for handling halfplane intersections. Comparative simulations show that our method reduces conservatism compared to existing CBF techniques, enabling tighter obstacle clearance and faster goal arrival, with delays reduced by more than 33%. Finally, experiments on an autonomous hydrofoil boat demonstrate successful real-world implementation.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.34463v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.34136v1",
+      "arxivId": "2611.34136v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "SOC-Net: Second-Order-Cone-Constrained Neural Networks",
+      "date": "2026-11-25",
       "authors": [
         "Seungseok Oh",
         "Youngjae Min",
         "Navid Azizan",
         "Namhoon Cho"
       ],
-      "year": null,
-      "date": "2026-11-25",
-      "citations": 0,
-      "arxivId": "2611.34136v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.34136v1",
       "abstract": "In many applications, neural networks must learn input-output maps that respect prior knowledge such as physical laws, safety requirements, and operating limits. These requirements constrain which outputs are admissible for a given input and often admit second-order cone (SOC) representations, including norm bounds and robust linear inequalities. Examples in control include friction cones, thrust bounds, and input-robust control barrier function (CBF) conditions. However, existing approaches to enforcing general input-dependent SOC constraints require a conic solver, an iterative scheme whose feasibility depends on convergence, or an interior feasible point for each input. We propose SOC-Net, a neural network architecture that enforces input-dependent SOC constraints by construction for every input, even outside the training distribution. SOC-Net projects an affine lifting of the backbone output onto the reachable slice of a fixed product of Lorentz cones and maps the correction back to the output space. For separable constraints, this projection splits into one projection per cone, and each is available in closed form or reduces to a single scalar equation, regardless of the cone dimension. We prove that SOC-Net retains the expressive power of the backbone network under regularity conditions and accommodates end-to-end training by standard backpropagation with an explicit Jacobian. Experiments on contact force allocation with friction constraints and 3-D obstacle avoidance with an input-robust CBF demonstrate that SOC-Net satisfies the constraints at every evaluated input, with lower evaluation latency than the tested solver-based and iterative baselines.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.LG",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.34136v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.29089v1",
+      "arxivId": "2611.29089v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Construction of Universal Safe Stabilizing Formulas with Weighted Centroid Methodology",
+      "date": "2026-11-21",
       "authors": [
         "Pio Ong",
         "Max H. Cohen",
         "Aaron D. Ames",
         "Jorge Cortes"
       ],
-      "year": null,
-      "date": "2026-11-21",
-      "citations": 0,
-      "arxivId": "2611.29089v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.29089v1",
       "abstract": "Control Lyapunov and control barrier functions ensure stability and safety, respectively, by imposing state-dependent affine constraints on the control input. Controller design can therefore be viewed as the problem of selecting an admissible input from the set defined by these constraints. This paper adopts this perspective and develops a weighted-centroid methodology for constructing explicit feedback formulas that are provably smooth. The selection method relies on the fact that weighted centroids of a convex set lie within the set. We establish conditions on the weight functions that guarantee smoothness and continuity for several classes of constraints, including single constraints, mirrored constraints, linearly independent multiple constraints, and two-constraint Gaussian constructions. The framework recovers Sontag's universal formula and generates other new explicit formulas. When specialized to control-theoretic settings, the resulting formulas yield smooth safety filters, stabilizing controllers, and safe-stabilizing controllers. Simulation and hardware experiments on a small quadrotor illustrate the practical benefits of the proposed construction.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "math.OC",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.29089v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.28200v1",
+      "arxivId": "2611.28200v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Control Barrier Functions in Motion Control",
+      "date": "2026-11-20",
       "authors": [
         "Stijn Hanegraaf",
         "Giannis Delimpaltadakis",
@@ -2658,91 +2665,91 @@
         "W. P. M. H.",
         " Heemels"
       ],
-      "year": null,
-      "date": "2026-11-20",
-      "citations": 0,
-      "arxivId": "2611.28200v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.28200v1",
       "abstract": "Projection-based controllers (PBCs) have significant engineering success in industrial high-precision motion systems by restricting their input-output behavior to performance-enhancing sector-sets thereby overcoming fundamental limitations of linear control. The projection results in continuous control signals, but their vector fields are discontinuous, potentially causing unwanted excitation of higher-order dynamics in the plant. Inspired by these projected controllers and the recent interest in control barrier functions (CBFs), we propose a new class of CBF-based motion controllers that (i) can mimic and exceed the performance benefits demonstrated by PBCs and (ii) have continuous dynamics thereby resulting in smooth control signals. We specialize our novel CBF-based control design to integrator dynamics, essentially connecting to a projected integrator, called Hybrid Integrator-Gain System (HIGS), thereby introducing CBF-HIGS. We analyze the CBF-HIGS's behavior using a describing function analysis, which reveals improved phase characteristics and a favorable trade-off in higher-order harmonic distortion compared to HIGS. Simulation and experimental results demonstrate that CBF-HIGS enhances disturbance attenuation and reduces the excitation of higher-order harmonics compared to HIGS due to its continuous vector field, without compromising robustness properties. The paper provides the first use of CBFs for performance improvement of mechatronic motion systems.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.28200v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.27845v1",
+      "arxivId": "2611.27845v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Humanoid robots for safety-critical electrical switching: A perception-informed runtime constraint filter",
+      "date": "2026-11-20",
       "authors": [
         "Songyang Liu",
         "Yu Hou",
         "Yuqing Hu",
         "Shuai Li"
       ],
-      "year": null,
-      "date": "2026-11-20",
-      "citations": 0,
-      "arxivId": "2611.27845v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.27845v1",
       "abstract": "Humanoid robots can reduce personnel exposure in electrical switching, but safe control is challenging because the tool must reach a target switch next to similar devices, where an imprecise operator command can contact a non-target switch. This study proposes a runtime safety filter that checks each operator command during virtual-reality teleoperation of a humanoid robot. The filter integrates a scene model estimated from the robot head camera and a target-conditioned control barrier function quadratic program that keeps the tool away from the non-target switch while passing safe commands unchanged. In real-world experiments on a Unitree G1 humanoid robot, with six rounds at each of two standing positions, target operations succeed in all ten rounds with an unchanged target and no non-target actuation. A simulation study achieves 9/9 safe completions, compared with 5/9 for raw teleoperation, demonstrating the feasibility of the method for humanoid switching operations.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.27845v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.23867v1",
+      "arxivId": "2611.23867v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Control-Aware Separating Hyperplanes for Control Barrier Functions in Planar Navigation",
+      "date": "2026-11-18",
       "authors": [
         "Aadarsh Ramachandiran",
         "Rachel Kalpana Kalaimani"
       ],
-      "year": null,
-      "date": "2026-11-18",
-      "citations": 0,
-      "arxivId": "2611.23867v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.23867v1",
       "abstract": "Separating hyperplanes are widely used in Control Barrier Function (CBF)-based collision avoidance, yet their orientations strongly govern control intervention-the deviation of the applied control from the robot's nominal command. Existing methods typically select hyperplane orientations from geometry alone. Jointly optimizing orientations and control yields a continuous, non-convex problem in which local nonlinear solvers suffer from initialization sensitivity, local minima, and unpredictable latency, while discretized orientation grids scale exponentially with obstacle count. For planar navigation of a polygonal robot among polygonal obstacles, we present a solver-free, control-aware separating hyperplane selection method that directly computes a global optimum of this joint problem at each step whenever it is feasible. Exploiting the geometry of Minkowski difference polygons, we reduce this continuous non-convex optimization to evaluating a polynomial-size set of candidate control interventions via closed-form algebraic checks, selecting the feasible candidate of minimum norm. Across 250 simulated navigation scenarios, our method reduces cumulative intervention cost by 3.6% at the median and 27.3% at the 90th percentile compared to a local nonlinear solver, and completion time by 0.6% and 5.6%, respectively. In scalability benchmarks, it achieves a 6.1x per-step speedup at 16 simultaneous obstacles.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.23867v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.23654v1",
+      "arxivId": "2611.23654v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Radar-Native Control Barrier Functions: Doppler Range Rate as a Measured Barrier Derivative",
+      "date": "2026-11-18",
       "authors": [
         "Johannes Mootz",
         "Hesam Mojtahedi",
         "Reza Akhavian"
       ],
-      "year": null,
-      "date": "2026-11-18",
-      "citations": 0,
-      "arxivId": "2611.23654v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.23654v1",
       "abstract": "Safe control around dynamic obstacles requires information about both distance and relative motion. Range-based filters commonly reconstruct the required range rate from successive range measurements or from obstacle-state estimators, which can introduce estimator delay or sensitivity to range noise when obstacle motion changes. A frequency-modulated continuous-wave (FMCW) radar measures radial relative velocity directly through Doppler. We use this measurement as the derivative of an ego-centered range control barrier function (CBF) and obtain a closed-form filter on the robot's forward velocity. A measurement margin constructed from sensor error bounds accounts for errors in range, Doppler, ego velocity, and bearing. In 508 paired encounters within the platform's retreat capability, direct Doppler produces two buffer incursions, compared with 15 for a constant-acceleration and 25 for a constant-velocity Kalman filter. On a Unitree Go1, the controller stops at $0.777 \\pm 0.015$ m against the predicted $0.758$ m and reacts to a farther approaching object while a nearer static return remains. The guarantee covers the longitudinal range channel under bounded measurement errors and continuously available detections. Direct Doppler removes the need to reconstruct range rate in the safety loop, reducing the delay between a change in obstacle motion and its effect on the safety command.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.23654v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.22954v1",
+      "arxivId": "2611.22954v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Sim2CBF: From Forward Simulations to Implicit Control Barrier Function Safety Filtering without Model Derivatives",
+      "date": "2026-11-17",
       "authors": [
         "Luzia Knoedler",
         "Yihan Liu",
@@ -2750,109 +2757,102 @@
         "Yifei Dong",
         "Jana Tumova"
       ],
-      "year": null,
-      "date": "2026-11-17",
-      "citations": 0,
-      "arxivId": "2611.22954v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.22954v1",
       "abstract": "Failure avoidance in complex robot-environment interactions is challenging because the underlying dynamics are difficult to model accurately, and available predictive models may not provide reliable derivatives. We present Sim2CBF, a failure-avoidance framework that solves the Control Barrier Function (CBF)-Safety Filter (SF) optimization problem using only forward-model evaluations, thereby avoiding differentiation of the predictive model. Specifically, we approximate the CBF constraint using finite differences and local linear interpolation over sampled control inputs while preserving failure-avoidance guarantees. The underlying CBF is implicit and constructed from backup-policy rollouts, enabling the use of expressive predictive models such as physics-based simulators and learned world models. Compared with purely sampling-based SFs, our formulation requires fewer control samples and yields less conservative behavior than direct nominal-backup blending. We evaluate Sim2CBF in simulation, hardware box-toppling, and vision-based control tasks, demonstrating its applicability to contact-rich and learned dynamics, as well as its adaptability to changes in the predictive model.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO",
         "eess.SY"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.22954v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.22927v1",
+      "arxivId": "2611.22927v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Sideslip-Conditioned Drift Trajectory Planning with Flow Matching and Control Barrier Functions",
+      "date": "2026-11-17",
       "authors": [
         "Seokjun Lee",
         "Seung-Hyun Kong"
       ],
-      "year": null,
-      "date": "2026-11-17",
-      "citations": 0,
-      "arxivId": "2611.22927v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.22927v1",
       "abstract": "Drifting, the deliberate control of a vehicle at large sideslip angles, is relevant to both motorsport and recovery from unexpected oversteer. Existing autonomous drifting methods typically determine drift intensity through predefined reference trajectories, optimization objectives, or learned policy rewards, rather than accepting a desired sideslip angle as an explicit input. We propose, to the best of our knowledge, the first generative drift trajectory planner explicitly conditioned on a requested peak sideslip angle. A conditional flow matching model is trained on demonstrated drift laps with hindsight-derived sideslip labels and refined through reinforcement fine-tuning. A control barrier function (CBF) correction is then applied to satisfy model-based road, tire friction, and actuator constraints at the planning waypoints. In closed-loop experiments in the racing simulator Assetto Corsa, a nonlinear model predictive controller tracks the generated plans for six requested sideslip angles from 20 deg to 45 deg, with 30 laps (approximately 75 km) per request. The median peak sideslip angle measured across drift-corner passes follows the requested angle, with a mean absolute error of 1.2 deg across the six conditions. Ablation experiments show that reinforcement fine-tuning improves conditioning accuracy, while CBF correction substantially reduces off-road and spin events.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.22927v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.21987v1",
+      "arxivId": "2611.21987v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Safe Reinforcement Learning with Hard Constraints: Policy Gradient Methods with Intersample Guarantees",
+      "date": "2026-11-16",
       "authors": [
         "Vipul K. Sharma",
         "S. Sivaranjani"
       ],
-      "year": null,
-      "date": "2026-11-16",
-      "citations": 0,
-      "arxivId": "2611.21987v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.21987v1",
       "abstract": "We develop a policy-gradient (PG) reinforcement learning (RL) framework with hard inter-sample control barrier function (CBF)-based safety constraints for nonlinear sampled-data systems. We first design a class of stochastic policies with support truncated to sampling-period-dependent safe control sets, that guarantee safety-by-construction at sampling instants. We then propose a model-free PG algorithm that searches over the class of safe-by-design policies and establish sufficient conditions on sampling-period such that any action sampled from safe control sets remains safe throughout the sampling interval, providing inter-sample guarantees. We further establish finite-time convergence and sample complexity guarantees for the proposed PG algorithm and characterize its global optimality under gradient dominance. Finally, we illustrate inter-sample safety guarantees on a safe quadrotor navigation environment.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.21987v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.21309v1",
+      "arxivId": "2611.21309v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Safe Physical Interaction of All-Electric Heavy-Duty Robotic Manipulators via Control Barrier Functions and Variable Impedance Control",
+      "date": "2026-11-16",
       "authors": [
         "Amir Hossein Barjini",
         "Mohammad Bahari",
         "Jouni Mattila"
       ],
-      "year": null,
-      "date": "2026-11-16",
-      "citations": 0,
-      "arxivId": "2611.21309v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.21309v1",
       "abstract": "All-electric heavy-duty robotic manipulators are increasingly expected to operate close to tunnel walls, equipment, and other structures while retaining the force capability required for large-payload tasks. Accurate motion control alone does not address the resulting safety and interaction requirements. This paper develops a safety-aware physical-interaction architecture that combines variable impedance control (VIC) with control barrier functions (CBFs) on top of an established virtual decomposition control (VDC) framework for electromechanical linear actuator (EMLA)-driven manipulators. VIC continuously adapts the task-space stiffness and damping according to predicted proximity and contact risk, whereas a joint-velocity CBF filter enforces Cartesian workspace boundaries and the physical stroke limits induced by the closed-chain lift and tilt mechanisms. To account for nonideal realization of the filtered velocity by the inner VDC/EMLA dynamics, the CBF inequalities are tightened using a measured bound on the joint-velocity tracking error. Four configurations, namely VDC, VIC+VDC, CBF+VDC, and VIC+CBF+VDC, are evaluated under workspace, actuator-limit, and physical-interaction scenarios. VIC reduces the peak and RMS environment-interaction forces by 92.59% and 96.33%, respectively; both robust CBF configurations maintain positive workspace and EMLA safety margins, while VIC+CBF+VDC reduces the CBF intervention metric by 10.30% compared with CBF+VDC.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "cs.RO"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.21309v1",
+      "citations": 0
     },
     {
       "paperId": "arxiv:2611.21075v1",
+      "arxivId": "2611.21075v1",
+      "venueLabel": "arXiv",
+      "venue": "",
+      "journal": "",
+      "doi": "",
+      "year": null,
       "title": "Finite-Step Algorithms for Input-Constrained Control Barrier Function-Based Safety Filters",
+      "date": "2026-11-16",
       "authors": [
         "Johannes Autenrieb",
         "Mark Spiller",
         "Mayank S. Jha"
       ],
-      "year": null,
-      "date": "2026-11-16",
-      "citations": 0,
-      "arxivId": "2611.21075v1",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2611.21075v1",
       "abstract": "Control barrier function (CBF) safety filters commonly rely on quadratic programs (QPs) to modify nominal control inputs while satisfying safety constraints. For safety-critical applications, however, the solution must be computed reliably under actuator limitations and with predictable computational effort. General-purpose QP solvers typically rely on numerical convergence criteria, which do not directly provide finite bounds on algorithmic steps or distinguish solver failure from mathematical infeasibility. This paper considers CBF-QPs with a single affine safety constraint, componentwise input bounds, and diagonal quadratic weights. Exploiting the established scalar dual structure of continuous quadratic knapsack problems, we obtain a necessary and sufficient pointwise feasibility condition and an exact breakpoint-based solution procedure. The algorithm requires at most 2n positive breakpoint events for n inputs, reducing to at most n events when the nominal input is admissible. In the latter case, an exact saturation--redistribution algorithm computes the optimal solution in at most n passes. We further describe how the structured solution can be combined with verified floating-point constraint evaluation to distinguish certified feasible commands, certified infeasibility, and unresolved numerical cases. The resulting framework provides an exact and computationally predictable solution procedure for a practically relevant class of input-constrained CBF safety filters.",
-      "journal": "",
-      "venue": "",
-      "venueLabel": "arXiv",
       "subjects": [
         "eess.SY",
         "math.OC"
-      ]
+      ],
+      "url": "https://arxiv.org/abs/2611.21075v1",
+      "citations": 0
     }
   ],
-  "updated": "2026-12-27T02:28:20.202747+00:00"
+  "updated": "2026-12-27T09:48:19.689680+00:00"
 }
