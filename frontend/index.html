@@ -82,6 +82,14 @@
       </section>
     </div>
   </main>
+  <div id="picker" hidden>
+    <label class="picker-search" data-icon="search">
+      <input type="search" id="findChoice" autocomplete="off" role="combobox"
+             aria-expanded="true" aria-controls="choices" aria-autocomplete="list">
+    </label>
+    <div id="choices" role="listbox" tabindex="-1"></div>
+    <div id="noChoices" role="status" hidden>没有匹配的选项</div>
+  </div>
   <noscript>请启用 JavaScript 以检索论文。</noscript>
   <footer>CBF Library &nbsp; · &nbsp; IEEE &amp; arXiv &nbsp; · &nbsp; <a href="https://github.com/QianYuan1437/IEEECBF/actions/workflows/update.yml">更新记录 ↗</a></footer>
   <script id="collection" type="application/json"></script>

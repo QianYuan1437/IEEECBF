@@ -90,6 +90,160 @@ function options(id, label, values, selected='') {
   if([...el.options].some(o=>o.value===selected)) el.value=selected;
 }
 
+// Keep the selects as the value source for filters, deep links and resets.
+function setupPickers(){
+  const panel=$('picker'), list=$('choices'), field=$('findChoice');
+  const controls=[];
+  let current, cursor, focusTarget, menuHeight;
+  function sync(){
+    for(const {select,button} of controls){
+      const text=select.selectedOptions[0]?.text || select.options[0]?.text || '';
+      button.hidden=select.hidden;
+      button.firstElementChild.textContent=text;
+      button.title=text;
+      button.setAttribute('aria-label',select.getAttribute('aria-label')+'，'+text);
+      button.classList.toggle('active',!!select.value && select.id!=='sort');
+    }
+  }
+  function close(restore=true){
+    if(!current) return;
+    const {button}=current;
+    current=null;
+    button.setAttribute('aria-expanded','false');
+    focusTarget.removeAttribute('aria-activedescendant');
+    panel.hidden=true;
+    if(restore) button.focus({preventScroll:true});
+  }
+  function position(){
+    if(!current) return;
+    const rect=current.button.getBoundingClientRect();
+    const viewport=window.visualViewport;
+    const top=viewport?.offsetTop||0, bottom=top+(viewport?.height||innerHeight);
+    const left=viewport?.offsetLeft||0, right=left+(viewport?.width||document.documentElement.clientWidth);
+    const editing=document.activeElement===field;
+    if(!editing && (rect.bottom<top || rect.top>bottom)) return close(false);
+    const width=Math.min(right-left-24,Math.max(rect.width,current.width));
+    panel.style.width=width+'px';
+    panel.style.left=Math.max(left+12,Math.min(rect.left,right-width-12))+'px';
+    const below=bottom-rect.bottom-18, above=rect.top-top-18;
+    // Keep the search field stationary when filtering an upward-opening list.
+    if(!field.value) menuHeight=Math.min(list.scrollHeight+panel.offsetHeight-list.clientHeight,360);
+    const flip=below<Math.min(menuHeight,260) && above>below;
+    const space=Math.max(0,Math.min(360,bottom-top-24,flip?above:below));
+    panel.style.maxHeight=space+'px';
+    panel.style.height=flip && !field.parentElement.hidden?Math.min(space,menuHeight)+'px':'';
+    const y=flip?rect.top-6-panel.offsetHeight:rect.bottom+6;
+    panel.style.top=Math.max(top+12,Math.min(y,bottom-panel.offsetHeight-12))+'px';
+  }
+  function highlight(item){
+    cursor?.classList.remove('cursor');
+    cursor=item;
+    if(!item) return focusTarget.removeAttribute('aria-activedescendant');
+    item.classList.add('cursor');
+    focusTarget.setAttribute('aria-activedescendant',item.id);
+    item.scrollIntoView({block:'nearest'});
+  }
+  function populate(){
+    const query=field.value.trim().toLowerCase();
+    const rows=[];
+    for(const option of current.select.options){
+      if(!option.text.toLowerCase().includes(query)) continue;
+      const row=document.createElement('div');
+      row.id='choice-'+option.index;
+      row.dataset.index=option.index;
+      row.setAttribute('role','option');
+      row.setAttribute('aria-selected',option.selected);
+      row.textContent=option.text;
+      rows.push(row);
+    }
+    list.replaceChildren(...rows);
+    $('noChoices').hidden=rows.length!==0;
+    list.scrollTop=0;
+    position();
+    if(current) highlight(list.querySelector('[aria-selected=true]')||rows[0]);
+  }
+  function open(control){
+    close(false);
+    current=control;
+    const {select,button}=control;
+    const label=select.getAttribute('aria-label');
+    const searchable=['venue','group','subject'].includes(select.id) && select.length>10;
+    field.parentElement.hidden=!searchable;
+    field.value='';
+    field.placeholder=select.id==='group'?(active==='authors'?'搜索作者':'搜索刊会分组'):'搜索'+label;
+    field.setAttribute('aria-label',field.placeholder);
+    list.setAttribute('aria-label',label);
+    focusTarget=searchable && !matchMedia('(pointer:coarse)').matches?field:list;
+    panel.hidden=false;
+    button.setAttribute('aria-expanded','true');
+    populate();
+    focusTarget.focus({preventScroll:true});
+  }
+  function choose(row){
+    if(!row || !current) return;
+    const {select}=current;
+    select.selectedIndex=Number(row.dataset.index);
+    close();
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  for(const select of document.querySelectorAll('#library select')){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='picker-button';
+    button.dataset.for=select.id;
+    button.setAttribute('aria-haspopup','listbox');
+    button.setAttribute('aria-controls','choices');
+    button.setAttribute('aria-expanded','false');
+    button.innerHTML='<span></span>'+icon('down');
+    const width=({venue:460,group:270,direction:214,subject:208,topic:196})[select.id]||156;
+    const control={select,button,width};
+    controls.push(control);
+    button.onclick=()=>current===control?close():open(control);
+    button.onkeydown=e=>{
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();
+        open(control);
+      }
+    };
+    select.classList.add('enhanced');
+    select.after(button);
+  }
+  field.onfocus=()=>{
+    list.removeAttribute('aria-activedescendant');
+    focusTarget=field;
+    if(cursor) field.setAttribute('aria-activedescendant',cursor.id);
+  };
+  field.oninput=populate;
+  list.onmousedown=e=>{if(e.target.closest('[role=option]')) e.preventDefault();};
+  list.onclick=e=>choose(e.target.closest('[role=option]'));
+  panel.onkeydown=e=>{
+    if(e.isComposing) return;
+    if(e.key==='Tab') return close();
+    if(e.key==='Escape') {e.preventDefault();close();return;}
+    if(e.key==='Enter'||(e.key===' ' && e.target===list)){
+      e.preventDefault();choose(cursor);return;
+    }
+    const moves={ArrowDown:cursor?.nextElementSibling,ArrowUp:cursor?.previousElementSibling};
+    if(e.target===list) Object.assign(moves,{Home:list.firstElementChild,End:list.lastElementChild});
+    if(Object.hasOwn(moves,e.key)){
+      e.preventDefault();
+      if(moves[e.key]) highlight(moves[e.key]);
+    }
+  };
+  function outside(e){
+    if(current && !panel.contains(e.target) && !current.button.contains(e.target)) close(false);
+  }
+  document.addEventListener('pointerdown',outside);
+  document.addEventListener('focusin',outside);
+  window.addEventListener('scroll',position,{passive:true});
+  window.addEventListener('resize',position);
+  window.visualViewport?.addEventListener('resize',position);
+  window.visualViewport?.addEventListener('scroll',position);
+  return ()=>{close(false);sync();};
+}
+
+const syncPickers=setupPickers();
+
 function setupSection(restore=false) {
   const grouped = active==='authors'||active==='conferences';
   $('kind').hidden=$('group').hidden=!grouped;
@@ -162,7 +316,7 @@ function render() {
     $('results').innerHTML=`<div class="empty">${message}<button id="back">${active==='all'?'清空筛选':'查看全部论文'}</button></div>`;
     $('back').onclick=()=>navigate('all');
   }
-  for(const el of $('filters').querySelectorAll('select')) el.classList.toggle('active',!!el.value);
+  syncPickers();
   const pager=$('pager');
   pager.replaceChildren();
   if(maxPage>1){
