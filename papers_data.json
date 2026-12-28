@@ -19249,9 +19249,9 @@
   "fallback": [
     "IEEE PTC",
     "IEEE high",
+    "authors",
     "high_citation"
   ],
-  "updated": "2026-12-28T08:00:39.545596+00:00",
   "published": [
     {
       "title": "Discrete-Time Certainty-Equivalence Adaptive Control with Online RLS Estimation and a Control Barrier Function-Based Safety Filter for Altitude Tracking",
@@ -24202,5 +24202,6 @@
         "checked": "2026-12-28"
       }
     }
-  }
+  },
+  "updated": "2026-12-28T08:02:37.980765+00:00"
 }
