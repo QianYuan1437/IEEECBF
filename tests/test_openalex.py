@@ -58,6 +58,12 @@ class OpenAlexTests(unittest.TestCase):
         self.assertEqual(cache["10.1109/example"]["OpenAlex"]["count"], 100)
         self.assertEqual(service.get_json.call_count, 2)
 
+    def test_scholar_verification_preserves_openalex_zero_and_date(self):
+        row = openalex.parse(work("Control Barrier Functions for Prescribed-Time Safety", 0), "ptc", TODAY)
+        daily.mark_verified(dict(authors=[], conferences=[], openalex=[row]), {})
+        self.assertTrue(row["citationVerified"])
+        self.assertEqual(row["citationChecked"], TODAY.isoformat())
+
     def test_partial_page_preserves_old_hits_without_restamping(self):
         old = openalex.parse(work("Control Barrier Functions"), "high", TODAY)
         old["citationChecked"] = "2026-12-24"

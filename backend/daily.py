@@ -137,7 +137,10 @@ def collect(provider, old_ar, old_ie, counts, *, service=None, rotation=0, cross
 def mark_verified(data, cache):
     """Only an explicit count from the citation service verifies a zero."""
     by_id = {pid: row for row in cache.values() for pid in row.get("s2", [])}
-    for _, _, _, p in entries(data):
+    for group, _, _, p in entries(data):
+        # OpenAlex search hits carry independent counts and verification dates.
+        if group == "openalex":
+            continue
         aid, pid = citations.ids(p)
         record = cache.get(aid) or cache.get(pid) or by_id.get(pid)
         p["citationVerified"] = bool(record and record["count"] == p["citations"])

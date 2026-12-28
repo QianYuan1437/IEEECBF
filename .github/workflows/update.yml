@@ -38,7 +38,7 @@ jobs:
         if: ${{ !inputs.render_only }}
         env:
           CBF_COLLECTION: "1"
-          CBF_RECHECK_ALL: ${{ inputs.recheck_all }}
+          CBF_RECHECK_ALL: ${{ github.event_name == 'schedule' || inputs.recheck_all }}
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python -B -u -m backend.daily
