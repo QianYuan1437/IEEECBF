@@ -24,6 +24,9 @@ class SnapshotTests(unittest.TestCase):
                           venueLabel='A & B\'s "journal"')
         self.now = datetime.now(timezone.utc)
         self.data = {key: [{**self.paper, "paperId": key}] for key in snapshot.GROUPS}
+        self.data["high_citation"][0]["citations"] = 120
+        self.data["authors"] = [["A", [self.data["arxiv"][0]], []]]
+        self.data["conferences"] = [["CDC", [self.data["arxiv"][0]], []]]
         self.data["updated"] = self.now.isoformat()
         self.local_publish(self.data)
 

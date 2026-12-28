@@ -1,4 +1,4 @@
-"""Read the IEEE projection created by ArxivCBF's single daily collection."""
+"""Read the combined IEEECBF collection."""
 
 import json
 import os
@@ -9,8 +9,9 @@ from urllib.parse import urlsplit
 
 import requests
 
-URL = "https://raw.githubusercontent.com/QianYuan1437/ArxivCBF/main/docs/ieee_data.json"
-GROUPS = ("latest", "high_cited", "arxiv")
+URL = "https://raw.githubusercontent.com/QianYuan1437/IEEECBF/main/papers_data.json"
+GROUPS = ("latest", "high_cited", "arxiv", "high_citation")
+INDEXES = ("authors", "conferences")
 
 
 def timestamp(value):
@@ -25,7 +26,7 @@ def timestamp(value):
 def validate_paper(paper):
     if not isinstance(paper, dict):
         raise ValueError("Invalid paper")
-    for key in ("title", "url", "venueLabel", "abstract"):
+    for key in ("title", "url", "abstract"):
         if not isinstance(paper.get(key), str):
             raise ValueError(f"Invalid paper field: {key}")
     if not paper["title"].strip():
@@ -40,9 +41,49 @@ def validate_paper(paper):
         raise ValueError("Invalid citation count")
     if paper.get("year") is not None and type(paper["year"]) is not int:
         raise ValueError("Invalid year")
-    for key in ("paperId", "venue", "journal", "date"):
+    for key in ("paperId", "paper_id", "arxivId", "arxiv_id", "doi", "venueLabel", "venue", "journal", "date"):
         if paper.get(key) is not None and not isinstance(paper[key], str):
             raise ValueError(f"Invalid paper field: {key}")
+
+
+    if not isinstance(paper.get("subjects", []), list) or not all(
+            isinstance(x, str) for x in paper.get("subjects", [])):
+        raise ValueError("Invalid subjects")
+    if not any(paper.get(k) for k in ("paperId", "paper_id", "arxivId", "arxiv_id", "doi")):
+        raise ValueError("Missing paper ID")
+
+
+def entries(data):
+    for group in GROUPS:
+        for row in data[group]:
+            yield group, "", False, row
+    for group in INDEXES:
+        for name, primary, related in data[group]:
+            for row in primary:
+                yield group, name, False, row
+            for row in related:
+                yield group, name, True, row
+
+
+def validate(data):
+    if not isinstance(data, dict):
+        raise ValueError("Expected a snapshot object")
+    timestamp(data.get("updated"))
+    for group in GROUPS + INDEXES:
+        if not isinstance(data.get(group), list) or not data[group]:
+            raise ValueError(f"Missing or empty {group}")
+    for group in INDEXES:
+        for item in data[group]:
+            if not (isinstance(item, (list, tuple)) and len(item) == 3
+                    and isinstance(item[0], str) and item[0].strip()
+                    and isinstance(item[1], list) and item[1] and isinstance(item[2], list)):
+                raise ValueError(f"Malformed {group} entry")
+    for group, _, _, paper in entries(data):
+        validate_paper(paper)
+        if group in ("latest", "high_cited", "arxiv") and not isinstance(paper.get("venueLabel"), str):
+            raise ValueError("Invalid venue label")
+        if paper["citations"] < {"high_cited": 30, "high_citation": 100}.get(group, 0):
+            raise ValueError(f"Below citation threshold in {group}")
 
 
 def read_snapshot(cache_path, source=None):
@@ -53,20 +94,12 @@ def read_snapshot(cache_path, source=None):
     else:
         data = json.loads(Path(source).read_text(encoding="utf-8-sig"))
 
-    if not isinstance(data, dict):
-        raise ValueError("Expected a snapshot object")
-    updated = timestamp(data.get("updated"))
-    for group in GROUPS:
-        papers = data.get(group)
-        if not isinstance(papers, list) or not papers:
-            raise ValueError(f"Missing or empty {group}")
-        for paper in papers:
-            validate_paper(paper)
-
+    validate(data)
+    updated = timestamp(data["updated"])
     cache_path = Path(cache_path)
     if cache_path.exists():
         old = json.loads(cache_path.read_text(encoding="utf-8-sig"))
-        if all(old.get(k) == data[k] for k in GROUPS):
+        if all(old.get(k) == v for k, v in data.items() if k != "updated"):
             # Re-rendering a new template must not manufacture a data update.
             if old.get("updated"):
                 return old

@@ -299,7 +299,7 @@ def search_s2(query: str, limit: int = 100, offset: int = 0,
         if resp is not None and resp.status_code == 200:
             return resp
 
-        if resp is not None and resp.status_code == 429:
+        if resp is not None and resp.status_code == 429 and attempt + 1 < retries:
             wait = 5 * (attempt + 1)
             time.sleep(wait)
             continue
@@ -338,6 +338,7 @@ def fetch_cbf_papers_ieee(
     max_results: int = 500,
     year_from: str = None,
     year_to: str = None,
+    search=search_s2,
 ) -> list:
     refined_codes = refined_codes or []
     refined_terms = _get_refined_terms(refined_codes)
@@ -366,7 +367,7 @@ def fetch_cbf_papers_ieee(
             break
         remaining = max_results - len(papers)
         batch = min(remaining, 100)
-        resp = search_s2(query, limit=batch, offset=0, year_from=year_from, year_to=year_to)
+        resp = search(query, limit=batch, offset=0, year_from=year_from, year_to=year_to)
         if not resp:
             continue
         try:
@@ -405,7 +406,7 @@ def fetch_cbf_papers_ieee(
     return papers[:max_results]
 
 
-def fetch_high_cited_cbf(min_citations: int = 30, max_results: int = 300) -> list:
+def fetch_high_cited_cbf(min_citations: int = 30, max_results: int = 300, search=search_s2) -> list:
     papers = []
     seen = set()
 
@@ -418,7 +419,7 @@ def fetch_high_cited_cbf(min_citations: int = 30, max_results: int = 300) -> lis
     for query in queries:
         offset = 0
         while len(papers) < max_results:
-            resp = search_s2(query, limit=100, offset=offset)
+            resp = search(query, limit=100, offset=offset)
             if not resp:
                 break
             try:
@@ -460,77 +461,6 @@ def fetch_high_cited_cbf(min_citations: int = 30, max_results: int = 300) -> lis
 
     papers.sort(key=lambda x: (x.get("citations", 0) or 0), reverse=True)
     return papers[:max_results]
-
-
-def enrich_citations_s2(papers: list, delay: float = 0.05) -> list:
-    for p in papers:
-        pid = p.get("paperId", "")
-        if not pid:
-            continue
-        try:
-            resp = requests.get(
-                f"{SEMANTIC_SCHOLAR_PAPER}/{pid}",
-                params={"fields": "citationCount"},
-                timeout=10,
-            )
-            if resp.status_code == 200:
-                p["citations"] = resp.json().get("citationCount", p.get("citations", 0)) or 0
-        except Exception:
-            pass
-        time.sleep(delay)
-    return papers
-
-
-def fetch_arxiv_cbf_preprints(max_results: int = 50) -> list:
-    ns = {
-        "atom": "http://www.w3.org/2005/Atom",
-        "arxiv": "http://arxiv.org/schemas/atom",
-    }
-    try:
-        resp = requests.get(ARXIV_API, params={
-            "search_query": 'all:"control barrier function"',
-            "max_results": max_results,
-            "sortBy": "submittedDate",
-            "sortOrder": "descending",
-        }, timeout=30)
-        resp.raise_for_status()
-        root = ET.fromstring(resp.content)
-    except Exception:
-        return []
-
-    papers = []
-    for entry in root.findall("atom:entry", ns):
-        aid = entry.find("atom:id", ns).text.split("/abs/")[-1]
-        title = entry.find("atom:title", ns).text.strip()
-        abstract = entry.find("atom:summary", ns).text.strip()
-        if not _is_cbf_paper(title, abstract):
-            continue
-        primary = entry.find("arxiv:primary_category", ns)
-        primary_term = primary.get("term") if primary is not None else ""
-        all_terms = [c.get("term") for c in entry.findall("atom:category", ns) if c.get("term")]
-        subjects = [primary_term] if primary_term else []
-        subjects.extend([t for t in all_terms if t != primary_term])
-
-        authors = [a.find("atom:name", ns).text for a in entry.findall("atom:author", ns)]
-
-        papers.append({
-            "paperId": f"arxiv:{aid}",
-            "title": title,
-            "authors": authors,
-            "year": None,
-            "date": entry.find("atom:published", ns).text[:10] if entry.find("atom:published", ns) is not None else "",
-            "citations": 0,
-            "arxivId": aid,
-            "doi": "",
-            "url": f"https://arxiv.org/abs/{aid}",
-            "abstract": abstract,
-            "journal": "",
-            "venue": "",
-            "venueLabel": "arXiv",
-            "subjects": subjects,
-        })
-
-    return papers
 
 
 def search_real_time(
