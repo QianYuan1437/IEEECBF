@@ -31,7 +31,7 @@
 
 ## 更新流程
 
-[工作流](.github/workflows/update.yml) 每天北京时间 06:17 计划执行，GitHub 可能延迟启动。可在 Actions 里手动运行，勾选 `render_only` 只运行测试并用现有数据生成页面。代码推送不会主动查询论文服务。
+[工作流](.github/workflows/update.yml) 每天北京时间 06:17 计划执行，GitHub 可能延迟启动。可在 Actions 里手动运行，勾选 `render_only` 只运行测试并用现有数据生成页面。手动采集时勾选 `recheck_all` 可提前复查缓存期内的引用，仍遵守各服务的请求上限和退避规则。仅成功返回的计数会更新核验日期。只生成页面时该选项无效。代码推送不会主动查询论文服务。
 
 1. `backend.daily` 复用 arXiv Atom 响应和 Semantic Scholar 检索结果。来源失败时使用上次有效分组，PTC 与高引查询部分成功时合并旧记录。arXiv、三个专题和 Crossref 全部无可用检索结果时终止发布。页面时间表示合并数据上次变化的采集时间。
 2. `backend/citation_cache.py` 将核验计数写入 `citations.json`。优先采用搜索返回的有效计数，缺失或满 7 天的记录批量补查，遇到限流保留已有值。未确认的零值显示为「引用待核」。核验超过 60 天的记录从缓存清理。

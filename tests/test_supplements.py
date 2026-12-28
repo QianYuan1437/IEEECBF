@@ -112,3 +112,15 @@ class SupplementTests(unittest.TestCase):
         new = next(p for p in papers if p["doi"] == "10.1109/fixture")
         self.assertEqual((new["citationSource"], new["citations"]), ("Crossref", 7))
         self.assertEqual(len([c for c in get.call_args_list if "semanticscholar" in c.args[0]]), 1)
+
+    def test_full_recheck_keeps_unmatched_cached_values(self):
+        second = "10.48550/arxiv.2612.54321"
+        data = dict(arxiv=[{"arxivId": "2612.12345"}, {"arxivId": "2612.54321"}],
+                    authors=[], conferences=[])
+        prior = {key: {"OpenAlex": dict(count=2, checked="2026-12-27")} for key in (KEY, second)}
+        service = Service("OpenAlex", 24)
+        service.get_json = Mock(return_value={"results": [{"doi": KEY, "cited_by_count": 3}]})
+        result = supplements.supplement(data, prior, {}, service, TODAY, force=True)
+        self.assertEqual(service.get_json.call_count, 1)
+        self.assertEqual(result[KEY]["OpenAlex"], dict(count=3, checked=TODAY.isoformat()))
+        self.assertEqual(result[second], prior[second])

@@ -119,7 +119,7 @@ def openalex_counts(service, pending):
                 yield key, values.pop()
 
 
-def supplement(data, previous, crossref_counts, service, today):
+def supplement(data, previous, crossref_counts, service, today, *, force=False):
     # Keep provider counts separate. A different index's zero must never change
     # the two existing Semantic Scholar thresholds or its persistent cache.
     priority = {}
@@ -134,13 +134,13 @@ def supplement(data, previous, crossref_counts, service, today):
 
     def save(key, source, count):
         record = cache[key].get(source)
-        if not record or record["count"] != count or age(record) >= 7:
+        if force or not record or record["count"] != count or age(record) >= 7:
             cache[key][source] = dict(count=count, checked=today.isoformat())
 
     for key, count in crossref_counts.items():
         if key in cache:
             save(key, "Crossref", count)
-    pending = sorted((key for key in priority if "OpenAlex" not in cache[key]
+    pending = sorted((key for key in priority if force or "OpenAlex" not in cache[key]
                       or age(cache[key]["OpenAlex"]) >= 7),
                      key=lambda k: (priority[k], cache[k].get("OpenAlex", {}).get("checked", ""), k))
     matched = 0

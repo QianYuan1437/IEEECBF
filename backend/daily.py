@@ -141,7 +141,7 @@ def mark_verified(data, cache):
             p.pop("citationChecked", None)
 
 
-def refresh(old, previous_counts, now):
+def refresh(old, previous_counts, now, *, force=False):
     validate(old)
     # Rebuild the arXiv seed format from the single shared preprint list.
     seeds = [dict(arxiv_id=p["arxivId"], **{key: p[key] for key in
@@ -161,19 +161,20 @@ def refresh(old, previous_counts, now):
         data["fallback"].append("Crossref")
     rows = [entry[-1] for entry in sorted(entries(data), key=lambda entry: entry[2])]
     cache = citations.synchronize(rows, previous_counts, counts, now.date(),
-                                  lookup=lambda keys: citations.batch_counts(keys, scholar))
+                                  lookup=lambda keys: citations.batch_counts(keys, scholar), force=force)
     for key, minimum in (("high_citation", 100), ("high_cited", 30)):
         data[key] = [p for p in data[key] if p["citations"] >= minimum]
     mark_verified(data, cache)
     data["supplementalCitations"] = supplements.supplement(
-        data, old.get("supplementalCitations", {}), cross_counts, openalex, now.date())
+        data, old.get("supplementalCitations", {}), cross_counts, openalex, now.date(), force=force)
     # Convert group tuples to arrays before comparing with the previous JSON.
     data = json.loads(json.dumps(data))
     data["updated"] = old["updated"]
     if data != old:
         data["updated"] = now.isoformat()
     catalog = build(data)
-    report = ["## CBF collection", "",
+    mode = "full citation recheck" if force else "scheduled cache policy"
+    report = [f"## CBF collection ({mode})", "",
               "| Source | HTTP calls | With key | HTTP 200 | HTTP 401/403 | HTTP 429 | Paused |",
               "| --- | ---: | ---: | ---: | ---: | ---: | --- |"]
     for provider in (scholar, crossref, openalex):
@@ -202,7 +203,7 @@ def main():
     papers, citations_file = root / "papers_data.json", root / "citations.json"
     data, cache = refresh(json.loads(papers.read_text(encoding="utf-8")),
                           json.loads(citations_file.read_text(encoding="utf-8")),
-                          datetime.now(timezone.utc))
+                          datetime.now(timezone.utc), force=os.getenv("CBF_RECHECK_ALL") == "true")
     save_snapshot(papers, data)
     save_snapshot(citations_file, cache)
 

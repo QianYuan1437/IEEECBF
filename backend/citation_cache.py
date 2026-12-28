@@ -63,7 +63,7 @@ def batch_counts(keys, service=None):
     return found
 
 
-def synchronize(papers, previous, counts, today, lookup=batch_counts):
+def synchronize(papers, previous, counts, today, lookup=batch_counts, *, force=False):
     """Share one value across every occurrence, including failed-source fallbacks.
 
     counts contains only explicit citationCount fields observed in this run's
@@ -101,7 +101,7 @@ def synchronize(papers, previous, counts, today, lookup=batch_counts):
         observed = [counts[pid] for pid in [key, *links[key]] if valid(counts.get(pid))]
         if observed:
             current[key] = max(observed)
-        elif key not in cache or age(cache[key]) >= RECHECK_DAYS:
+        elif force or key not in cache or age(cache[key]) >= RECHECK_DAYS:
             pending.append(key)
 
     # Input order puts core papers before related reading. Do not sort by ID.
@@ -112,7 +112,7 @@ def synchronize(papers, previous, counts, today, lookup=batch_counts):
         count = current.get(key)
         if valid(count):
             # Don't churn the persistent file solely for a new timestamp every day.
-            if key not in cache or cache[key]["count"] != count or age(cache[key]) >= RECHECK_DAYS:
+            if force or key not in cache or cache[key]["count"] != count or age(cache[key]) >= RECHECK_DAYS:
                 cache[key] = {"count": count, "checked": today.isoformat()}
         if key in cache:
             cache[key]["s2"] = links[key]

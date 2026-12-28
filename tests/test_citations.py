@@ -73,3 +73,12 @@ class CitationTests(unittest.TestCase):
         db = synchronize([{"arxiv_id": "1609.06408"}], old, {}, TODAY)
         self.assertEqual(db[KEY]["count"], 3468)
         self.assertNotIn("unused",db)
+
+    def test_force_only_updates_successfully_checked_rows(self):
+        old = {key: dict(count=5, checked="2026-12-26", s2=[]) for key in (KEY, "ARXIV:2111.23456")}
+        papers = [dict(arxivId=key.split(":")[1]) for key in old]
+        lookup = Mock(return_value={KEY: 5})
+        fresh = synchronize(papers, old, {}, TODAY, lookup, force=True)
+        lookup.assert_called_once_with(list(old))
+        self.assertEqual(fresh[KEY]["checked"], TODAY.isoformat())
+        self.assertEqual(fresh["ARXIV:2111.23456"], old["ARXIV:2111.23456"])

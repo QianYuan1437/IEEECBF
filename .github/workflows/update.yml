@@ -6,6 +6,10 @@ on:
     - cron: '17 22 * * *'
   workflow_dispatch:
     inputs:
+      recheck_all:
+        description: Recheck all citation IDs within the normal request limits
+        type: boolean
+        default: false
       render_only:
         description: Rebuild from the saved collection without querying paper services
         type: boolean
@@ -34,6 +38,7 @@ jobs:
         if: ${{ !inputs.render_only }}
         env:
           CBF_COLLECTION: "1"
+          CBF_RECHECK_ALL: ${{ inputs.recheck_all }}
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python -B -u -m backend.daily
