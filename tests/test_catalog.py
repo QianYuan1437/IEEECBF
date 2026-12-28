@@ -26,7 +26,8 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(all(p["relatedAuthors"] or p["relatedConferences"] for p in related))
         stats = self.client.get("/api/stats").json
         self.assertEqual(stats["total_papers"], len(primary))
-        self.assertEqual(stats["total_citations"], sum(p["citations"] for p in primary))
+        self.assertEqual(stats["total_citations"], sum(p["citations"] for p in primary
+                         if p["citationSource"] in ("", "Semantic Scholar")))
         self.assertEqual(sum(v["count"] for v in self.client.get("/api/venues").json["venues"]),
                          len(primary))
         seen = set()
@@ -74,16 +75,25 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(paper["citationVerified"])
         self.assertNotIn(paper["title"], render(data))
 
+    @patch("backend.daily.supplements.supplement")
+    @patch("backend.daily.supplements.discover")
     @patch("backend.daily.citations.synchronize")
     @patch("backend.daily.collect")
-    def test_no_timestamp_churn_and_below_threshold_rejected(self, collect, sync):
+    def test_no_timestamp_churn_and_below_threshold_rejected(self, collect, sync, discover, supplement):
         cache = json.loads((self.root / "citations.json").read_text(encoding="utf-8"))
         sync.return_value = cache
         data = deepcopy(self.raw)
+        data.setdefault("published", [])
+        data.setdefault("supplementalCitations", {})
+        data["fallback"] = []
+        daily.mark_verified(data, cache)
+        before = deepcopy(data)
+        discover.return_value = data["published"], {}, True
+        supplement.return_value = data["supplementalCitations"]
         data.pop("updated")
         collect.return_value = data
-        refreshed, _ = daily.refresh(deepcopy(self.raw), cache, datetime.now(timezone.utc))
-        self.assertEqual(refreshed, self.raw)
+        refreshed, _ = daily.refresh(before, cache, datetime.now(timezone.utc))
+        self.assertEqual(refreshed, before)
         data["high_cited"][0]["citations"] = 0
         with self.assertRaises(ValueError):
             validate(dict(data, updated=self.raw["updated"]))

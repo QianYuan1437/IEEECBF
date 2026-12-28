@@ -2,7 +2,7 @@
 
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
@@ -52,8 +52,8 @@ def validate_paper(paper):
 
 
 def entries(data):
-    for group in GROUPS:
-        for row in data[group]:
+    for group in (*GROUPS, "published"):
+        for row in data.get(group, []):
             yield group, "", False, row
     for group in INDEXES:
         for name, primary, related in data[group]:
@@ -70,6 +70,20 @@ def validate(data):
     if not isinstance(data.get("fallback", []), list) or not all(
             isinstance(v, str) for v in data.get("fallback", [])):
         raise ValueError("Invalid fallback groups")
+    if not isinstance(data.get("published", []), list):
+        raise ValueError("Invalid publication list")
+    extra = data.get("supplementalCitations", {})
+    if not isinstance(extra, dict):
+        raise ValueError("Invalid citation cache")
+    for sources in extra.values():
+        if not isinstance(sources, dict):
+            raise ValueError("Invalid citation sources")
+        for name, record in sources.items():
+            if (name not in ("OpenAlex", "Crossref") or not isinstance(record, dict)
+                    or type(record.get("count")) is not int or record["count"] < 0
+                    or not isinstance(record.get("checked"), str)):
+                raise ValueError("Invalid supplemental count")
+            date.fromisoformat(record["checked"])
     for group in GROUPS + INDEXES:
         if not isinstance(data.get(group), list) or not data[group]:
             raise ValueError(f"Missing or empty {group}")
@@ -83,6 +97,8 @@ def validate(data):
         validate_paper(paper)
         if "citationVerified" in paper and type(paper["citationVerified"]) is not bool:
             raise ValueError("Invalid verification state")
+        if group == "published" and not paper.get("doi"):
+            raise ValueError("Missing publication DOI")
         if group == "arxiv" and (not paper.get("arxivId") or "subjects" not in paper):
             raise ValueError("Missing arXiv fields")
         if group in ("latest", "high_cited", "arxiv") and not isinstance(paper.get("venueLabel"), str):

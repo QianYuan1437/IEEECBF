@@ -2,7 +2,7 @@ import re
 import time
 from collections import Counter
 
-import requests
+from backend.services import Service
 
 
 SEMANTIC_SCHOLAR_SEARCH = "https://api.semanticscholar.org/graph/v1/paper/search"
@@ -255,7 +255,7 @@ def _paper_from_s2(item: dict) -> dict:
 def search_s2(query: str, limit: int = 100, offset: int = 0,
               year_from: str = None, year_to: str = None,
               fields_of_study: list = None, retries: int = 3,
-              timeout: int = 30) -> dict:
+              timeout: int = 25, service=None):
     search_fields = (
         "paperId,title,authors,year,citationCount,externalIds,"
         "publicationDate,abstract,journal,publicationVenue,"
@@ -270,24 +270,8 @@ def search_s2(query: str, limit: int = 100, offset: int = 0,
     if year_from:
         params["year"] = f"{year_from}-{year_to or ''}"
 
-    for attempt in range(retries):
-        try:
-            resp = requests.get(SEMANTIC_SCHOLAR_SEARCH, params=params, timeout=timeout)
-        except requests.RequestException:
-            resp = None
-
-        if resp is not None and resp.status_code == 200:
-            return resp
-
-        if resp is not None and resp.status_code == 429 and attempt + 1 < retries:
-            wait = 5 * (attempt + 1)
-            time.sleep(wait)
-            continue
-
-        if attempt < retries - 1:
-            time.sleep(1.5 * (attempt + 1))
-
-    return None
+    client = service or Service("Semantic Scholar", retries)
+    return client.request(SEMANTIC_SCHOLAR_SEARCH, params=params, timeout=timeout)
 
 
 def search_s2_bulk(query: str, total: int = 500, batch_size: int = 100) -> list:
@@ -337,8 +321,6 @@ def fetch_cbf_papers_ieee(
         for rt in refined_terms:
             q = f'"control barrier function" AND "{rt}"'
             queries.append(q)
-            q2 = f'"control barrier function" {rt}'
-            queries.append(q2)
     else:
         queries = ['"control barrier function"']
 

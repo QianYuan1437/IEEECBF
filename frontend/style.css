@@ -137,3 +137,8 @@ footer{text-align:center;margin:40px auto;color:var(--muted);font-size:12px}
   #pager{gap:4px}
   #pager button{padding:6px;min-width:31px}
 }
+
+.sources{font-size:12px;color:var(--muted);margin-top:9px}
+.sources summary{cursor:pointer;width:fit-content}
+.sources[open]{line-height:1.8}
+.compact .sources:not([open]){margin-top:5px}

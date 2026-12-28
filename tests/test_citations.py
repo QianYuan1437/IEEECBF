@@ -32,8 +32,9 @@ class CitationTests(unittest.TestCase):
             self.assertEqual(db[KEY]["count"], count)
             lookup.assert_called_once_with([KEY])
 
+    @patch("backend.services.time.sleep")
     @patch("backend.citation_cache.requests.post")
-    def test_failed_requests_preserve_input_and_stale_cache(self, post):
+    def test_failed_requests_preserve_input_and_stale_cache(self, post, sleep):
         for failure in (requests.Timeout(), requests.HTTPError("429")):
             with self.subTest(failure=failure):
                 post.side_effect = failure
@@ -47,6 +48,7 @@ class CitationTests(unittest.TestCase):
 
     @patch("backend.citation_cache.requests.post")
     def test_invalid_responses_do_not_poison_cache(self, post):
+        post.return_value.status_code = 200
         for data in (ValueError(), [], {}, None, {"citationCount": None},
                      {"citationCount": -1}, {"citationCount": False},
                      {"citationCount": "invalid"}):
@@ -60,6 +62,7 @@ class CitationTests(unittest.TestCase):
 
     @patch("backend.citation_cache.requests.post")
     def test_response_id_matching_and_expiry(self, post):
+        post.return_value.status_code = 200
         post.return_value.json.return_value = [
             None, {"paperId": "not-requested", "citationCount": 10},
             {"paperId": "abc", "citationCount": 0},

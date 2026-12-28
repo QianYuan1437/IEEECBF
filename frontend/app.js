@@ -43,7 +43,7 @@ function drawFigure() {
 drawFigure();
 
 const sections = {
-  all:['全部论文','grid'], arxiv:['arXiv 预印本','file'], latest:['PTC 专题','focus'],
+  all:['全部论文','grid'], arxiv:['arXiv 预印本','file'], published:['近期刊会论文','book'], latest:['PTC 专题','focus'],
   high_cited:['IEEE 高引 · 30+','chart'], high_citation:['百引论文 · 100+','award'],
   authors:['作者索引','people'], conferences:['刊会索引','calendar'], related:['扩展阅读','book']
 };
@@ -194,16 +194,20 @@ function card({p,id},index) {
   const aid=encodeURIComponent(p.arxivId||'');
   const venue=p.venueLabel||'Semantic Scholar';
   const count=p.citations||p.citationVerified ? '引用 '+p.citations.toLocaleString() : '引用待核';
+  const source=p.citationSource==='Semantic Scholar'?'S2':p.citationSource;
+  const details=Object.entries(p.citationSources||{}).map(([name,row])=>
+    name+' · '+row.count+' 次'+(row.checked?' · 核验 '+row.checked:'')).join(' / ');
   return `<article data-index="${index}">
     <div class="meta">
       <span class="tag ${venue==='arXiv'?'preprint':''}" title="${esc(p.journal||p.venue)}">${esc(venue)}</span>
       ${p.subjects.length?`<span class="tag subject" title="${esc(p.subjects.join(', '))}">${esc(p.subjects[0])}</span>`:''}
-      <time>${esc(p.date||p.year||'')}</time><span class="cites">${count}</span>
+      <time>${esc(p.date||p.year||'')}</time><span class="cites" title="${esc(details)}">${count}${source?' · '+esc(source):''}</span>
       <button class="save" aria-label="收藏论文" aria-pressed="${isSaved}">${icon('bookmark')}</button>
     </div>
     <h3>${link(p.url,esc(p.title),false)||esc(p.title)}</h3>
     <div class="byline">${esc(p.authors.join(', '))}</div>
     ${p.abstract?`<p class="abstract">${esc(p.abstract)}</p>`:''}
+    ${details?`<details class="sources"><summary>引用来源与核验时间</summary>${esc(details)}</details>`:''}
     <div class="actions">
       ${p.abstract?`<button class="expand" aria-expanded="false">展开摘要 ${icon('down')}</button>`:''}
       ${link(p.url,p.doi?'DOI':p.url.includes('arxiv.org/')?'arXiv':'论文原文')}
@@ -246,7 +250,7 @@ async function start(){
     day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
   $('summary').innerHTML=`<span><strong>${data.counts.all}</strong> 篇论文</span><span>${data.authors.length} 位关注作者</span><span>${data.conferences.length} 个刊会分组</span><span>更新于 ${stamp} 北京时间</span>`;
   if(data.fallback?.length){
-    const labels={'IEEE PTC':'PTC 专题','IEEE high':'IEEE 高引',high_citation:'百引论文',authors:'作者索引',conferences:'刊会索引',preprints:'预印本'};
+    const labels={Crossref:'近期刊会论文','IEEE PTC':'PTC 专题','IEEE high':'IEEE 高引',high_citation:'百引论文',authors:'作者索引',conferences:'刊会索引',preprints:'预印本'};
     note('本次检索未取全，'+data.fallback.map(x=>labels[x]||x).join('、')+'包含上次采集的记录。');
   }
   $('nav').innerHTML=Object.entries(sections).map(([id,[label,key]])=>{

@@ -1,10 +1,11 @@
 """Persistent counts shared by the arXiv and IEEE views."""
 import re
-import time
 from collections import defaultdict
 from datetime import date
 
 import requests
+
+from backend.services import Service
 
 BATCH_URL = "https://api.semanticscholar.org/graph/v1/paper/batch"
 RECHECK_DAYS = 7
@@ -17,6 +18,8 @@ def ids(p):
     if pid.lower().startswith("arxiv:"):
         aid, pid = aid or pid.split(":", 1)[1], ""
     aid = re.sub(r"v[0-9]+$", "", aid, flags=re.I)
+    if not pid and not aid and p.get("doi"):
+        pid = "DOI:" + p["doi"].lower()
     return ("ARXIV:" + aid if aid else "", pid)
 
 
@@ -24,20 +27,19 @@ def valid(count):
     return type(count) is int and count >= 0
 
 
-def batch_counts(keys):
+def batch_counts(keys, service=None):
     """Match replies by ID, never assign a count on the basis of position alone."""
+    service = service or Service("Semantic Scholar", 12)
     found = {}
     for offset in range(0, len(keys), 100):
         chunk = keys[offset:offset + 100]
-        if offset:
-            time.sleep(1.1)
         try:
-            response = requests.post(BATCH_URL, params={"fields": "externalIds,citationCount"},
-                                     json={"ids": chunk}, timeout=35)
-            if response.status_code == 429:
-                print("::warning::Citation service rate limited. Keeping previous counts.")
-                break
-            response.raise_for_status()
+            response = service.request(BATCH_URL, params={"fields": "externalIds,citationCount"},
+                                       body={"ids": chunk}, timeout=35)
+            if response is None:
+                if service.blocked or service.calls >= service.budget:
+                    break
+                continue
             results = response.json()
             if not isinstance(results, list):
                 continue
@@ -50,8 +52,12 @@ def batch_counts(keys):
             external = item.get("externalIds") or {}
             if not isinstance(external, dict):
                 continue
+            if any(v is not None and not isinstance(v, str)
+                   for v in (external.get("ArXiv"), item.get("paperId"))):
+                continue
             aid, pid = ids({"arxivId": external.get("ArXiv"), "paperId": item.get("paperId")})
-            for key in (aid, pid):
+            doi = external.get("DOI")
+            for key in (aid, pid, "DOI:" + doi.lower() if isinstance(doi, str) else ""):
                 if key in chunk:
                     found[key] = item["citationCount"]
     return found
@@ -98,8 +104,9 @@ def synchronize(papers, previous, counts, today, lookup=batch_counts):
         elif key not in cache or age(cache[key]) >= RECHECK_DAYS:
             pending.append(key)
 
-    current.update(lookup(sorted(pending)))
-    print(f"Citations: {len(groups)} unique papers, {len(pending)} requested in batches, "
+    # Input order puts core papers before related reading. Do not sort by ID.
+    current.update(lookup(pending))
+    print(f"Citations: {len(groups)} unique papers, {len(pending)} due for batch lookup, "
           f"{len(current)} counts observed.")
     for key, rows in groups.items():
         count = current.get(key)

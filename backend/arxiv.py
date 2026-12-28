@@ -418,7 +418,7 @@ def fetch_author_papers_split(author_name, search, max_results=20):
     return cbf_results[:max_results], other_results[:max_results]
 
 
-def build_authors(high_citation, latest, search, previous):
+def build_authors(high_citation, latest, search, previous, rotation=0):
     author_cbf = defaultdict(list)
     seen = set()
 
@@ -437,7 +437,10 @@ def build_authors(high_citation, latest, search, previous):
 
     result = []
     for i, (name, seed_cbf) in enumerate(sorted_authors):
-        cbf_from_author, non_cbf = fetch_author_papers_split(name, search)
+        # Refresh five author searches per day, retaining all thirty seed groups.
+        cbf_from_author, non_cbf = [], []
+        if i % 6 == rotation:
+            cbf_from_author, non_cbf = fetch_author_papers_split(name, search)
         if not cbf_from_author and not non_cbf:
             cbf_from_author, non_cbf = previous.get(name, ([], []))
 
@@ -451,8 +454,5 @@ def build_authors(high_citation, latest, search, previous):
 
         combined.sort(key=lambda x: x.get("date") or str(x.get("year", "")), reverse=True)
         result.append((name, combined, non_cbf))
-
-        if i < len(sorted_authors) - 1:
-            time.sleep(0.15)
 
     return result

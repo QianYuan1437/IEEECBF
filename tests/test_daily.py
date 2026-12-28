@@ -25,13 +25,11 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(daily.merge_partial(fresh,old,300),fresh+[old[1]])
         self.assertEqual(daily.merge_partial(fresh,old,2),fresh)
 
-    @patch("backend.daily.time.sleep")
-    def test_repeated_author_errors_stop_requests(self, sleep):
+    def test_repeated_author_errors_stop_requests(self):
         provider = Mock()
         raw = provider.search_s2
         raw.return_value = None
         search = daily.shared_search(provider, {})
-        search.author_mode = True
         for i in range(30):
             self.assertIsNone(search(str(i)))
         self.assertEqual(raw.call_count, 3)

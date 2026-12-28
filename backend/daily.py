@@ -1,30 +1,32 @@
 """One collection for all IEEE and arXiv views, with per-section fallbacks."""
 import json
 from copy import deepcopy
-import time
+import os
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
 import requests
 
+from backend.services import Service
+from backend import supplements
 from backend.snapshot import entries, save_snapshot, validate
 from backend import arxiv as ar, citation_cache as citations, fetcher
 
 
-def shared_search(provider, counts):
+def shared_search(provider, counts, service=None):
+    service = service or Service("Semantic Scholar", 32)
     search = provider.search_s2
 
     @lru_cache(maxsize=128)
     def query(text, limit, offset, year_from, year_to):
-        # The provider already backs off on HTTP 429. Avoid multiplying that
-        # backoff by three for every author and every keyword on a shared IP.
-        if normalized.author_mode and normalized.consecutive_errors >= 3:
+        if service.blocked or service.calls >= 20 or normalized.consecutive_errors >= 3:
             return None
-        time.sleep(max(0, 1.05 - (time.monotonic() - normalized.last_request)))
-        normalized.last_request = time.monotonic()
+        # Reserve requests for other sections and batch citation refresh.
+        if offset >= 300:
+            return None
         response = search(text, limit=limit, offset=offset, year_from=year_from,
-                          year_to=year_to, retries=1 if normalized.author_mode else 2)
+                          year_to=year_to, service=service)
         if response is not None:
             try:
                 for row in response.json()["data"]:
@@ -47,8 +49,6 @@ def shared_search(provider, counts):
         return response
 
     normalized.errors = normalized.consecutive_errors = 0
-    normalized.last_request = 0
-    normalized.author_mode = False
     return normalized
 
 
@@ -74,8 +74,8 @@ def merge_partial(fresh, previous, limit):
     return papers[:limit]
 
 
-def collect(provider, old_ar, old_ie, counts):
-    search = shared_search(provider, counts)
+def collect(provider, old_ar, old_ie, counts, *, service=None, rotation=0, crossref_ok=False):
+    search = shared_search(provider, counts, service)
     reused = []
     partial = []
 
@@ -108,16 +108,14 @@ def collect(provider, old_ar, old_ie, counts):
         refined_codes=["PTC"], max_results=300, search=search), old_ie["latest"], 300)
     ieee_high = section("IEEE high", lambda: provider.fetch_high_cited_cbf(
         min_citations=30, max_results=200, search=search), old_ie["high_cited"], 200)
-    if len(reused) == 4:
+    if len(reused) == 4 and not crossref_ok:
         raise RuntimeError("All primary sources failed; keeping both published snapshots")
 
     if high is not old_ar["high_citation"]:
         ar.enrich_arxiv_subjects(high)
     previous = {name: (primary, related) for name, primary, related in old_ar["authors"]}
-    search.author_mode = True
-    search.consecutive_errors = 0
     errors_before_authors = search.errors
-    authors = section("authors", lambda: ar.build_authors(high, latest, search, previous),
+    authors = section("authors", lambda: ar.build_authors(high, latest, search, previous, rotation),
                       old_ar["authors"])
     if search.errors > errors_before_authors and "authors" not in reused:
         partial.append("authors")
@@ -136,6 +134,10 @@ def mark_verified(data, cache):
         aid, pid = citations.ids(p)
         record = cache.get(aid) or cache.get(pid) or by_id.get(pid)
         p["citationVerified"] = bool(record and record["count"] == p["citations"])
+        if p["citationVerified"] and record.get("checked"):
+            p["citationChecked"] = record["checked"]
+        else:
+            p.pop("citationChecked", None)
 
 
 def refresh(old, previous_counts, now):
@@ -146,12 +148,33 @@ def refresh(old, previous_counts, now):
              for p in old["arxiv"]]
     counts = {}
     previous = deepcopy(old)
-    data = collect(fetcher, dict(previous, latest=seeds), previous, counts)
-    rows = [p for _, _, _, p in entries(data)]
-    cache = citations.synchronize(rows, previous_counts, counts, now.date())
+    scholar = Service("Semantic Scholar", 32)
+    crossref = Service("Crossref", 2)
+    openalex = Service("OpenAlex", 24)
+    published, cross_counts, ok = supplements.discover(
+        crossref, now.date(), previous.get("published", []))
+    data = collect(fetcher, dict(previous, latest=seeds), previous, counts, service=scholar,
+                   rotation=now.date().toordinal() % 6, crossref_ok=ok)
+    data["published"] = published
+    if not ok:
+        data["fallback"].append("Crossref")
+    rows = [entry[-1] for entry in sorted(entries(data), key=lambda entry: entry[2])]
+    cache = citations.synchronize(rows, previous_counts, counts, now.date(),
+                                  lookup=lambda keys: citations.batch_counts(keys, scholar))
     for key, minimum in (("high_citation", 100), ("high_cited", 30)):
         data[key] = [p for p in data[key] if p["citations"] >= minimum]
     mark_verified(data, cache)
+    data["supplementalCitations"] = supplements.supplement(
+        data, old.get("supplementalCitations", {}), cross_counts, openalex, now.date())
+    report = ["## CBF collection", "", "| Source | HTTP calls | HTTP 429 | Paused |",
+              "| --- | ---: | ---: | --- |"]
+    for provider in (scholar, crossref, openalex):
+        report.append(f"| {provider.name} | {provider.calls} | {provider.throttles} | {provider.blocked} |")
+    report.extend(["", "Sections with fallback data: " + (", ".join(data["fallback"]) or "none")])
+    print("\n".join(report))
+    if os.getenv("GITHUB_STEP_SUMMARY") and os.getenv("CBF_COLLECTION") == "1":
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write("\n".join(report) + "\n")
     # Convert group tuples to arrays before comparing with the previous JSON.
     data = json.loads(json.dumps(data))
     data["updated"] = old["updated"]

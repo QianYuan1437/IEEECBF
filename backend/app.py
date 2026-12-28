@@ -53,7 +53,7 @@ def health():
 def api_search():
     args = request.args
     source = args.get("source", "all")
-    if source not in (*GROUPS, *INDEXES, "related", "all"):
+    if source not in (*GROUPS, *INDEXES, "published", "related", "all"):
         return jsonify(error="Unknown source"), 400
     papers = select(PAPERS_CACHE["papers"], source, args.get("group"), args.get("related") == "1")
     words = args.get("keyword", "").lower().split()
@@ -140,7 +140,11 @@ def api_stats():
     cache = PAPERS_CACHE
     papers = select(cache["papers"])
     years = Counter(p["year"] for p in papers if p["year"])
-    return jsonify(total_papers=len(papers), total_citations=sum(p["citations"] for p in papers),
+    # Preserve the original metric. Never sum citation counts from different indexes.
+    return jsonify(total_papers=len(papers),
+                   total_citations=sum(p["citations"] for p in papers
+                                       if p["citationSource"] in ("", "Semantic Scholar")),
+                   citation_coverage=Counter(p["citationSource"] or "unverified" for p in papers),
                    counts=cache["counts"], updated=cache.get("updated"),
                    venue_stats=[dict(venue=k, count=v) for k, v in get_venue_stats(papers)],
                    year_stats=[dict(year=k, count=v) for k, v in sorted(years.items(), reverse=True)])
