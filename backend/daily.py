@@ -173,10 +173,13 @@ def refresh(old, previous_counts, now):
     if data != old:
         data["updated"] = now.isoformat()
     catalog = build(data)
-    report = ["## CBF collection", "", "| Source | HTTP calls | HTTP 429 | Paused |",
-              "| --- | ---: | ---: | --- |"]
+    report = ["## CBF collection", "",
+              "| Source | HTTP calls | With key | HTTP 200 | HTTP 401/403 | HTTP 429 | Paused |",
+              "| --- | ---: | ---: | ---: | ---: | ---: | --- |"]
     for provider in (scholar, crossref, openalex):
-        report.append(f"| {provider.name} | {provider.calls} | {provider.throttles} | {provider.blocked} |")
+        report.append(f"| {provider.name} | {provider.calls} | {provider.keyed_calls} | "
+                      f"{provider.successes} | {provider.auth_errors} | {provider.throttles} | "
+                      f"{provider.blocked} |")
     report.extend(["", "Sections with fallback data: " + (", ".join(data["fallback"]) or "none")])
     report.extend(["", "| Library | Papers | Semantic Scholar | OpenAlex | Crossref | Unverified |",
                    "| --- | ---: | ---: | ---: | ---: | ---: |"])

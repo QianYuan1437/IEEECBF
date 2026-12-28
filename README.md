@@ -27,7 +27,7 @@
 
 **请求控制**  同一来源请求间隔至少 1.1 秒。Semantic Scholar 搜索和引用批查共享最多 32 次 HTTP 请求，搜索阶段到 20 次后不再启动新检索。每天轮换补查最多 5 个作者组，30 个组保留各自的种子论文和缓存。遇到 HTTP 429 时遵循 Retry-After，未提供时等待 6 秒，单次请求最多重试一次。连续限流或等待要求超过 45 秒时暂停该来源。OpenAlex 每批 45 个标识，优先补主列表缺失项，成功后 7 天再查，失败不重置核验日期。Actions 运行摘要记录各服务的请求数、限流次数、回退分组和主列表、扩展阅读的引用覆盖情况。覆盖率包含仍在使用的历史核验值。
 
-**可选密钥**  默认使用公开接口。可在仓库 Settings → Secrets and variables → Actions 新增 `S2_API_KEY` 和 `OPENALEX_API_KEY`，两者可单独配置。本地运行读取同名环境变量。密钥只用于对应服务，不写入前端和数据文件。
+**可选密钥**  默认使用公开接口。可在仓库 Settings → Secrets and variables → Actions 新增 `S2_API_KEY` 和 `OPENALEX_API_KEY`，两者可单独配置。本地运行读取同名环境变量。工作流只在采集步骤读取仓库 Secrets。Semantic Scholar 使用 `x-api-key` 请求头，OpenAlex 使用 `Authorization: Bearer` 请求头，仅允许 HTTPS 官方域名且不跟随重定向。运行摘要显示携带密钥的请求次数、HTTP 200、401/403 和 429 次数，不输出密钥。
 
 ## 更新流程
 
