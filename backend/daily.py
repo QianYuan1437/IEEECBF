@@ -9,7 +9,7 @@ from pathlib import Path
 
 import requests
 
-from backend import arxiv as ar, citation_cache as citations, fetcher, supplements
+from backend import arxiv as ar, citation_cache as citations, fetcher, openalex as oa, supplements
 from backend.catalog import build
 from backend.services import Service
 from backend.snapshot import entries, save_snapshot, validate
@@ -77,6 +77,7 @@ def merge_partial(fresh, previous, limit):
 
 def collect(provider, old_ar, old_ie, counts, *, service=None, rotation=0, crossref_ok=False):
     search = shared_search(provider, counts, service)
+    skip_scholar = service is not None and not service.budget
     reused = []
     partial = []
 
@@ -103,24 +104,29 @@ def collect(provider, old_ar, old_ie, counts, *, service=None, rotation=0, cross
     root = ar.fetch_cbf_feed()
     latest = section("preprints", lambda: ar.latest_from_feed(root) if root is not None else [],
                      old_ar["latest"])
-    high = section("high_citation", lambda: ar.fetch_high_citation_papers(search),
-                   old_ar["high_citation"], 200)
-    ieee_latest = section("IEEE PTC", lambda: provider.fetch_cbf_papers_ieee(
-        refined_codes=["PTC"], max_results=300, search=search), old_ie["latest"], 300)
-    ieee_high = section("IEEE high", lambda: provider.fetch_high_cited_cbf(
-        min_citations=30, max_results=200, search=search), old_ie["high_cited"], 200)
-    if len(reused) == 4 and not crossref_ok:
-        raise RuntimeError("All primary sources failed; keeping both published snapshots")
+    if skip_scholar:
+        high = old_ar["high_citation"]
+        ieee_latest, ieee_high = old_ie["latest"], old_ie["high_cited"]
+        print("Semantic Scholar key unavailable. Reusing the saved index without anonymous calls.")
+    else:
+        high = section("high_citation", lambda: ar.fetch_high_citation_papers(search),
+                       old_ar["high_citation"], 200)
+        ieee_latest = section("IEEE PTC", lambda: provider.fetch_cbf_papers_ieee(
+            refined_codes=["PTC"], max_results=300, search=search), old_ie["latest"], 300)
+        ieee_high = section("IEEE high", lambda: provider.fetch_high_cited_cbf(
+            min_citations=30, max_results=200, search=search), old_ie["high_cited"], 200)
+    if len(reused) == (1 if skip_scholar else 4) and not crossref_ok:
+        raise RuntimeError("All primary sources failed; preserving the published snapshot")
 
     if high is not old_ar["high_citation"]:
         ar.enrich_arxiv_subjects(high)
     previous = {name: (primary, related) for name, primary, related in old_ar["authors"]}
     errors_before_authors = search.errors
-    authors = section("authors", lambda: ar.build_authors(high, latest, search, previous, rotation),
-                      old_ar["authors"])
+    authors = section("authors", lambda: ar.build_authors(
+        high, latest, search, previous, -1 if skip_scholar else rotation), old_ar["authors"])
     if search.errors > errors_before_authors and "authors" not in reused:
         partial.append("authors")
-    print(f"Searches failed or skipped: {search.errors}")
+    print(f"Scholar searches failed or skipped: {search.errors}")
     conferences = section("conferences", lambda: ar.build_conference_groups(
         ar.fetch_conference_papers(root)) if root is not None else [], old_ar["conferences"])
     return dict(latest=ieee_latest, high_cited=ieee_high, arxiv=[preprint(p) for p in latest],
@@ -149,24 +155,29 @@ def refresh(old, previous_counts, now, *, force=False):
              for p in old["arxiv"]]
     counts = {}
     previous = deepcopy(old)
-    scholar = Service("Semantic Scholar", 32)
+    scholar = Service("Semantic Scholar", 32 if os.getenv("S2_API_KEY") else 0)
     crossref = Service("Crossref", 2)
-    openalex = Service("OpenAlex", 24)
+    openalex = Service("OpenAlex", 32)
+    works, observed, missing = oa.discover(openalex, now.date(), previous.get("openalex", []))
     published, cross_counts, ok = supplements.discover(
         crossref, now.date(), previous.get("published", []))
     data = collect(fetcher, dict(previous, latest=seeds), previous, counts, service=scholar,
-                   rotation=now.date().toordinal() % 6, crossref_ok=ok)
+                   rotation=now.date().toordinal() % 6, crossref_ok=ok or bool(observed))
     data["published"] = published
     if not ok:
         data["fallback"].append("Crossref")
     rows = [entry[-1] for entry in sorted(entries(data), key=lambda entry: entry[2])]
-    cache = citations.synchronize(rows, previous_counts, counts, now.date(),
-                                  lookup=lambda keys: citations.batch_counts(keys, scholar), force=force)
+    cache = previous_counts
+    if scholar.budget:
+        cache = citations.synchronize(rows, previous_counts, counts, now.date(),
+                                      lookup=lambda keys: citations.batch_counts(keys, scholar), force=force)
     for key, minimum in (("high_citation", 100), ("high_cited", 30)):
         data[key] = [p for p in data[key] if p["citations"] >= minimum]
     mark_verified(data, cache)
+    data["openalex"] = works
+    data["fallback"].extend(missing)
     data["supplementalCitations"] = supplements.supplement(
-        data, old.get("supplementalCitations", {}), cross_counts, openalex, now.date(), force=force)
+        data, old.get("supplementalCitations", {}), cross_counts, openalex, now.date(), force=force, observed=observed)
     # Convert group tuples to arrays before comparing with the previous JSON.
     data = json.loads(json.dumps(data))
     data["updated"] = old["updated"]
@@ -181,6 +192,10 @@ def refresh(old, previous_counts, now, *, force=False):
         report.append(f"| {provider.name} | {provider.calls} | {provider.keyed_calls} | "
                       f"{provider.successes} | {provider.auth_errors} | {provider.throttles} | "
                       f"{provider.blocked} |")
+    report.append(f"\nEstimated OpenAlex usage: USD {openalex.estimated_credits / 10000:.4f}.")
+    report.extend(["", f"OpenAlex search matched {len(observed)} identifiers. "
+                   f"PTC: {catalog['counts']['latest']}, 30+: {catalog['counts']['high_cited']}, "
+                   f"100+: {catalog['counts']['high_citation']}."])
     report.extend(["", "Sections with fallback data: " + (", ".join(data["fallback"]) or "none")])
     report.extend(["", "| Library | Papers | Semantic Scholar | OpenAlex | Crossref | Unverified |",
                    "| --- | ---: | ---: | ---: | ---: | ---: |"])

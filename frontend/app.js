@@ -250,7 +250,7 @@ async function start(){
     day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
   $('summary').innerHTML=`<span><strong>${data.counts.all}</strong> 篇论文</span><span>${data.authors.length} 位关注作者</span><span>${data.conferences.length} 个刊会分组</span><span>更新于 ${stamp} 北京时间</span>`;
   if(data.fallback?.length){
-    const labels={Crossref:'近期刊会论文','IEEE PTC':'PTC 专题','IEEE high':'IEEE 高引',high_citation:'百引论文',authors:'作者索引',conferences:'刊会索引',preprints:'预印本'};
+    const labels={'OpenAlex ptc':'OpenAlex 预设时间控制','OpenAlex high':'OpenAlex 高引',Crossref:'近期刊会论文','IEEE PTC':'PTC 专题','IEEE high':'IEEE 高引',high_citation:'百引论文',authors:'作者索引',conferences:'刊会索引',preprints:'预印本'};
     note('本次检索未取全，'+data.fallback.map(x=>labels[x]||x).join('、')+'包含上次采集的记录。');
   }
   $('nav').innerHTML=Object.entries(sections).map(([id,[label,key]])=>{

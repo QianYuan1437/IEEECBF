@@ -8,7 +8,7 @@ import requests
 from backend.services import Service
 
 BATCH_URL = "https://api.semanticscholar.org/graph/v1/paper/batch"
-RECHECK_DAYS = 7
+RECHECK_DAYS = 1
 RETENTION_DAYS = 60
 
 

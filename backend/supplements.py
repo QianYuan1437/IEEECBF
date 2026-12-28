@@ -1,4 +1,4 @@
-"""Crossref discovery and identifier-only OpenAlex citation lookup."""
+"""Crossref discovery and independent citation observations for the combined library."""
 import re
 from datetime import date, timedelta
 from html import unescape
@@ -83,7 +83,10 @@ def discover(service, today, previous):
 def identifiers(row):
     key = doi(row.get("doi"))
     aid, _ = ids(row)
-    return [s for s in (key, PREFIX + aid[6:] if aid else "") if s]
+    keys = list(dict.fromkeys(s for s in (key, PREFIX + aid[6:] if aid else "") if s))
+    if not keys and (row.get("paperId") or "").startswith("openalex:W"):
+        keys.append(row["paperId"])
+    return keys
 
 
 def work_keys(work):
@@ -99,6 +102,7 @@ def work_keys(work):
 
 
 def openalex_counts(service, pending):
+    pending = [key for key in pending if not key.startswith("openalex:")]
     for start in range(0, len(pending), 45):
         if service.blocked or service.calls >= service.budget:
             break
@@ -119,10 +123,10 @@ def openalex_counts(service, pending):
                 yield key, values.pop()
 
 
-def supplement(data, previous, crossref_counts, service, today, *, force=False):
-    # Keep provider counts separate. A different index's zero must never change
-    # the two existing Semantic Scholar thresholds or its persistent cache.
+def supplement(data, previous, crossref_counts, service, today, *, force=False, observed=None):
+    # Search hits already contain citation counts. Only batch the remaining IDs.
     priority = {}
+    observed = observed or {}
     for _, _, related, paper in entries(data):
         for key in identifiers(paper):
             rank = (related, bool(paper.get("citationVerified")))
@@ -134,20 +138,28 @@ def supplement(data, previous, crossref_counts, service, today, *, force=False):
 
     def save(key, source, count):
         record = cache[key].get(source)
-        if force or not record or record["count"] != count or age(record) >= 7:
+        if force or not record or record["count"] != count or age(record) >= 1:
             cache[key][source] = dict(count=count, checked=today.isoformat())
 
     for key, count in crossref_counts.items():
         if key in cache:
             save(key, "Crossref", count)
-    pending = sorted((key for key in priority if force or "OpenAlex" not in cache[key]
-                      or age(cache[key]["OpenAlex"]) >= 7),
+    for key, count in observed.items():
+        if key in cache and valid(count):
+            save(key, "OpenAlex", count)
+    pending = sorted((key for key in priority if key not in observed and (
+        force or "OpenAlex" not in cache[key] or age(cache[key]["OpenAlex"]) >= 1)),
                      key=lambda k: (priority[k], cache[k].get("OpenAlex", {}).get("checked", ""), k))
     matched = 0
     for key, count in openalex_counts(service, pending):
         save(key, "OpenAlex", count)
         matched += 1
     print(f"OpenAlex: {matched}/{len(pending)} due identifiers matched")
+    for row in data.get("openalex", []):
+        current = next((cache[key]["OpenAlex"] for key in identifiers(row)
+                        if "OpenAlex" in cache[key]), None)
+        if current:
+            row.update(citations=current["count"], citationChecked=current["checked"])
     return {key: cache[key] for key in sorted(cache) if cache[key]}
 
 
@@ -159,11 +171,18 @@ def apply_counts(paper, cache):
     for key in identifiers(paper):
         for source, record in cache.get(key, {}).items():
             observations.setdefault(source, record)
+    hit = paper.pop("_oa", None)
+    if hit and hit["checked"] >= observations.get("OpenAlex", {}).get("checked", ""):
+        observations["OpenAlex"] = hit
     paper["citationSources"] = observations
     paper["citationSource"] = "Semantic Scholar" if paper["citationVerified"] else ""
-    if not paper["citationVerified"] and not paper["citations"]:
-        for source in ("OpenAlex", "Crossref"):
-            if source in observations:
-                paper.update(citations=observations[source]["count"], citationSource=source,
-                             citationChecked=observations[source]["checked"], citationVerified=True)
-                break
+    # Select one index for display and ranking. Preserve the S2 count in observations.
+    if "OpenAlex" in observations:
+        source = "OpenAlex"
+    elif not paper["citationVerified"] and not paper["citations"] and "Crossref" in observations:
+        source = "Crossref"
+    else:
+        return
+    record = observations[source]
+    paper.update(citations=record["count"], citationSource=source,
+                 citationChecked=record["checked"], citationVerified=True)

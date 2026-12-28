@@ -60,17 +60,19 @@ class SupplementTests(unittest.TestCase):
     def test_counts_not_added_or_silently_replaced(self):
         alt = {KEY: {"OpenAlex": {"count": 9, "checked": "2026-12-26"},
                      "Crossref": {"count": 0, "checked": "2026-12-26"}}}
-        for count, verified, result in [(0, False, 9), (0, True, 0), (150, True, 150), (50, False, 50)]:
+        for count, verified, result in [(0, False, 9), (0, True, 9), (150, True, 9), (50, False, 9)]:
             p = dict(arxivId="2612.12345v2", citations=count, citationVerified=verified)
             supplements.apply_counts(p, alt)
             self.assertEqual(p["citations"], result)
             self.assertEqual(p["citationSources"]["OpenAlex"]["count"], 9)
+            if verified:
+                self.assertEqual(p["citationSources"]["Semantic Scholar"]["count"], count)
 
     def test_cache_survives_failure_and_skips_recent(self):
         data = dict(arxiv=[{"arxivId": "2612.12345v2"}], authors=[], conferences=[])
         service = Service("OpenAlex", 24)
         service.get_json = Mock(return_value={})
-        for day in ("2026-12-27", "2026-12-10"):
+        for day in ("2026-12-28", "2026-12-27"):
             prior = {KEY: {"OpenAlex": dict(count=10, checked=day)}}
             self.assertEqual(supplements.supplement(data, prior, {}, service, TODAY), prior)
         self.assertEqual(service.get_json.call_count, 1)
@@ -90,6 +92,7 @@ class SupplementTests(unittest.TestCase):
         self.assertEqual(supplements.discover(service, TODAY, papers), (papers, {}, False))
 
     @patch("backend.services.time.sleep")
+    @patch.dict("os.environ", {"S2_API_KEY": "test-only"})
     @patch("backend.daily.ar.fetch_cbf_feed", return_value=None)
     @patch("backend.services.requests.get")
     def test_publication_survives_scholar_and_arxiv_outages(self, get, feed, sleep):

@@ -52,7 +52,7 @@ def validate_paper(paper):
 
 
 def entries(data):
-    for group in (*GROUPS, "published"):
+    for group in (*GROUPS, "published", "openalex"):
         for row in data.get(group, []):
             yield group, "", False, row
     for group in INDEXES:
@@ -72,6 +72,8 @@ def validate(data):
         raise ValueError("Invalid fallback groups")
     if not isinstance(data.get("published", []), list):
         raise ValueError("Invalid publication list")
+    if not isinstance(data.get("openalex", []), list):
+        raise ValueError("Invalid OpenAlex list")
     extra = data.get("supplementalCitations", {})
     if not isinstance(extra, dict):
         raise ValueError("Invalid citation cache")
@@ -97,6 +99,14 @@ def validate(data):
         validate_paper(paper)
         if "citationVerified" in paper and type(paper["citationVerified"]) is not bool:
             raise ValueError("Invalid verification state")
+        if group == "openalex":
+            if not (paper.get("citationSource") == "OpenAlex" and paper.get("citationVerified")
+                    and isinstance(paper.get("citationChecked"), str)
+                    and isinstance(paper.get("topics"), list) and paper["topics"]
+                    and all(t in ("ptc", "high") for t in paper["topics"])
+                    and (paper.get("paperId") or "").startswith("openalex:W")):
+                raise ValueError("Invalid OpenAlex paper")
+            date.fromisoformat(paper["citationChecked"])
         if group == "published" and not paper.get("doi"):
             raise ValueError("Missing publication DOI")
         if group == "arxiv" and (not paper.get("arxivId") or "subjects" not in paper):

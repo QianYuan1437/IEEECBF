@@ -30,6 +30,7 @@ class Service:
         self.budget = budget
         self.calls = self.throttles = self.successes = self.keyed_calls = 0
         self.auth_errors = 0
+        self.estimated_credits = 0
         self.blocked = False
         self.next_call = 0
 
@@ -49,6 +50,9 @@ class Service:
             time.sleep(max(0, self.next_call - time.monotonic()))
             self.next_call = time.monotonic() + self.interval
             self.calls += 1
+            if self.name == "OpenAlex":
+                # Count every attempt, including failed responses, as a conservative estimate.
+                self.estimated_credits += 10 if ".search:" in params.get("filter", "") else 1
             if "x-api-key" in headers or "Authorization" in headers:
                 self.keyed_calls += 1
             options = dict(params=params, timeout=timeout, headers=headers, allow_redirects=False)

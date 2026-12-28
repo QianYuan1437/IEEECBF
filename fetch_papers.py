@@ -10,7 +10,10 @@ ROOT = Path(__file__).resolve().parent
 
 
 def render(data):
-    catalog = build(data)
+    return render_catalog(build(data))
+
+
+def render_catalog(catalog):
     frontend = ROOT / "frontend"
 
     def source(name):
@@ -28,12 +31,12 @@ def publish(output_dir, source=None):
     cache = Path(output_dir) / "papers_data.json"
     docs = Path(output_dir) / "docs"
     data = read_snapshot(cache, source)
-    html = render(data)
+    catalog = build(data)
+    html = render_catalog(catalog)
     save_snapshot(cache, data)
     write_if_changed(docs / ".nojekyll", "")
     write_if_changed(docs / "index.html", html)
-    print("IEEE + arXiv", data["updated"], "PTC", len(data["latest"]),
-          "high cited", len(data["high_cited"]), "arXiv", len(data["arxiv"]))
+    print("IEEE + arXiv", data["updated"], dict(catalog["counts"]))
 
 
 if __name__ == "__main__":

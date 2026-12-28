@@ -26,8 +26,9 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(all(p["relatedAuthors"] or p["relatedConferences"] for p in related))
         stats = self.client.get("/api/stats").json
         self.assertEqual(stats["total_papers"], len(primary))
-        self.assertEqual(stats["total_citations"], sum(p["citations"] for p in primary
-                         if p["citationSource"] in ("", "Semantic Scholar")))
+        for field, provider in (("total_citations", "Semantic Scholar"), ("openalex_citations", "OpenAlex")):
+            self.assertEqual(stats[field], sum(p["citationSources"].get(provider, {}).get("count", 0)
+                                               for p in primary))
         self.assertEqual(sum(v["count"] for v in self.client.get("/api/venues").json["venues"]),
                          len(primary))
         seen = set()
@@ -75,17 +76,19 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(paper["citationVerified"])
         self.assertNotIn(paper["title"], render(data))
 
+    @patch("backend.daily.oa.discover", return_value=([], {}, []))
     @patch("backend.daily.supplements.supplement")
     @patch("backend.daily.supplements.discover")
     @patch("backend.daily.citations.synchronize")
     @patch("backend.daily.collect")
-    def test_no_timestamp_churn_and_below_threshold_rejected(self, collect, sync, discover, supplement):
+    def test_no_timestamp_churn_and_below_threshold_rejected(self, collect, sync, discover, supplement, oa_discover):
         cache = json.loads((self.root / "citations.json").read_text(encoding="utf-8"))
         sync.return_value = cache
         data = deepcopy(self.raw)
         data.setdefault("published", [])
         data.setdefault("supplementalCitations", {})
         data["fallback"] = []
+        data["openalex"] = []
         daily.mark_verified(data, cache)
         before = deepcopy(data)
         discover.return_value = data["published"], {}, True
