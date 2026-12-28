@@ -3,7 +3,6 @@ import re
 from datetime import date, timedelta
 from html import unescape
 
-from backend.citation_cache import ids, valid
 from backend.fetcher import _extract_venue_label, _venue_matches_ieee
 from backend.snapshot import entries
 
@@ -12,6 +11,21 @@ OPENALEX = "https://api.openalex.org/works"
 CBF = re.compile(r"\bcontrol[\s-]+barrier[\s-]+functions?\b", re.I)
 ARXIV = re.compile(r"https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/?$", re.I)
 PREFIX = "10.48550/arxiv."
+
+
+def ids(p):
+    aid = p.get("arxiv_id") or p.get("arxivId") or ""
+    pid = p.get("paper_id") or p.get("paperId") or ""
+    if pid.lower().startswith("arxiv:"):
+        aid, pid = aid or pid.split(":", 1)[1], ""
+    aid = re.sub(r"v[0-9]+$", "", aid, flags=re.I)
+    if not pid and not aid and p.get("doi"):
+        pid = "DOI:" + p["doi"].lower()
+    return ("ARXIV:" + aid if aid else "", pid)
+
+
+def valid(count):
+    return type(count) is int and count >= 0
 
 
 def doi(value):
@@ -44,7 +58,7 @@ def crossref_paper(item, today):
                 date=published.isoformat()[:{1: 4, 2: 7, 3: 10}[len(parts)]],
                 url="https://doi.org/" + key, doi=key, venue=venue,
                 venueLabel=_extract_venue_label(venue), abstract=clean(item.get("abstract") or ""),
-                citations=0, subjects=[])
+                subjects=[])
 
 
 def discover(service, today, previous):
@@ -66,7 +80,7 @@ def discover(service, today, previous):
             hits += 1
             key = paper["doi"]
             if key in papers:
-                for field in ("abstract", "authors", "citations"):
+                for field in ("abstract", "authors"):
                     if not paper[field]:
                         paper[field] = papers[key][field]
             papers[key] = paper
@@ -129,7 +143,7 @@ def supplement(data, previous, crossref_counts, service, today, *, force=False, 
     observed = observed or {}
     for _, _, related, paper in entries(data):
         for key in identifiers(paper):
-            rank = (related, bool(paper.get("citationVerified")))
+            rank = (related, bool(previous.get(key, {}).get("OpenAlex")))
             priority[key] = min(priority.get(key, rank), rank)
     cache = {key: dict(previous.get(key, {})) for key in priority}
 
@@ -166,8 +180,6 @@ def supplement(data, previous, crossref_counts, service, today, *, force=False, 
 def apply_counts(paper, cache):
     """Select one display metric and expose the independent observations for comparison."""
     observations = {}
-    if paper["citationVerified"]:
-        observations["Semantic Scholar"] = dict(count=paper["citations"], checked=paper.get("citationChecked"))
     for key in identifiers(paper):
         for source, record in cache.get(key, {}).items():
             observations.setdefault(source, record)
@@ -175,14 +187,7 @@ def apply_counts(paper, cache):
     if hit and hit["checked"] >= observations.get("OpenAlex", {}).get("checked", ""):
         observations["OpenAlex"] = hit
     paper["citationSources"] = observations
-    paper["citationSource"] = "Semantic Scholar" if paper["citationVerified"] else ""
-    # Select one index for display and ranking. Preserve the S2 count in observations.
-    if "OpenAlex" in observations:
-        source = "OpenAlex"
-    elif not paper["citationVerified"] and not paper["citations"] and "Crossref" in observations:
-        source = "Crossref"
-    else:
-        return
-    record = observations[source]
-    paper.update(citations=record["count"], citationSource=source,
-                 citationChecked=record["checked"], citationVerified=True)
+    source = next((name for name in ("OpenAlex", "Crossref") if name in observations), "")
+    record = observations.get(source, {})
+    paper.update(citations=record.get("count", 0), citationSource=source,
+                 citationChecked=record.get("checked"), citationVerified=bool(source))

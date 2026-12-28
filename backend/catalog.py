@@ -5,16 +5,15 @@ from collections import Counter, defaultdict
 
 from backend.arxiv import infer_topic
 from backend.openalex import PTC, DASHES
-from backend.citation_cache import ids
 from backend.fetcher import REFINED_KEYWORDS, _venue_matches_ieee, get_refined_keywords_meta
-from backend.supplements import apply_counts
+from backend.supplements import apply_counts, ids
 from backend.snapshot import GROUPS, INDEXES, entries, validate
 
 
 def keys(p):
-    arxiv, s2 = ids(p)
+    arxiv, pid = ids(p)
     doi = (p.get("doi") or "").lower()
-    return [value for value in (arxiv, s2, doi) if value]
+    return [value for value in (arxiv, pid, doi) if value]
 
 
 def normalize(row):
@@ -22,17 +21,13 @@ def normalize(row):
     pid = row.get("paperId") or row.get("paper_id") or ("arxiv:" + aid if aid else row.get("doi"))
     date = row.get("date") or str(row.get("year") or "")
     venue = row.get("venue") or ""
-    label = row.get("venueLabel") or venue or ("arXiv" if aid else "Semantic Scholar")
+    label = row.get("venueLabel") or venue or ("arXiv" if aid else "Unknown")
     if label.lower() == "arxiv.org":
         label = "arXiv"
-    is_openalex = row.get("citationSource") == "OpenAlex"
     return dict(paperId=pid, arxivId=aid, doi=row.get("doi") or "", title=row["title"],
                 authors=row["authors"], abstract=row["abstract"], url=row["url"],
                 date=date, year=row.get("year") or (int(date[:4]) if date[:4].isdigit() else None),
                 venue=venue, venueLabel=label, journal=row.get("journal") or "",
-                citationChecked=None if is_openalex else row.get("citationChecked"),
-                citations=0 if is_openalex else row["citations"],
-                citationVerified=not is_openalex and row.get("citationVerified", False),
                 subjects=row.get("subjects", []))
 
 
@@ -62,13 +57,10 @@ def combine(rows):
         for field in ("abstract", "doi", "journal", "venue", "date", "year"):
             if not paper[field]:
                 paper[field] = p[field]
-        if p["venue"] and paper["venueLabel"] in ("arXiv", "Unknown", "Semantic Scholar"):
+        if p["venue"] and paper["venueLabel"] in ("arXiv", "Unknown"):
             paper["venueLabel"] = p["venueLabel"]
         if p["arxivId"] and (not paper["arxivId"] or version(p) > version(paper)):
             paper["arxivId"] = p["arxivId"]
-        if p["citationVerified"] or (not paper["citationVerified"] and p["citations"] > paper["citations"]):
-            paper.update(citations=p["citations"], citationVerified=p["citationVerified"],
-                         citationChecked=p["citationChecked"])
         paper["subjects"] = list(dict.fromkeys(paper["subjects"] + p["subjects"]))
     text = (paper["title"] + " " + paper["abstract"]).lower()
     paper["directions"] = [k for k, v in REFINED_KEYWORDS.items() if any(t in text for t in v["terms"])]
@@ -114,7 +106,7 @@ def build(data):
         first, *others = keys(row)
         for alias in others:
             parent[find(alias)] = find(first)
-    # Some old S2 records have neither DOI nor arXiv ID. Match only one
+    # Some historical records have neither DOI nor arXiv ID. Match only one
     # publication and one unlinked record per signature, never two DOIs.
     groups = defaultdict(list)
     for _, _, _, row in entries(data):

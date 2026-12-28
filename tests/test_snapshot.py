@@ -69,7 +69,7 @@ class SnapshotTests(unittest.TestCase):
 
     @patch("backend.snapshot.requests.get")
     def test_static_publication_uses_only_shared_data(self, get):
-        self.data["arxiv"][0]["citations"] = 127
+        self.data["supplementalCitations"] = {"10.48550/arxiv.1234": {"OpenAlex": {"count": 127, "checked": "2026-01-01"}}}
         get.return_value.json.return_value = self.data
         publish(self.root)
         get.assert_called_once_with(snapshot.URL, timeout=45)
@@ -88,6 +88,6 @@ class SnapshotTests(unittest.TestCase):
             get.side_effect = requests.Timeout()
             self.assertEqual(client.post("/api/refresh").status_code, 502)
             self.assertEqual(client.get("/api/search?keyword=robot").json["total"], 4)
-            self.assertEqual(client.get("/api/stats").json["total_citations"], 390)
+            self.assertEqual(client.get("/api/stats").json["total_citations"], 0)
             self.assertEqual(client.get("/api/venues").json["venues"][0]["count"], 4)
             self.assertEqual(json.loads(self.cache.read_text()), self.data)

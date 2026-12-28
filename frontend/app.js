@@ -100,7 +100,7 @@ function setupSection(restore=false) {
   $('title').textContent=active==='saved'?'我的收藏':active==='live'?'在线检索':sections[active][0];
   $('submit').hidden=active!=='live';
   $('filters').hidden=active==='live';
-  $('q').placeholder=active==='live'?'输入关键词，按回车检索 Semantic Scholar':
+  $('q').placeholder=active==='live'?'输入关键词，按回车检索 OpenAlex':
     (innerWidth<620?'标题、作者、摘要或编号':'搜索标题、作者、摘要、DOI 或 arXiv 编号');
   for(const btn of $('nav').querySelectorAll('button')){
     if(btn.dataset.view===active) btn.setAttribute('aria-current','page');
@@ -157,7 +157,7 @@ function render() {
   $('savedCount').textContent=saved.size;
   $('results').innerHTML=results.slice(start,start+size).map((item,i)=>card(item,start+i)).join('');
   if(!results.length){
-    const message=active==='live'?'请输入关键词检索 Semantic Scholar。':active==='saved'&&!saved.size?
+    const message=active==='live'?'请输入关键词检索 OpenAlex。':active==='saved'&&!saved.size?
       '点击论文右侧的书签，即可在此设备上收藏。':'没有匹配的论文。';
     $('results').innerHTML=`<div class="empty">${message}<button id="back">${active==='all'?'清空筛选':'查看全部论文'}</button></div>`;
     $('back').onclick=()=>navigate('all');
@@ -192,9 +192,9 @@ function link(url,label,externalIcon=true) {
 function card({p,id},index) {
   const isSaved=saved.has(id);
   const aid=encodeURIComponent(p.arxivId||'');
-  const venue=p.venueLabel||'Semantic Scholar';
+  const venue=p.venueLabel||'刊会待核';
   const count=p.citations||p.citationVerified ? '引用 '+p.citations.toLocaleString() : '引用待核';
-  const source=p.citationSource==='Semantic Scholar'?'S2':p.citationSource;
+  const source=p.citationSource;
   const details=Object.entries(p.citationSources||{}).map(([name,row])=>
     name+' · '+row.count+' 次'+(row.checked?' · 核验 '+row.checked:'')).join(' / ');
   return `<article data-index="${index}">
@@ -210,7 +210,7 @@ function card({p,id},index) {
     ${details?`<details class="sources"><summary>引用来源与核验时间</summary>${esc(details)}</details>`:''}
     <div class="actions">
       ${p.abstract?`<button class="expand" aria-expanded="false">展开摘要 ${icon('down')}</button>`:''}
-      ${link(p.url,p.doi?'DOI':p.url.includes('arxiv.org/')?'arXiv':'论文原文')}
+      ${link(p.url,p.doi?'DOI':p.url.includes('arxiv.org/')?'arXiv':p.url.includes('openalex.org/works?')?'按标题检索':'论文原文')}
       ${aid?link('https://arxiv.org/pdf/'+aid,'PDF'):''}
     </div></article>`;
 }
@@ -302,7 +302,7 @@ async function start(){
       if(active!=='live'||q!==$('q').value.trim()) return;
       remote=response.papers.map(indexPaper);
       page=1;render();note(remote.length?'':'没有找到匹配的论文。');
-    } catch { note('Semantic Scholar 暂不可用，请稍后重试。'); }
+    } catch { note('OpenAlex 暂不可用，请稍后重试。'); }
     finally { $('submit').disabled=false;$('submit').textContent='检索'; }
   };
   render();

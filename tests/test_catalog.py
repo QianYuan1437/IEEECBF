@@ -26,9 +26,9 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(all(p["relatedAuthors"] or p["relatedConferences"] for p in related))
         stats = self.client.get("/api/stats").json
         self.assertEqual(stats["total_papers"], len(primary))
-        for field, provider in (("total_citations", "Semantic Scholar"), ("openalex_citations", "OpenAlex")):
-            self.assertEqual(stats[field], sum(p["citationSources"].get(provider, {}).get("count", 0)
-                                               for p in primary))
+        self.assertEqual(stats["total_citations"], sum(p["citations"] for p in primary))
+        self.assertEqual(stats["openalex_citations"], sum(
+            p["citationSources"].get("OpenAlex", {}).get("count", 0) for p in primary))
         self.assertEqual(sum(v["count"] for v in self.client.get("/api/venues").json["venues"]),
                          len(primary))
         seen = set()
@@ -40,10 +40,13 @@ class LibraryTests(unittest.TestCase):
 
     def test_bridge_merges_versions_in_either_order(self):
         row = dict(title="Test", abstract="", authors=["A"], url="https://example.org",
-                   venueLabel="TAC", citations=120, paperId="s2")
+                   venueLabel="TAC", citations=120, paperId="existing")
         v1 = dict(row, paperId="arxiv:1234.56789v1", arxivId="1234.56789v1", subjects=["cs.RO"])
         bridge = dict(row, arxivId="1234.56789v3", doi="10.1/CBF")
-        raw = dict(updated=self.raw["updated"], latest=[row], high_cited=[dict(row, paperId="B", doi="10.1/cbf")],
+        raw = dict(updated=self.raw["updated"],
+                   supplementalCitations={"10.48550/arxiv.1234.56789": {
+                       "OpenAlex": {"count": 120, "checked": "2026-12-01"}}},
+                   latest=[row], high_cited=[dict(row, paperId="B", doi="10.1/cbf")],
                    high_citation=[bridge], arxiv=[v1], authors=[["A", [v1], []]],
                    conferences=[["CDC", [bridge], []]])
         papers = catalog.build(raw)["papers"]
@@ -69,38 +72,41 @@ class LibraryTests(unittest.TestCase):
         data = deepcopy(self.raw)
         paper = data["arxiv"][0]
         paper.update(title="</script><script>alert(1)</script>", citations=0)
-        daily.mark_verified(data, {})
-        self.assertFalse(paper["citationVerified"])
-        aid, _ = daily.citations.ids(paper)
-        daily.mark_verified(data, {aid: {"count": 0}})
-        self.assertTrue(paper["citationVerified"])
         self.assertNotIn(paper["title"], render(data))
+        from backend.supplements import apply_counts, identifiers
+        apply_counts(paper, {})
+        self.assertFalse(paper["citationVerified"])
+        apply_counts(paper, {identifiers(paper)[0]: {"OpenAlex": {"count": 0, "checked": "2026-12-01"}}})
+        self.assertTrue(paper["citationVerified"])
 
-    @patch("backend.daily.oa.discover", return_value=([], {}, []))
+    @patch("backend.daily.oa.discover")
     @patch("backend.daily.supplements.supplement")
     @patch("backend.daily.supplements.discover")
-    @patch("backend.daily.citations.synchronize")
     @patch("backend.daily.collect")
-    def test_no_timestamp_churn_and_below_threshold_rejected(self, collect, sync, discover, supplement, oa_discover):
-        cache = json.loads((self.root / "citations.json").read_text(encoding="utf-8"))
-        sync.return_value = cache
+    def test_no_timestamp_churn_and_below_threshold_rejected(self, collect, discover, supplement, oa_discover):
         data = deepcopy(self.raw)
-        data.setdefault("published", [])
-        data.setdefault("supplementalCitations", {})
         data["fallback"] = []
-        data["openalex"] = []
-        daily.mark_verified(data, cache)
         before = deepcopy(data)
-        discover.return_value = data["published"], {}, True
-        supplement.return_value = data["supplementalCitations"]
+        oa_discover.return_value = data.pop("openalex"), {}, []
+        discover.return_value = data.pop("published"), {}, True
+        supplement.return_value = data.pop("supplementalCitations")
         data.pop("updated")
         collect.return_value = data
-        refreshed, _ = daily.refresh(before, cache, datetime.now(timezone.utc))
-        self.assertEqual(refreshed, before)
+        self.assertEqual(daily.refresh(before, datetime.now(timezone.utc)), before)
         data["high_cited"][0]["citations"] = 0
         with self.assertRaises(ValueError):
-            validate(dict(data, updated=self.raw["updated"]))
+            validate(data)
 
-    @patch("backend.fetcher.search_s2", return_value=None)
+    @patch("backend.openalex.Service.get_json", return_value={})
     def test_realtime_failure_is_not_empty_success(self, search):
         self.assertEqual(self.client.get("/api/search/realtime?keyword=robot").status_code, 502)
+
+    @patch("backend.openalex.Service.get_json")
+    def test_realtime_returns_openalex_counts(self, search):
+        search.return_value = {"results": [dict(id="https://openalex.org/W123", cited_by_count=0,
+            publication_date="2025-05-01", title="Control barrier functions for robots")]}
+        data = self.client.get("/api/search/realtime?keyword=robot").json
+        self.assertEqual(data["total"], 1)
+        self.assertTrue(data["papers"][0]["citationVerified"])
+        self.assertEqual(data["papers"][0]["citationSource"], "OpenAlex")
+        self.assertIn('"robot"', search.call_args.args[1]["filter"])

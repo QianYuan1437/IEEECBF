@@ -5,35 +5,25 @@ from unittest.mock import Mock, patch
 
 import requests
 
-from backend import citation_cache, fetcher, supplements
+from backend import supplements
 from backend.services import Service
 
 
-@patch.dict("os.environ", {"S2_API_KEY": "unit-test-scholar", "OPENALEX_API_KEY": "unit-test-openalex"})
+@patch.dict("os.environ", {"OPENALEX_API_KEY": "unit-test-openalex"})
 class ServiceAuthTests(unittest.TestCase):
     @patch("backend.services.time.sleep")
-    @patch("backend.services.requests.post")
     @patch("backend.services.requests.get")
-    def test_header_scope_and_metrics(self, get, post, sleep):
+    def test_header_scope_and_metrics(self, get, sleep):
         get.return_value = Mock(status_code=200)
-        post.return_value = Mock(status_code=200)
-        post.return_value.json.return_value = []
-        scholar = Service("Semantic Scholar", 3)
-        fetcher.search_s2("CBF", service=scholar)
-        citation_cache.batch_counts(["id"], scholar)
         alex = Service("OpenAlex", 1)
         alex.request(supplements.OPENALEX, params={"filter": "doi:10.1109/test"})
         Service("Crossref", 1).request(supplements.CROSSREF, params={})
-        self.assertEqual((scholar.keyed_calls, scholar.successes), (2, 2))
         self.assertEqual((alex.keyed_calls, alex.successes), (1, 1))
-        for call in (get.call_args_list[0], post.call_args):
-            self.assertEqual(call.kwargs["headers"]["x-api-key"], "unit-test-scholar")
-            self.assertNotIn("Authorization", call.kwargs["headers"])
-        alex_headers = get.call_args_list[1].kwargs["headers"]
+        alex_headers = get.call_args_list[0].kwargs["headers"]
         self.assertEqual(alex_headers["Authorization"], "Bearer unit-test-openalex")
-        self.assertNotIn("x-api-key", alex_headers)
+        self.assertEqual(set(alex_headers), {"User-Agent", "Authorization"})
         self.assertEqual(set(get.call_args.kwargs["headers"]), {"User-Agent"})
-        for call in [*get.call_args_list, post.call_args]:
+        for call in get.call_args_list:
             self.assertFalse(call.kwargs["allow_redirects"])
             self.assertNotIn("unit-test-", str(call.args))
             self.assertNotIn("unit-test-", str(call.kwargs["params"]))
@@ -58,27 +48,25 @@ class ServiceAuthTests(unittest.TestCase):
         self.assertNotIn("unit-test-", output.getvalue())
         self.assertEqual((service.auth_errors, service.throttles, service.successes), (1, 0, 0))
 
-    @patch.dict("os.environ", {"S2_API_KEY": "", "OPENALEX_API_KEY": ""})
+    @patch.dict("os.environ", {"OPENALEX_API_KEY": ""})
     @patch("backend.services.requests.get")
     def test_empty_secrets_use_public_access(self, get):
         get.return_value = Mock(status_code=200)
-        for name, url in (("OpenAlex", supplements.OPENALEX),
-                          ("Semantic Scholar", fetcher.SEMANTIC_SCHOLAR_SEARCH)):
-            service = Service(name, 1)
-            service.request(url, params={})
-            self.assertEqual(set(get.call_args.kwargs["headers"]), {"User-Agent"})
-            self.assertEqual(service.keyed_calls, 0)
+        service = Service("OpenAlex", 1)
+        service.request(supplements.OPENALEX, params={})
+        self.assertEqual(set(get.call_args.kwargs["headers"]), {"User-Agent"})
+        self.assertEqual(service.keyed_calls, 0)
 
     @patch("backend.services.time.monotonic", return_value=1.0)
     @patch("backend.services.time.sleep")
     @patch("backend.services.requests.get")
     def test_intermittent_throttling_increases_backoff(self, get, sleep, monotonic):
-        client = Service("Semantic Scholar", 12)
+        client = Service("OpenAlex", 12)
         throttled = Mock(status_code=429, headers={})
         ok = Mock(status_code=200)
         get.side_effect = [throttled, ok] * 4
         for _ in range(4):
-            fetcher.search_s2("CBF", service=client)
+            client.get_json(supplements.OPENALEX, {})
         waits = [call.args[0] for call in sleep.call_args_list if call.args[0] >= 6]
         self.assertEqual(waits, [6, 12, 24])
         self.assertTrue(client.blocked)

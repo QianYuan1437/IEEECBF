@@ -19,8 +19,7 @@ def retry_after(value, default=6):
             return default
 
 
-API_HOSTS = {"Semantic Scholar": "api.semanticscholar.org",
-             "OpenAlex": "api.openalex.org", "Crossref": "api.crossref.org"}
+API_HOSTS = {"OpenAlex": "api.openalex.org", "Crossref": "api.crossref.org"}
 
 
 class Service:
@@ -34,14 +33,12 @@ class Service:
         self.blocked = False
         self.next_call = 0
 
-    def request(self, url, *, params, body=None, timeout=25):
+    def request(self, url, *, params, timeout=25):
         target = urlsplit(url)
         if target.scheme != "https" or target.netloc != API_HOSTS[self.name]:
             raise ValueError("Unexpected provider origin")
         headers = {"User-Agent": "IEEECBF/2.0 (+https://github.com/QianYuan1437/IEEECBF)"}
         params = dict(params)
-        if self.name == "Semantic Scholar" and os.getenv("S2_API_KEY"):
-            headers["x-api-key"] = os.environ["S2_API_KEY"]
         if self.name == "OpenAlex" and os.getenv("OPENALEX_API_KEY"):
             headers["Authorization"] = "Bearer " + os.environ["OPENALEX_API_KEY"]
         for attempt in range(2):
@@ -53,12 +50,11 @@ class Service:
             if self.name == "OpenAlex":
                 # Count every attempt, including failed responses, as a conservative estimate.
                 self.estimated_credits += 10 if ".search:" in params.get("filter", "") else 1
-            if "x-api-key" in headers or "Authorization" in headers:
+            if "Authorization" in headers:
                 self.keyed_calls += 1
             options = dict(params=params, timeout=timeout, headers=headers, allow_redirects=False)
             try:
-                response = (requests.get(url, **options) if body is None
-                            else requests.post(url, json=body, **options))
+                response = requests.get(url, **options)
             except requests.RequestException:
                 # Exception messages may contain request details. Log only the provider.
                 print(f"::warning::{self.name} connection error")

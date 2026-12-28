@@ -39,14 +39,13 @@ jobs:
         env:
           CBF_COLLECTION: "1"
           CBF_RECHECK_ALL: ${{ github.event_name == 'schedule' || inputs.recheck_all }}
-          S2_API_KEY: ${{ secrets.S2_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python -B -u -m backend.daily
       - name: Validate and render the local collection
         run: python -B fetch_papers.py --input papers_data.json
       - name: Publish only changed content
         run: |
-          git add docs/ papers_data.json citations.json
+          git add docs/ papers_data.json
           if git diff --cached --quiet; then
             echo "Collection and page are unchanged."
             exit 0

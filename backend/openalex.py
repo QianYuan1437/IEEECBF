@@ -2,9 +2,9 @@
 import re
 from datetime import date
 
-from backend.citation_cache import valid
-from backend.fetcher import _extract_venue_label, _venue_matches_ieee
-from backend.supplements import OPENALEX, PREFIX, clean, doi, identifiers, work_keys
+from backend.services import Service
+from backend.fetcher import _extract_venue_label, _venue_matches_ieee, _get_refined_terms, _match_refined_keyword
+from backend.supplements import OPENALEX, PREFIX, clean, doi, identifiers, work_keys, valid
 
 FIELDS = ("id,doi,title,publication_date,cited_by_count,authorships,primary_location,"
           "locations,abstract_inverted_index")
@@ -120,3 +120,36 @@ def discover(service, today, previous):
                              topics=existing["topics"] + [topic])
             papers[pid] = paper
     return [papers[pid] for pid in sorted(papers)], observed, fallback
+
+
+def search_real_time(keyword, codes, limit, today):
+    """One bounded OpenAlex query for the local interactive search."""
+    terms = _get_refined_terms(codes)
+    phrase = " ".join(re.findall(r"\w+", keyword))[:180].strip()
+    if keyword and not phrase:
+        return []
+    query = '"control barrier function"'
+    if phrase:
+        query += f' AND "{phrase}"'
+    elif terms:
+        query += " AND (" + " OR ".join(f'"{term}"' for term in terms) + ")"
+    payload = Service("OpenAlex", 2).get_json(OPENALEX, {
+        "filter": f"title_and_abstract.search:{query},is_retracted:false",
+        "per_page": 100, "select": FIELDS,
+    })
+    if not isinstance(payload.get("results"), list):
+        raise ValueError("Invalid search response")
+    results = {}
+    for item in payload["results"]:
+        try:
+            paper = parse(item, "live", today)
+        except (TypeError, ValueError, AttributeError, KeyError, IndexError):
+            continue
+        if not paper or not _match_refined_keyword(paper["title"], paper["abstract"], terms):
+            continue
+        paper.pop("topics")
+        paper["citationSources"] = {"OpenAlex": dict(count=paper["citations"], checked=paper["citationChecked"])}
+        results[paper["doi"] or paper["paperId"]] = paper
+        if len(results) >= limit:
+            break
+    return list(results.values())

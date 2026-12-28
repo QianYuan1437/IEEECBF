@@ -37,7 +37,7 @@ def validate_paper(paper):
     authors = paper.get("authors")
     if not isinstance(authors, list) or not all(isinstance(a, str) for a in authors):
         raise ValueError("Invalid authors")
-    if type(paper.get("citations")) is not int or paper["citations"] < 0:
+    if "citations" in paper and (type(paper["citations"]) is not int or paper["citations"] < 0):
         raise ValueError("Invalid citation count")
     if paper.get("year") is not None and type(paper["year"]) is not int:
         raise ValueError("Invalid year")
@@ -100,7 +100,7 @@ def validate(data):
         if "citationVerified" in paper and type(paper["citationVerified"]) is not bool:
             raise ValueError("Invalid verification state")
         if group == "openalex":
-            if not (paper.get("citationSource") == "OpenAlex" and paper.get("citationVerified")
+            if not ("citations" in paper and paper.get("citationSource") == "OpenAlex" and paper.get("citationVerified")
                     and isinstance(paper.get("citationChecked"), str)
                     and isinstance(paper.get("topics"), list) and paper["topics"]
                     and all(t in ("ptc", "high") for t in paper["topics"])
@@ -113,7 +113,7 @@ def validate(data):
             raise ValueError("Missing arXiv fields")
         if group in ("latest", "high_cited", "arxiv") and not isinstance(paper.get("venueLabel"), str):
             raise ValueError("Invalid venue label")
-        if paper["citations"] < {"high_cited": 30, "high_citation": 100}.get(group, 0):
+        if "citations" in paper and paper["citations"] < {"high_cited": 30, "high_citation": 100}.get(group, 0):
             raise ValueError(f"Below citation threshold in {group}")
 
 

@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import date, datetime, timezone
 from unittest.mock import Mock, patch
 
-from backend import catalog, citation_cache, daily, fetcher, supplements
+from backend import catalog, daily, supplements
 from backend.services import Service
 
 TODAY = date(2026, 12, 28)
@@ -14,18 +14,17 @@ KEY = "10.48550/arxiv.2612.12345"
 class SupplementTests(unittest.TestCase):
     @patch("backend.services.time.sleep")
     @patch("backend.services.requests.get")
-    @patch("backend.services.requests.post")
-    def test_throttle_shared_by_search_and_batch(self, post, get, sleep):
+    def test_throttle_shared_by_search_and_batch(self, get, sleep):
         get.return_value.status_code = 429
         get.return_value.headers = {"Retry-After": "12"}
-        service = Service("Semantic Scholar", 32)
+        service = Service("OpenAlex", 32)
         for i in range(12):
-            self.assertIsNone(fetcher.search_s2(str(i), service=service))
+            self.assertIsNone(service.request(supplements.OPENALEX, params={"filter": "title.search:test"}))
         self.assertEqual(get.call_count, 2)
         self.assertTrue(service.blocked)
         self.assertGreater(sleep.call_args.args[0], 11)
-        self.assertEqual(citation_cache.batch_counts(["sample"], service), {})
-        post.assert_not_called()
+        self.assertEqual(list(supplements.openalex_counts(service, [KEY])), [])
+        self.assertEqual(get.call_count, 2)
 
     @patch("backend.services.time.sleep")
     @patch("backend.services.requests.get")
@@ -65,8 +64,10 @@ class SupplementTests(unittest.TestCase):
             supplements.apply_counts(p, alt)
             self.assertEqual(p["citations"], result)
             self.assertEqual(p["citationSources"]["OpenAlex"]["count"], 9)
-            if verified:
-                self.assertEqual(p["citationSources"]["Semantic Scholar"]["count"], count)
+            self.assertEqual(set(p["citationSources"]), {"OpenAlex", "Crossref"})
+        supplements.apply_counts(p, {})
+        self.assertFalse(p["citationVerified"])
+        self.assertEqual(p["citations"], 0)
 
     def test_cache_survives_failure_and_skips_recent(self):
         data = dict(arxiv=[{"arxivId": "2612.12345v2"}], authors=[], conferences=[])
@@ -92,13 +93,11 @@ class SupplementTests(unittest.TestCase):
         self.assertEqual(supplements.discover(service, TODAY, papers), (papers, {}, False))
 
     @patch("backend.services.time.sleep")
-    @patch.dict("os.environ", {"S2_API_KEY": "test-only"})
     @patch("backend.daily.ar.fetch_cbf_feed", return_value=None)
     @patch("backend.services.requests.get")
-    def test_publication_survives_scholar_and_arxiv_outages(self, get, feed, sleep):
+    def test_publication_survives_openalex_and_arxiv_outages(self, get, feed, sleep):
         root = Path(__file__).resolve().parents[1]
         raw = json.loads((root / "papers_data.json").read_text(encoding="utf-8"))
-        cache = json.loads((root / "citations.json").read_text(encoding="utf-8"))
         raw["published"] = []
         row = {"title": ["Control Barrier Functions for test systems"], "DOI": "10.1109/fixture",
                "container-title": ["IEEE Transactions on Robotics"], "published": {"date-parts": [[2026, 12, 28]]},
@@ -107,14 +106,14 @@ class SupplementTests(unittest.TestCase):
         crossref.json.return_value = {"message": {"items": [row]}}
         get.side_effect = lambda url, **kwargs: (crossref if url == supplements.CROSSREF else
                                                  Mock(status_code=429, headers={"Retry-After": "90"}))
-        result, _ = daily.refresh(raw, cache, datetime(2026, 12, 28, tzinfo=timezone.utc))
+        result = daily.refresh(raw, datetime(2026, 12, 28, tzinfo=timezone.utc))
         self.assertIn("preprints", result["fallback"])
-        self.assertIn("IEEE high", result["fallback"])
+        self.assertIn("OpenAlex high", result["fallback"])
         self.assertEqual(len(result["arxiv"]), len(raw["arxiv"]))
         papers = catalog.build(result)["papers"]
         new = next(p for p in papers if p["doi"] == "10.1109/fixture")
         self.assertEqual((new["citationSource"], new["citations"]), ("Crossref", 7))
-        self.assertEqual(len([c for c in get.call_args_list if "semanticscholar" in c.args[0]]), 1)
+        self.assertEqual(len([c for c in get.call_args_list if c.args[0] == supplements.OPENALEX]), 1)
 
     def test_full_recheck_keeps_unmatched_cached_values(self):
         second = "10.48550/arxiv.2612.54321"

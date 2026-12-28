@@ -58,12 +58,6 @@ class OpenAlexTests(unittest.TestCase):
         self.assertEqual(cache["10.1109/example"]["OpenAlex"]["count"], 100)
         self.assertEqual(service.get_json.call_count, 2)
 
-    def test_scholar_verification_preserves_openalex_zero_and_date(self):
-        row = openalex.parse(work("Control Barrier Functions for Prescribed-Time Safety", 0), "ptc", TODAY)
-        daily.mark_verified(dict(authors=[], conferences=[], openalex=[row]), {})
-        self.assertTrue(row["citationVerified"])
-        self.assertEqual(row["citationChecked"], TODAY.isoformat())
-
     def test_partial_page_preserves_old_hits_without_restamping(self):
         old = openalex.parse(work("Control Barrier Functions"), "high", TODAY)
         old["citationChecked"] = "2026-12-24"
@@ -78,15 +72,13 @@ class OpenAlexTests(unittest.TestCase):
         self.assertIn(old, rows)
         self.assertEqual(observed, {"10.1109/another": 100})
 
-    @patch.dict("os.environ", {"S2_API_KEY": ""})
     @patch("backend.daily.ar.fetch_cbf_feed", return_value=None)
     @patch("backend.services.time.sleep")
     @patch("backend.services.requests.get")
     @patch("backend.services.requests.post")
-    def test_without_scholar_or_other_feeds(self, post, get, sleep, feed):
+    def test_with_only_openalex(self, post, get, sleep, feed):
         root = Path(__file__).resolve().parents[1]
         old = json.loads((root / "papers_data.json").read_text(encoding="utf-8"))
-        cache = json.loads((root / "citations.json").read_text(encoding="utf-8"))
         hit = work("Control Barrier Functions for Prescribed-Time Safety")
         def respond(url, **kwargs):
             if url != supplements.OPENALEX:
@@ -95,12 +87,12 @@ class OpenAlexTests(unittest.TestCase):
             result.json.return_value = {"meta": {"count": 1}, "results": [hit]}
             return result
         get.side_effect = respond
-        data, _ = daily.refresh(old, cache, datetime(2026, 12, 28, tzinfo=timezone.utc))
-        self.assertTrue(all("semanticscholar" not in call.args[0] for call in get.call_args_list))
+        data = daily.refresh(old, datetime(2026, 12, 28, tzinfo=timezone.utc))
+        self.assertTrue(all(call.args[0] in (supplements.OPENALEX, supplements.CROSSREF) for call in get.call_args_list))
         post.assert_not_called()
         papers = catalog.build(data)["papers"]
         p = next(row for row in papers if row["doi"] == "10.1109/example")
         self.assertTrue({"latest", "high_cited", "high_citation"} <= set(p["sources"]))
         self.assertEqual(p["citationSource"], "OpenAlex")
-        self.assertNotIn("Semantic Scholar", p["citationSources"])
+        self.assertEqual(set(p["citationSources"]), {"OpenAlex"})
         self.assertEqual(Counter(p["sources"])["latest"], 1)

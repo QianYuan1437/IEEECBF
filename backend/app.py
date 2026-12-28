@@ -9,7 +9,8 @@ import requests
 from flask import Flask, jsonify, request, send_from_directory
 
 from backend.catalog import build, search_text, select
-from backend.fetcher import get_refined_keywords_meta, get_venue_stats, search_real_time
+from backend.fetcher import get_refined_keywords_meta, get_venue_stats
+from backend.openalex import search_real_time
 from backend.snapshot import GROUPS, INDEXES, read_snapshot, save_snapshot
 
 REFRESH_LOCK = Lock()
@@ -91,9 +92,9 @@ def api_search_realtime():
     codes = request.args.getlist("refined")
     limit = min(100, max(1, request.args.get("max_results", 50, type=int)))
     try:
-        results = search_real_time(keyword, codes or ([] if keyword else ["PTC"]), limit)
+        results = search_real_time(keyword, codes or ([] if keyword else ["PTC"]), limit, datetime.now(timezone.utc).date())
     except (ValueError, TypeError, AttributeError, KeyError, RuntimeError):
-        return jsonify(error="Semantic Scholar unavailable"), 502
+        return jsonify(error="OpenAlex unavailable"), 502
     return jsonify(total=len(results), papers=results)
 
 
@@ -140,10 +141,8 @@ def api_stats():
     cache = PAPERS_CACHE
     papers = select(cache["papers"])
     years = Counter(p["year"] for p in papers if p["year"])
-    # Preserve the original metric. Never sum citation counts from different indexes.
     return jsonify(total_papers=len(papers),
-                   total_citations=sum(p["citationSources"].get("Semantic Scholar", {}).get(
-                       "count", p["citations"] if not p["citationSource"] else 0) for p in papers),
+                   total_citations=sum(p["citations"] for p in papers if p["citationVerified"]),
                    openalex_citations=sum(p["citationSources"].get("OpenAlex", {}).get("count", 0)
                                           for p in papers),
                    citation_coverage=Counter(p["citationSource"] or "unverified" for p in papers),
