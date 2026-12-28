@@ -1,8 +1,10 @@
+import json
 import unittest
-from datetime import date
+from pathlib import Path
+from datetime import date, datetime, timezone
 from unittest.mock import Mock, patch
 
-from backend import citation_cache, fetcher, supplements
+from backend import catalog, citation_cache, daily, fetcher, supplements
 from backend.services import Service
 
 TODAY = date(2026, 12, 28)
@@ -86,3 +88,27 @@ class SupplementTests(unittest.TestCase):
         self.assertEqual(counts, {"10.1109/test": 0})
         service.get_json.return_value = {}
         self.assertEqual(supplements.discover(service, TODAY, papers), (papers, {}, False))
+
+    @patch("backend.services.time.sleep")
+    @patch("backend.daily.ar.fetch_cbf_feed", return_value=None)
+    @patch("backend.services.requests.get")
+    def test_publication_survives_scholar_and_arxiv_outages(self, get, feed, sleep):
+        root = Path(__file__).resolve().parents[1]
+        raw = json.loads((root / "papers_data.json").read_text(encoding="utf-8"))
+        cache = json.loads((root / "citations.json").read_text(encoding="utf-8"))
+        raw["published"] = []
+        row = {"title": ["Control Barrier Functions for test systems"], "DOI": "10.1109/fixture",
+               "container-title": ["IEEE Transactions on Robotics"], "published": {"date-parts": [[2026, 12, 28]]},
+               "is-referenced-by-count": 7}
+        crossref = Mock(status_code=200)
+        crossref.json.return_value = {"message": {"items": [row]}}
+        get.side_effect = lambda url, **kwargs: (crossref if url == supplements.CROSSREF else
+                                                 Mock(status_code=429, headers={"Retry-After": "90"}))
+        result, _ = daily.refresh(raw, cache, datetime(2026, 12, 28, tzinfo=timezone.utc))
+        self.assertIn("preprints", result["fallback"])
+        self.assertIn("IEEE high", result["fallback"])
+        self.assertEqual(len(result["arxiv"]), len(raw["arxiv"]))
+        papers = catalog.build(result)["papers"]
+        new = next(p for p in papers if p["doi"] == "10.1109/fixture")
+        self.assertEqual((new["citationSource"], new["citations"]), ("Crossref", 7))
+        self.assertEqual(len([c for c in get.call_args_list if "semanticscholar" in c.args[0]]), 1)

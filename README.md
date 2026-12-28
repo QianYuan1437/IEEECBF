@@ -6,19 +6,36 @@
 
 ## 阅读和检索
 
-- 默认列表包括 PTC 专题、两个高引集合、arXiv 预印本及作者和刊会索引中的 CBF 论文。扩展阅读单独列出，只收录未进入主列表的相关文献。在作者或刊会内还可以单独查看该组的扩展阅读。
+- 默认列表包括 PTC 专题、两个高引集合、近期刊会论文、arXiv 预印本及作者和刊会索引中的 CBF 论文。扩展阅读单独列出，只收录未进入主列表的相关文献。在作者或刊会内还可以单独查看该组的扩展阅读。
 - 按 `/` 定位搜索框，用空格组合关键词，可查标题、作者、摘要、刊会、DOI、学科或论文编号。筛选、排序和页码保存在网址中。收藏留在本机浏览器，清除站点存储会删除收藏。
 - IEEE 高引集合以至少 30 次引用筛选，百引集合以至少 100 次筛选。两组检索条件不同，可以重叠。PTC 为预设时间控制专题。IEEE 专题检索也收录目标刊会以外的相关论文，勾选「仅目标刊会」可按发表元数据匹配 [目标列表](backend/fetcher.py)，包括 TAC、L-CSS、TRO、Automatica、CDC、ACC 等。
 - 作者组按作者名匹配，刊会组从预印本备注和期刊字段推断，有同名及误分可能。学科来自 arXiv，主题和研究方向基于关键词。刊会分组不能作为正式录用证明。
-- 论文按 Semantic Scholar ID、去版本号的 arXiv 编号和 DOI 关联，每篇在主列表和统计中只计一次。保留来源、版本、原文与可用的预印本 PDF 链接。
+- 论文按 Semantic Scholar ID、去版本号的 arXiv 编号和 DOI 关联。新刊会记录与缺少 DOI 的预印本在标题、年份和完整有序作者列表一致且双方均唯一时也会合并。保留来源、版本、原文与可用的预印本 PDF 链接。
+
+## 论文采集和引用
+
+| 来源 | 工作范围 | 服务不可用时 |
+| --- | --- | --- |
+| arXiv | 获取最新预印本、学科和刊会线索 | 沿用已有分组 |
+| [Semantic Scholar](https://webflow.semanticscholar.org/product/api) | PTC 和高引查询、作者补查、引用核验 | 保留已有计数，限流持续时停止该来源的本轮请求 |
+| [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) | 检索近 60 天新登记的 DOI，筛选标题含 Control Barrier Function(s) 的 IEEE 相关或目标刊会论文及其引用数 | 保留上次成功的列表 |
+| [OpenAlex](https://help.openalex.org/api/authentication/) | 按 DOI 或 arXiv 对应 DOI 批量核验引用，返回正式出版版本时校对 arXiv 原文链接 | 保留已有记录，下一轮继续补查 |
+
+「近期刊会论文」从每次检索相关性靠前的 180 条中筛选一年内已发表的记录，合并历史结果，按日期最多保留 300 条。出版日期可能仅精确到年或月。检索受来源覆盖、响应和元数据质量影响。
+
+引用优先显示 Semantic Scholar，缺失时依次使用 OpenAlex 和 Crossref，既有正数不会被其他来源的零覆盖。展开「引用来源与核验时间」可比较各库数据。高引筛选和接口中的 `total_citations` 沿用原有计数，补充库的数值不计入该总和。`citation_coverage` 按显示来源统计篇数。零表示相应数据库明确报告零引用，未核验不等于零。日期按 UTC 保存，无变化的核验记录最多每七天更新一次。
+
+**请求控制**  同一来源请求间隔至少 1.1 秒。Semantic Scholar 搜索和引用批查共享最多 32 次 HTTP 请求，搜索阶段到 20 次后不再启动新检索。每天轮换补查最多 5 个作者组，30 个组保留各自的种子论文和缓存。遇到 HTTP 429 时遵循 Retry-After，未提供时等待 6 秒，单次请求最多重试一次。连续限流或等待要求超过 45 秒时暂停该来源。OpenAlex 每批 45 个标识，优先补主列表缺失项，成功后 7 天再查，失败不重置核验日期。Actions 运行摘要记录各服务的请求数、限流次数、回退分组和主列表、扩展阅读的引用覆盖情况。覆盖率包含仍在使用的历史核验值。
+
+**可选密钥**  默认使用公开接口。可在仓库 Settings → Secrets and variables → Actions 新增 `S2_API_KEY` 和 `OPENALEX_API_KEY`，两者可单独配置。本地运行读取同名环境变量。密钥只用于对应服务，不写入前端和数据文件。
 
 ## 更新流程
 
 [工作流](.github/workflows/update.yml) 每天北京时间 06:17 计划执行，GitHub 可能延迟启动。可在 Actions 里手动运行，勾选 `render_only` 只运行测试并用现有数据生成页面。代码推送不会主动查询论文服务。
 
-1. `backend.daily` 复用 arXiv Atom 响应和 Semantic Scholar 检索结果。来源失败时使用上次有效分组，PTC 与高引查询部分成功时合并旧记录。所有主要来源都失败时终止发布。页面时间表示合并数据上次变化的采集时间。
+1. `backend.daily` 复用 arXiv Atom 响应和 Semantic Scholar 检索结果。来源失败时使用上次有效分组，PTC 与高引查询部分成功时合并旧记录。arXiv、三个专题和 Crossref 全部无可用检索结果时终止发布。页面时间表示合并数据上次变化的采集时间。
 2. `backend/citation_cache.py` 将核验计数写入 `citations.json`。优先采用搜索返回的有效计数，缺失或满 7 天的记录批量补查，遇到限流保留已有值。未确认的零值显示为「引用待核」。核验超过 60 天的记录从缓存清理。
-3. `papers_data.json` 保留原有 `latest`、`high_cited`、`arxiv` 字段，新增 `high_citation`、`authors`、`conferences` 及回退信息 `fallback`。作者和刊会条目依次记录组名、主列表和扩展阅读。
+3. `papers_data.json` 保留原有 `latest`、`high_cited`、`arxiv` 字段，另存 `published`、`supplementalCitations`、`high_citation`、`authors`、`conferences` 及回退信息 `fallback`。作者和刊会条目依次记录组名、主列表和扩展阅读。
 4. `fetch_papers.py` 校验输入并将去重结果、样式和脚本嵌入 `docs/index.html`，可离线打开。仅提交有变化的文件，GitHub Pages 发布自 main 的 /docs 目录。
 
 ## 本地使用
@@ -42,6 +59,6 @@ python -B -m backend.app
 | GET /api/health、/api/stats、/api/venues、/api/keywords | 健康状态、主列表统计、刊会与方向 |
 | POST /api/refresh | 从本仓库同步已发布数据，不触发采集 |
 
-`source` 可选 all、latest、high_cited、arxiv、high_citation、authors、conferences、related。作者或刊会索引可用 `group` 指定组名。排序支持 date 和 citations，每页最多 200 条。
+`source` 可选 all、latest、high_cited、arxiv、published、high_citation、authors、conferences、related。作者或刊会索引可用 `group` 指定组名。排序支持 date 和 citations，每页最多 200 条。
 
 [MIT License](LICENSE)

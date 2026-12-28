@@ -1,17 +1,18 @@
 """One collection for all IEEE and arXiv views, with per-section fallbacks."""
 import json
-from copy import deepcopy
 import os
+from collections import Counter
+from copy import deepcopy
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
 import requests
 
+from backend import arxiv as ar, citation_cache as citations, fetcher, supplements
+from backend.catalog import build
 from backend.services import Service
-from backend import supplements
 from backend.snapshot import entries, save_snapshot, validate
-from backend import arxiv as ar, citation_cache as citations, fetcher
 
 
 def shared_search(provider, counts, service=None):
@@ -166,21 +167,30 @@ def refresh(old, previous_counts, now):
     mark_verified(data, cache)
     data["supplementalCitations"] = supplements.supplement(
         data, old.get("supplementalCitations", {}), cross_counts, openalex, now.date())
-    report = ["## CBF collection", "", "| Source | HTTP calls | HTTP 429 | Paused |",
-              "| --- | ---: | ---: | --- |"]
-    for provider in (scholar, crossref, openalex):
-        report.append(f"| {provider.name} | {provider.calls} | {provider.throttles} | {provider.blocked} |")
-    report.extend(["", "Sections with fallback data: " + (", ".join(data["fallback"]) or "none")])
-    print("\n".join(report))
-    if os.getenv("GITHUB_STEP_SUMMARY") and os.getenv("CBF_COLLECTION") == "1":
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-            summary.write("\n".join(report) + "\n")
     # Convert group tuples to arrays before comparing with the previous JSON.
     data = json.loads(json.dumps(data))
     data["updated"] = old["updated"]
     if data != old:
         data["updated"] = now.isoformat()
-    validate(data)
+    catalog = build(data)
+    report = ["## CBF collection", "", "| Source | HTTP calls | HTTP 429 | Paused |",
+              "| --- | ---: | ---: | --- |"]
+    for provider in (scholar, crossref, openalex):
+        report.append(f"| {provider.name} | {provider.calls} | {provider.throttles} | {provider.blocked} |")
+    report.extend(["", "Sections with fallback data: " + (", ".join(data["fallback"]) or "none")])
+    report.extend(["", "| Library | Papers | Semantic Scholar | OpenAlex | Crossref | Unverified |",
+                   "| --- | ---: | ---: | ---: | ---: | ---: |"])
+    for label, core in (("CBF", True), ("Related", False)):
+        counts = Counter(p["citationSource"] for p in catalog["papers"] if bool(p["sources"]) == core)
+        report.append(f"| {label} | {sum(counts.values())} | {counts['Semantic Scholar']} | "
+                      f"{counts['OpenAlex']} | {counts['Crossref']} | {counts['']} |")
+        if core and counts[""]:
+            print(f"::warning::{counts['']} core papers still lack verified citation counts")
+    report.extend(["", "Coverage includes retained counts. See the dates in each paper’s source details."])
+    print("\n".join(report))
+    if os.getenv("GITHUB_STEP_SUMMARY") and os.getenv("CBF_COLLECTION") == "1":
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write("\n".join(report) + "\n")
     return data, dict(sorted(cache.items()))
 
 
