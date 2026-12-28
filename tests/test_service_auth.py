@@ -68,3 +68,18 @@ class ServiceAuthTests(unittest.TestCase):
             service.request(url, params={})
             self.assertEqual(set(get.call_args.kwargs["headers"]), {"User-Agent"})
             self.assertEqual(service.keyed_calls, 0)
+
+    @patch("backend.services.time.monotonic", return_value=1.0)
+    @patch("backend.services.time.sleep")
+    @patch("backend.services.requests.get")
+    def test_intermittent_throttling_increases_backoff(self, get, sleep, monotonic):
+        client = Service("Semantic Scholar", 12)
+        throttled = Mock(status_code=429, headers={})
+        ok = Mock(status_code=200)
+        get.side_effect = [throttled, ok] * 4
+        for _ in range(4):
+            fetcher.search_s2("CBF", service=client)
+        waits = [call.args[0] for call in sleep.call_args_list if call.args[0] >= 6]
+        self.assertEqual(waits, [6, 12, 24])
+        self.assertTrue(client.blocked)
+        self.assertEqual((client.calls, client.throttles, client.successes), (7, 4, 3))

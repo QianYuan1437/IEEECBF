@@ -70,6 +70,10 @@ class Service:
                 self.throttles += 1
             if status in (401, 403, 429) or status >= 500:
                 wait = retry_after(response.headers.get("Retry-After"))
+                if status == 429:
+                    # Back off across intermittent throttles too. Consecutive
+                    # 429s still stop the run before another retry.
+                    wait = max(wait, 6 * 2 ** min(self.throttles - 1, 3))
                 if status in (401, 403) or wait > 45 or (attempt and status == 429):
                     self.blocked = True
                     print(f"::warning::{self.name} HTTP {status}, pausing this provider for the run")
