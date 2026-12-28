@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import requests
 
-from backend import app, snapshot
+from backend import app, snapshot, catalog
 from fetch_papers import publish
 
 
@@ -24,6 +24,7 @@ class SnapshotTests(unittest.TestCase):
                           venueLabel='A & B\'s "journal"')
         self.now = datetime.now(timezone.utc)
         self.data = {key: [{**self.paper, "paperId": key}] for key in snapshot.GROUPS}
+        self.data["arxiv"][0].update(arxivId="1234", subjects=["cs.RO"])
         self.data["high_citation"][0]["citations"] = 120
         self.data["authors"] = [["A", [self.data["arxiv"][0]], []]]
         self.data["conferences"] = [["CDC", [self.data["arxiv"][0]], []]]
@@ -37,17 +38,21 @@ class SnapshotTests(unittest.TestCase):
     def test_render_and_skip_timestamp_only_update(self):
         before = self.cache.read_bytes(), self.page.read_bytes()
         html = self.page.read_text(encoding="utf-8")
-        self.assertIn("CBF &lt;robot&gt;", html)
-        self.assertIn("setVenue(this.dataset.venue,this)", html)
-        self.assertIn('data-venue="A &amp; B&#x27;s &quot;journal&quot;"', html)
-        self.assertEqual(html.count('class="paper-card"'), 5)
+        self.assertIn(r"CBF \u003crobot>", html)
+        self.assertNotIn("<robot>", html)
+        embedded = json.loads(html.split('type="application/json">')[1].split("</script>")[0])
+        self.assertEqual(embedded, catalog.build(self.data))
+        self.assertEqual(len(embedded["papers"]), 4)
+        self.assertEqual(embedded["papers"][0]["venueLabel"], self.paper["venueLabel"])
         self.local_publish(dict(self.data, updated=(self.now + timedelta(minutes=1)).isoformat()))
         self.assertEqual(before, (self.cache.read_bytes(), self.page.read_bytes()))
 
     def test_refuse_to_overwrite(self):
         before = self.cache.read_bytes(), self.page.read_bytes()
-        changed = {**self.data, "latest": [{**self.paper, "title": "Changed"}]}
+        changed = {**self.data, "latest": [{**self.data["latest"][0], "title": "Changed"}]}
         for invalid in [
+            {**self.data, "conferences": [["CDC", [], []]]}, {**self.data, "authors": []},
+            {**self.data, "high_citation": self.data["high_cited"]},
             None, {}, {**self.data, "high_cited": []}, {**self.data, "arxiv": [{}]},
             {**self.data, "latest": [{**self.paper, "citations": None}]},
             {**self.data, "latest": [{**self.paper, "url": "javascript:void(0)"}]},
@@ -68,7 +73,7 @@ class SnapshotTests(unittest.TestCase):
         get.return_value.json.return_value = self.data
         publish(self.root)
         get.assert_called_once_with(snapshot.URL, timeout=45)
-        self.assertIn("127 citations", self.page.read_text(encoding="utf-8"))
+        self.assertIn('"citations":127', self.page.read_text(encoding="utf-8"))
 
     @patch("backend.snapshot.requests.get")
     def test_backend_preserves_data_when_offline(self, get):
@@ -82,7 +87,7 @@ class SnapshotTests(unittest.TestCase):
             get.assert_called_once_with(snapshot.URL, timeout=45)
             get.side_effect = requests.Timeout()
             self.assertEqual(client.post("/api/refresh").status_code, 502)
-            self.assertEqual(client.get("/api/search?keyword=robot").json["total"], 3)
-            self.assertEqual(client.get("/api/stats").json["total_citations"], 270)
-            self.assertEqual(client.get("/api/venues").json["venues"][0]["count"], 2)
+            self.assertEqual(client.get("/api/search?keyword=robot").json["total"], 4)
+            self.assertEqual(client.get("/api/stats").json["total_citations"], 390)
+            self.assertEqual(client.get("/api/venues").json["venues"][0]["count"], 4)
             self.assertEqual(json.loads(self.cache.read_text()), self.data)

@@ -1,141 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IEEE CBF Paper Tracker</title>
-<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-<link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%20width%3D%2235%22%20height%3D%2235%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M2%2024%2018%2016%2034%2024%2018%2032Z%22%20fill%3D%22%23113674%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M2%2018%2018%2010%2034%2018%2018%2026Z%22%20fill%3D%22%232375ee%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M2%2012%2018%204%2034%2012%2018%2020Z%22%20fill%3D%22%2343bad4%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22/%3E%0A%20%20%20%20%20%20%20%20%3C/svg%3E">
+  <title>CBF Library · IEEE 与 arXiv 控制障碍函数论文库</title>
+  <meta name="description" content="检索控制障碍函数研究论文、预印本、预设时间控制专题和高引文献，按研究方向、学科、作者与刊会筛选。">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <header class="header">
-    <h1>IEEE CBF Paper Tracker</h1>
-    <p>Control Barrier Function papers from top IEEE journals and conferences</p>
-    <div class="header-info">
-      <span class="status-dot" :class="{ online: cacheLoaded, offline: !cacheLoaded }"></span>
-      <span>{{ cacheLoaded ? 'Cache loaded' : 'No cache data' }}</span>
-      <span v-if="cacheLoaded" class="cache-stats">
-        | Papers: {{ totalCached }} cached
-      </span>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="./" aria-label="CBF Library 首页">
+        <svg viewBox="0 0 36 36" width="35" height="35" fill="none" aria-hidden="true">
+          <path d="M2 24 18 16 34 24 18 32Z" fill="#113674"/>
+          <path d="M2 18 18 10 34 18 18 26Z" fill="#2375ee" stroke="white" stroke-width="1.3"/>
+          <path d="M2 12 18 4 34 12 18 20Z" fill="#43bad4" stroke="white" stroke-width="1.3"/>
+        </svg>CBF Library
+      </a>
+      <span class="edition">IEEE &amp; arXiv</span>
+      <div class="tools">
+        <button id="refresh" hidden>同步数据</button>
+        <button id="live" hidden>在线检索</button>
+        <button id="saved" data-icon="bookmark">我的收藏 <b id="savedCount">0</b></button>
+        <a href="https://github.com/QianYuan1437/IEEECBF" target="_blank" rel="noopener" data-icon="github" aria-label="GitHub 仓库"><span>GitHub</span></a>
+      </div>
     </div>
   </header>
-
-  <nav class="tabs">
-    <button
-      v-for="tab in tabs"
-      :key="tab.id"
-      :class="['tab', { active: activeTab === tab.id }]"
-      @click="activeTab = tab.id"
-    >{{ tab.label }}</button>
-  </nav>
-
-  <div class="search-panel">
-    <div class="search-row">
-      <input
-        v-model="searchKeyword"
-        type="text"
-        class="search-input"
-        placeholder="Enter custom keywords to refine CBF search (e.g., prescribed-time, adaptive, safety-critical)... "
-        @input="onSearchInput"
-      />
-      <div class="sort-wrap">
-        <button class="sort-button" @click="sortOpen = !sortOpen">
-          <span>{{ sortLabel }}</span><span>▾</span>
-        </button>
-        <div v-if="sortOpen" class="sort-menu">
-          <button :class="['sort-option', { active: sortBy === 'date' }]" @click="chooseSort('date')">Sort by Time</button>
-          <button :class="['sort-option', { active: sortBy === 'citations' }]" @click="chooseSort('citations')">Sort by Citations</button>
+  <main class="wrap">
+    <section class="banner">
+      <svg id="figure" aria-hidden="true" viewBox="0 0 600 164" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="intro">
+        <div class="eyebrow">CONTROL BARRIER FUNCTIONS</div>
+        <h1>控制障碍函数论文库</h1>
+        <div id="summary" aria-live="polite">正在读取论文…</div>
+      </div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <div class="layout">
+      <aside>
+        <nav id="nav" aria-label="论文集合"></nav>
+        <div id="about">
+          <strong>收录说明</strong>
+          <p>刊会信息来自论文元数据及预印本备注，会议分组不代表正式录用。</p>
+          <p>引用数据来自 Semantic Scholar，未核实的零值显示为「待核」。</p>
+          <a href="https://github.com/QianYuan1437/IEEECBF#readme" target="_blank" rel="noopener">数据与更新说明 ↗</a>
         </div>
-      </div>
+      </aside>
+      <section id="library" aria-label="检索结果">
+        <form id="search">
+          <label class="query" data-icon="search">
+            <input type="search" id="q" aria-label="检索论文" placeholder="搜索标题、作者、摘要、DOI 或 arXiv 编号" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button id="submit" class="primary" hidden>检索</button>
+          <select id="sort" aria-label="排序">
+            <option value="date">最新发表</option><option value="citations">引用最多</option>
+          </select>
+        </form>
+        <div id="filters">
+          <select id="group" aria-label="选择分组" hidden></select>
+          <select id="kind" aria-label="论文范围" hidden><option value="">CBF 相关</option><option value="related">扩展阅读</option></select>
+          <select id="venue" aria-label="刊会"></select>
+          <select id="year" aria-label="年份"></select>
+          <select id="direction" aria-label="研究方向"></select>
+          <select id="topic" aria-label="主题">
+            <option value="">全部主题</option><option value="robotics">机器人</option>
+            <option value="mpc">MPC 与规划</option><option value="learning">学习与自适应</option>
+            <option value="theory">理论研究</option><option value="biomedical">生物医学</option>
+            <option value="other">其他主题</option>
+          </select>
+          <select id="subject" aria-label="学科"></select>
+          <label id="targetLabel"><input id="target" type="checkbox">仅目标刊会</label>
+          <button id="reset" data-icon="reset">重置</button>
+        </div>
+        <div class="heading"><h2 id="title">全部论文</h2><span id="total" role="status"></span>
+          <button id="density" data-icon="list" aria-pressed="false">紧凑视图</button>
+        </div>
+        <div id="results"></div>
+        <nav id="pager" aria-label="翻页"></nav>
+      </section>
     </div>
-
-    <div class="refined-section">
-      <span class="refined-label">Refined Directions:</span>
-      <div class="refined-chips">
-        <button
-          v-for="kw in refinedKeywords"
-          :key="kw.code"
-          :class="['chip', { active: isRefinedActive(kw.code) }]"
-          @click="toggleRefined(kw.code)"
-          :title="kw.zh"
-        >{{ kw.label }}</button>
-        <button
-          :class="['chip chip-add', { active: customKeywordMode }]"
-          @click="customKeywordMode = !customKeywordMode"
-        >+ Custom</button>
-      </div>
-      <div v-if="customKeywordMode" class="custom-keyword-wrap">
-        <input
-          v-model="customKeywords"
-          type="text"
-          class="custom-keyword-input"
-          placeholder="Enter custom keywords (comma-separated)..."
-          @input="onSearchInput"
-        />
-      </div>
-    </div>
-
-    <div class="venue-section" v-if="venues.length > 0">
-      <span class="refined-label">Venue Filter:</span>
-      <div class="refined-chips">
-        <button
-          :class="['chip', { active: venueFilter === '' }]"
-          @click="venueFilter = ''"
-        >All</button>
-        <button
-          v-for="v in venues.slice(0, 20)"
-          :key="v.name"
-          :class="['chip', { active: venueFilter === v.name }]"
-          @click="venueFilter = venueFilter === v.name ? '' : v.name"
-        >{{ v.name }} ({{ v.count }})</button>
-      </div>
-    </div>
-
-    <div class="search-actions">
-      <button class="btn btn-primary" @click="doRealtimeSearch" :disabled="searching">
-        {{ searching ? 'Searching...' : 'Real-time Search API' }}
-      </button>
-      <button class="btn btn-secondary" @click="doLocalSearch">Search Local Cache</button>
-      <button class="btn btn-outline" @click="doRefreshCache" :disabled="refreshing">
-        {{ refreshing ? 'Refreshing Cache...' : 'Refresh Cache' }}
-      </button>
-    </div>
-  </div>
-
-  <div class="results-info" v-if="currentPapers.length > 0">
-    Showing {{ currentPapers.length }} of {{ totalPapers }} papers
-    <span v-if="searching" class="searching-indicator"> | Searching live API...</span>
-  </div>
-
-  <div class="results-info" v-else-if="!searching && hasSearched">
-    No papers found matching your criteria.
-  </div>
-
-  <div class="papers-grid">
-    <div
-      v-for="(paper, idx) in currentPapers"
-      :key="paper.paperId || idx"
-      class="paper-card"
-    >
-      <div class="card-header">
-        <span class="badge badge-venue">{{ paper.venueLabel || 'Other' }}</span>
-        <span class="badge badge-citations" v-if="paper.citations">{{ paper.citations }} citations</span>
-        <span class="badge badge-date" v-if="paper.date || paper.year">{{ paper.date || paper.year }}</span>
-      </div>
-      <h3>
-        <a :href="paper.url" target="_blank" class="paper-link">{{ paper.title }}</a>
-      </h3>
-      <p class="authors">{{ paper.authors.slice(0, 5).join(', ') }}<span v-if="paper.authors.length > 5"> et al.</span></p>
-      <p class="abstract" v-if="paper.abstract">{{ paper.abstract.slice(0, 400) }}{{ paper.abstract.length > 400 ? '...' : '' }}</p>
-    </div>
-  </div>
-
-  <footer class="footer">
-    IEEECBF Paper Tracker | Auto-update via GitHub Actions | Powered by Semantic Scholar API
-  </footer>
-</div>
-
-<script src="/app.js"></script>
+  </main>
+  <noscript>请启用 JavaScript 以检索论文。</noscript>
+  <footer>CBF Library &nbsp; · &nbsp; IEEE &amp; arXiv &nbsp; · &nbsp; <a href="https://github.com/QianYuan1437/IEEECBF/actions/workflows/update.yml">更新记录 ↗</a></footer>
+  <script id="collection" type="application/json"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

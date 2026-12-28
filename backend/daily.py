@@ -1,5 +1,6 @@
 """One collection for all IEEE and arXiv views, with per-section fallbacks."""
 import json
+from copy import deepcopy
 import time
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -115,8 +116,11 @@ def collect(provider, old_ar, old_ie, counts):
     previous = {name: (primary, related) for name, primary, related in old_ar["authors"]}
     search.author_mode = True
     search.consecutive_errors = 0
+    errors_before_authors = search.errors
     authors = section("authors", lambda: ar.build_authors(high, latest, search, previous),
                       old_ar["authors"])
+    if search.errors > errors_before_authors and "authors" not in reused:
+        partial.append("authors")
     print(f"Searches failed or skipped: {search.errors}")
     conferences = section("conferences", lambda: ar.build_conference_groups(
         ar.fetch_conference_papers(root)) if root is not None else [], old_ar["conferences"])
@@ -137,9 +141,12 @@ def mark_verified(data, cache):
 def refresh(old, previous_counts, now):
     validate(old)
     # Rebuild the arXiv seed format from the single shared preprint list.
-    seeds = [dict(p, arxiv_id=p["arxivId"]) for p in old["arxiv"]]
+    seeds = [dict(arxiv_id=p["arxivId"], **{key: p[key] for key in
+                 ("title", "date", "authors", "abstract", "subjects", "url", "citations")})
+             for p in old["arxiv"]]
     counts = {}
-    data = collect(fetcher, dict(old, latest=seeds), old, counts)
+    previous = deepcopy(old)
+    data = collect(fetcher, dict(previous, latest=seeds), previous, counts)
     rows = [p for _, _, _, p in entries(data)]
     cache = citations.synchronize(rows, previous_counts, counts, now.date())
     for key, minimum in (("high_citation", 100), ("high_cited", 30)):

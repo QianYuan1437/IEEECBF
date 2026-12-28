@@ -44,8 +44,6 @@ def validate_paper(paper):
     for key in ("paperId", "paper_id", "arxivId", "arxiv_id", "doi", "venueLabel", "venue", "journal", "date"):
         if paper.get(key) is not None and not isinstance(paper[key], str):
             raise ValueError(f"Invalid paper field: {key}")
-
-
     if not isinstance(paper.get("subjects", []), list) or not all(
             isinstance(x, str) for x in paper.get("subjects", [])):
         raise ValueError("Invalid subjects")
@@ -69,6 +67,9 @@ def validate(data):
     if not isinstance(data, dict):
         raise ValueError("Expected a snapshot object")
     timestamp(data.get("updated"))
+    if not isinstance(data.get("fallback", []), list) or not all(
+            isinstance(v, str) for v in data.get("fallback", [])):
+        raise ValueError("Invalid fallback groups")
     for group in GROUPS + INDEXES:
         if not isinstance(data.get(group), list) or not data[group]:
             raise ValueError(f"Missing or empty {group}")
@@ -80,6 +81,10 @@ def validate(data):
                 raise ValueError(f"Malformed {group} entry")
     for group, _, _, paper in entries(data):
         validate_paper(paper)
+        if "citationVerified" in paper and type(paper["citationVerified"]) is not bool:
+            raise ValueError("Invalid verification state")
+        if group == "arxiv" and (not paper.get("arxivId") or "subjects" not in paper):
+            raise ValueError("Missing arXiv fields")
         if group in ("latest", "high_cited", "arxiv") and not isinstance(paper.get("venueLabel"), str):
             raise ValueError("Invalid venue label")
         if paper["citations"] < {"high_cited": 30, "high_citation": 100}.get(group, 0):

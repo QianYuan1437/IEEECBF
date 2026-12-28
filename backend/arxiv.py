@@ -65,7 +65,7 @@ def _is_robotics_related(title="", abstract="", subjects=None, extra_text=""):
 def _normalize_arxiv_id(arxiv_id):
     if not arxiv_id:
         return ""
-    return arxiv_id.split("v")[0]
+    return re.sub(r"v[0-9]+$", "", arxiv_id, flags=re.I)
 
 
 def _extract_year(text, fallback=""):

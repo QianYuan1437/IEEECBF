@@ -1,256 +1,152 @@
+"""Local HTTP interface for the same library used by GitHub Pages."""
 import json
-import os
 from collections import Counter
-from threading import Lock
 from datetime import datetime, timezone
+from pathlib import Path
+from threading import Lock
 
+import requests
 from flask import Flask, jsonify, request, send_from_directory
 
-from backend.fetcher import (
-    REFINED_KEYWORDS,
-    get_refined_keywords_meta,
-    get_venue_stats,
-    search_real_time,
-)
-from backend.snapshot import GROUPS, read_snapshot, save_snapshot
+from backend.catalog import build, search_text, select
+from backend.fetcher import get_refined_keywords_meta, get_venue_stats, search_real_time
+from backend.snapshot import GROUPS, INDEXES, read_snapshot, save_snapshot
 
 REFRESH_LOCK = Lock()
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-app = Flask(
-    __name__,
-    static_folder=os.path.join(BASE_DIR, "frontend"),
-    static_url_path="",
-)
-
-DATA_FILE = os.path.join(BASE_DIR, "papers_data.json")
-PAPERS_CACHE = {"latest": [], "high_cited": [], "arxiv": []}
+BASE_DIR = Path(__file__).resolve().parents[1]
+app = Flask(__name__, static_folder=str(BASE_DIR / "frontend"), static_url_path="")
+DATA_FILE = BASE_DIR / "papers_data.json"
+PAPERS_CACHE = {"papers": [], "counts": {}}
 CACHE_LOADED = False
 
 
 def load_cache():
     global PAPERS_CACHE, CACHE_LOADED
     try:
-        with open(DATA_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        PAPERS_CACHE["latest"] = data.get("latest", [])
-        PAPERS_CACHE["high_cited"] = data.get("high_cited", [])
-        PAPERS_CACHE["arxiv"] = data.get("arxiv", [])
+        PAPERS_CACHE = build(json.loads(Path(DATA_FILE).read_text(encoding="utf-8-sig")))
         CACHE_LOADED = True
-    except Exception:
-        CACHE_LOADED = False
+    except (OSError, ValueError, TypeError, KeyError):
+        app.logger.exception("Cannot load collection")
 
 
-def _filter_papers(papers, keyword="", refined_codes=None, venue=""):
-    results = list(papers)
-    if keyword.strip():
-        kw = keyword.strip().lower()
-        results = [
-            p for p in results
-            if kw in p.get("title", "").lower()
-            or kw in p.get("abstract", "").lower()
-            or any(kw in a.lower() for a in p.get("authors", []))
-        ]
-
-    if refined_codes:
-        terms = []
-        for code in refined_codes:
-            if code in REFINED_KEYWORDS:
-                terms.extend([t.lower() for t in REFINED_KEYWORDS[code]["terms"]])
-        if terms:
-            results = [
-                p for p in results
-                if any(t in p.get("title", "").lower() or t in p.get("abstract", "").lower() for t in terms)
-            ]
-
-    if venue.strip():
-        v = venue.strip().lower()
-        results = [
-            p for p in results
-            if v in (p.get("venueLabel", "") or "").lower()
-            or v in (p.get("venue", "") or "").lower()
-            or v in (p.get("journal", "") or "").lower()
-        ]
-
-    return results
-
-
-@app.route("/")
+@app.get("/")
 def index():
     return send_from_directory(app.static_folder, "index.html")
 
 
-@app.route("/api/health")
+@app.get("/api/catalog")
+def catalog():
+    if not CACHE_LOADED:
+        return jsonify(error="No valid collection"), 503
+    return jsonify(PAPERS_CACHE)
+
+
+@app.get("/api/health")
 def health():
-    return jsonify({
-        "status": "ok",
-        "cache_loaded": CACHE_LOADED,
-        "cache_papers": {
-            "latest": len(PAPERS_CACHE["latest"]),
-            "high_cited": len(PAPERS_CACHE["high_cited"]),
-            "arxiv": len(PAPERS_CACHE["arxiv"]),
-        },
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-    })
+    cache = PAPERS_CACHE
+    return jsonify(status="ok" if CACHE_LOADED else "empty", cache_loaded=CACHE_LOADED,
+                   cache_papers=cache["counts"], updated=cache.get("updated"),
+                   timestamp=datetime.now(timezone.utc).isoformat())
 
 
-@app.route("/api/search")
+@app.get("/api/search")
 def api_search():
-    keyword = request.args.get("keyword", "")
-    refined_codes = request.args.getlist("refined")
-    venue = request.args.get("venue", "")
-    source = request.args.get("source", "all")
-
-    papers = []
-    if source == "latest":
-        papers = PAPERS_CACHE.get("latest", [])
-    elif source == "high_cited":
-        papers = PAPERS_CACHE.get("high_cited", [])
-    elif source == "arxiv":
-        papers = PAPERS_CACHE.get("arxiv", [])
-    else:
-        papers = (
-            PAPERS_CACHE.get("latest", [])
-            + PAPERS_CACHE.get("high_cited", [])
-            + PAPERS_CACHE.get("arxiv", [])
-        )
-        seen = set()
-        deduped = []
-        for p in papers:
-            key = p.get("paperId") or p.get("title", "")
-            if key in seen:
+    args = request.args
+    source = args.get("source", "all")
+    if source not in (*GROUPS, *INDEXES, "related", "all"):
+        return jsonify(error="Unknown source"), 400
+    papers = select(PAPERS_CACHE["papers"], source, args.get("group"), args.get("related") == "1")
+    words = args.get("keyword", "").lower().split()
+    codes = set(args.getlist("refined"))
+    venue = args.get("venue", "").strip().lower()
+    filtered = []
+    for p in papers:
+        if venue and venue not in (p["venueLabel"].lower(), p["venue"].lower(), p["journal"].lower()):
+            continue
+        if codes and codes.isdisjoint(p["directions"]):
+            continue
+        if args.get("topic") and args["topic"] != p["topic"]:
+            continue
+        if args.get("year") and args["year"] != str(p["year"]):
+            continue
+        if args.get("subject") and args["subject"] not in p["subjects"]:
+            continue
+        if args.get("target") == "1" and not p["target"]:
+            continue
+        if words:
+            text = search_text(p)
+            if not all(word in text for word in words):
                 continue
-            seen.add(key)
-            deduped.append(p)
-        papers = deduped
-
-    filtered = _filter_papers(papers, keyword=keyword, refined_codes=refined_codes, venue=venue)
-
-    sort_by = request.args.get("sort", "date")
-    if sort_by == "citations":
-        filtered.sort(key=lambda x: (x.get("citations", 0) or 0), reverse=True)
-    else:
-        filtered.sort(key=lambda x: (x.get("date") or "", x.get("year") or 0, x.get("citations", 0) or 0), reverse=True)
-
-    limit = request.args.get("limit", 100, type=int)
-    offset = request.args.get("offset", 0, type=int)
-    total = len(filtered)
-    page = filtered[offset:offset + limit]
-
-    return jsonify({
-        "total": total,
-        "limit": limit,
-        "offset": offset,
-        "papers": page,
-    })
+        filtered.append(p)
+    fields = ("citations", "date") if args.get("sort") == "citations" else ("date", "citations")
+    filtered.sort(key=lambda p: (p[fields[0]], p[fields[1]]), reverse=True)
+    limit = min(200, max(1, args.get("limit", 100, type=int)))
+    offset = max(0, args.get("offset", 0, type=int))
+    return jsonify(total=len(filtered), limit=limit, offset=offset, papers=filtered[offset:offset + limit])
 
 
-@app.route("/api/search/realtime")
+@app.get("/api/search/realtime")
 def api_search_realtime():
-    keyword = request.args.get("keyword", "")
-    refined_codes = request.args.getlist("refined")
-    max_results = request.args.get("max_results", 50, type=int)
-
-    if not keyword.strip() and not refined_codes:
-        refined_codes = ["PTC"]
-
-    results = search_real_time(
-        keyword=keyword,
-        refined_codes=refined_codes,
-        max_results=min(max_results, 100),
-    )
-
-    return jsonify({
-        "total": len(results),
-        "papers": results,
-    })
+    keyword = request.args.get("keyword", "").strip()
+    codes = request.args.getlist("refined")
+    limit = min(100, max(1, request.args.get("max_results", 50, type=int)))
+    try:
+        results = search_real_time(keyword, codes or ([] if keyword else ["PTC"]), limit)
+    except (ValueError, TypeError, AttributeError, KeyError, RuntimeError):
+        return jsonify(error="Semantic Scholar unavailable"), 502
+    return jsonify(total=len(results), papers=results)
 
 
-@app.route("/api/keywords")
+@app.get("/api/keywords")
 def api_keywords():
-    return jsonify({
-        "keywords": get_refined_keywords_meta(),
-    })
+    return jsonify(keywords=get_refined_keywords_meta())
 
 
-@app.route("/api/venues")
+@app.get("/api/venues")
 def api_venues():
-    all_papers = (
-        PAPERS_CACHE.get("latest", [])
-        + PAPERS_CACHE.get("high_cited", [])
-    )
-    venue_counter = Counter()
-    for p in all_papers:
-        label = p.get("venueLabel", "")
-        if label:
-            venue_counter[label] += 1
-    venues = [
-        {"name": name, "count": count}
-        for name, count in venue_counter.most_common(50)
-    ]
-    return jsonify({"venues": venues})
+    counts = Counter(p["venueLabel"] for p in select(PAPERS_CACHE["papers"]))
+    return jsonify(venues=[dict(name=k, count=v) for k, v in counts.most_common()])
 
 
-@app.route("/api/paper/<paper_id>")
+@app.get("/api/paper/<path:paper_id>")
 def api_paper(paper_id):
-    all_papers = (
-        PAPERS_CACHE.get("latest", [])
-        + PAPERS_CACHE.get("high_cited", [])
-        + PAPERS_CACHE.get("arxiv", [])
-    )
-    for p in all_papers:
-        if p.get("paperId") == paper_id:
+    for p in PAPERS_CACHE["papers"]:
+        if paper_id in p["aliases"]:
             return jsonify(p)
-    return jsonify({"error": "Paper not found"}), 404
+    return jsonify(error="Paper not found"), 404
 
 
-@app.route("/api/refresh", methods=["POST"])
+@app.post("/api/refresh")
 def api_refresh():
     global PAPERS_CACHE, CACHE_LOADED
+    if not REFRESH_LOCK.acquire(blocking=False):
+        return jsonify(error="Refresh in progress"), 409
     try:
-        with REFRESH_LOCK:
-            data = read_snapshot(DATA_FILE)
-            save_snapshot(DATA_FILE, data)
-            PAPERS_CACHE = {key: data[key] for key in GROUPS}
-            CACHE_LOADED = True
-        return jsonify({
-            "status": "ok",
-            "updated": data["updated"],
-            **{key: len(data[key]) for key in GROUPS},
-        })
-    except Exception as e:
-        return jsonify({"error": str(e)}), 502
+        data = read_snapshot(DATA_FILE)
+        candidate = build(data)
+        save_snapshot(DATA_FILE, data)
+        PAPERS_CACHE = candidate
+        CACHE_LOADED = True
+        return jsonify(status="ok", updated=data["updated"], **candidate["counts"])
+    except (requests.RequestException, OSError, ValueError, TypeError, KeyError):
+        app.logger.exception("Could not refresh the collection")
+        return jsonify(error="Refresh failed, preserving cached data"), 502
+    finally:
+        REFRESH_LOCK.release()
 
 
-@app.route("/api/stats")
+@app.get("/api/stats")
 def api_stats():
-    all_papers = (
-        PAPERS_CACHE.get("latest", [])
-        + PAPERS_CACHE.get("high_cited", [])
-        + PAPERS_CACHE.get("arxiv", [])
-    )
-
-    venue_stats = get_venue_stats(all_papers)
-
-    year_counter = Counter()
-    for p in all_papers:
-        y = p.get("year")
-        if y:
-            year_counter[int(y)] += 1
-
-    years = [{"year": y, "count": c} for y, c in sorted(year_counter.items(), reverse=True)]
-
-    total_citations = sum(p.get("citations", 0) or 0 for p in all_papers)
-
-    return jsonify({
-        "total_papers": len(all_papers),
-        "total_citations": total_citations,
-        "venue_stats": [{"venue": v, "count": c} for v, c in venue_stats],
-        "year_stats": years[:20],
-    })
+    cache = PAPERS_CACHE
+    papers = select(cache["papers"])
+    years = Counter(p["year"] for p in papers if p["year"])
+    return jsonify(total_papers=len(papers), total_citations=sum(p["citations"] for p in papers),
+                   counts=cache["counts"], updated=cache.get("updated"),
+                   venue_stats=[dict(venue=k, count=v) for k, v in get_venue_stats(papers)],
+                   year_stats=[dict(year=k, count=v) for k, v in sorted(years.items(), reverse=True)])
 
 
 load_cache()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000)

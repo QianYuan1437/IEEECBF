@@ -1,17 +1,11 @@
 import re
 import time
 from collections import Counter
-from datetime import datetime, timezone
-from typing import Optional
-from xml.etree import ElementTree as ET
 
 import requests
 
 
 SEMANTIC_SCHOLAR_SEARCH = "https://api.semanticscholar.org/graph/v1/paper/search"
-SEMANTIC_SCHOLAR_PAPER = "https://api.semanticscholar.org/graph/v1/paper"
-SEMANTIC_SCHOLAR_BULK = "https://api.semanticscholar.org/graph/v1/paper/search/bulk"
-CROSSREF_API = "https://api.crossref.org/works"
 
 CBF_CORE_TERMS = [
     "control barrier function",
@@ -141,20 +135,6 @@ REFINED_KEYWORDS = {
         "terms": ["clf-cbf", "clf cbf", "control lyapunov barrier"],
     },
 }
-
-ARXIV_API = "http://export.arxiv.org/api/query"
-ARXIV_SUBJECT_LABELS = {
-    "cs.AI": "Artificial Intelligence",
-    "cs.RO": "Robotics",
-    "cs.LG": "Machine Learning",
-    "cs.SY": "Systems and Control",
-    "cs.CV": "Computer Vision",
-    "eess.SY": "Systems and Control",
-    "math.OC": "Optimization and Control",
-    "math.DS": "Dynamical Systems",
-    "stat.ML": "Machine Learning",
-}
-
 
 def _is_cbf_paper(title: str = "", abstract: str = "") -> bool:
     text = f"{title} {abstract}".lower()
@@ -475,17 +455,14 @@ def search_real_time(
     if keyword.strip():
         base_query += f' AND "{keyword.strip()}"'
     elif refined_terms:
-        for rt in refined_terms[:3]:
-            base_query += f' AND "{rt}"'
+        base_query += f' AND "{refined_terms[0]}"'
 
     resp = search_s2(base_query, limit=max_results, offset=0)
     if not resp:
-        return []
-
-    try:
-        data = resp.json()
-    except Exception:
-        return []
+        raise RuntimeError("Semantic Scholar request failed")
+    data = resp.json()
+    if not isinstance(data.get("data"), list):
+        raise ValueError("Invalid search response")
 
     papers = []
     seen = set()
@@ -493,6 +470,10 @@ def search_real_time(
         paper = _paper_from_s2(item)
         if not _is_cbf_paper(paper["title"], paper["abstract"]):
             continue
+        if not _match_refined_keyword(paper["title"], paper["abstract"], refined_terms):
+            continue
+        count = item.get("citationCount")
+        paper["citationVerified"] = type(count) is int and count >= 0
         key = paper["paperId"] or paper["title"].lower()[:80]
         if key in seen:
             continue
